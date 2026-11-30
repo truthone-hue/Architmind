@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-HEAGuARJqw3Kle/D6HYBLDzRyhzVA9DOQfhd3ODA5vw=' 'sha256-yppo2KOu6tck1PzIZIoJJtIarQ25zBtvKDcDxmHEXzE=' 'sha256-Q+OEVFo9QYuJI3o1ghhFNovXD8d0LSUdbKOIFqnja7I=' 'sha256-UUHIP4yOXYLyQrfRMVsUrlJD+nKl33Wyz8BVy+FMifI=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-DtaMOP39WQ829sNUJghbN7jb0GGRzlR/2/PWgaSICqU=' 'sha256-viJC0YBs64UlkCS2KLbboW+W2iNucmS9bazTVzwd17A=' 'sha256-Q+OEVFo9QYuJI3o1ghhFNovXD8d0LSUdbKOIFqnja7I=' 'sha256-Syi4yFKIs9YY+xhZU74k8KbsgUP3me3xBuQ5abBHO70=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architmind CI · Plans de maison, coût des travaux et 3D</title>
@@ -1417,17 +1417,18 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
               <label class="chip"><input type="radio" name="type" value="sante"><span>Centre de santé</span></label>
             </div>
           </div>
-          <details class="adv"><summary><span>Style <span id="styleword">de la maison</span></span></summary>
+          <div class="flabel" id="stylebox"><span class="prohead">Style <span id="styleword">de la maison</span> <span class="badge">Obligatoire</span></span>
           <div class="chips" role="radiogroup" aria-label="Style">
-            <label class="chip"><input type="radio" name="style" value="auto" checked><span>Selon la région</span></label>
+            <label class="chip"><input type="radio" name="style" value="auto"><span>Selon la région</span></label>
+            <label class="chip"><input type="radio" name="style" value="moderne"><span>Moderne</span></label>
             <label class="chip"><input type="radio" name="style" value="tropical"><span>Tropical moderne</span></label>
             <label class="chip" data-nopro><input type="radio" name="style" value="bio"><span>Avec cour intérieure</span></label>
             <label class="chip"><input type="radio" name="style" value="mini"><span>Simple et épuré</span></label>
-            <label class="chip"><input type="radio" name="style" value="contemporain"><span>Moderne</span></label>
+            <label class="chip"><input type="radio" name="style" value="contemporain"><span>Contemporain</span></label>
             <label class="chip"><input type="radio" name="style" value="afro"><span>Africain moderne</span></label>
             <label class="chip"><input type="radio" name="style" value="colonial"><span id="st-colonial">Colonial avec véranda</span></label>
             <label class="chip"><input type="radio" name="style" value="mediterraneen"><span>Méditerranéen</span></label>
-          </div></details>
+          </div><span class="toithint">Chaque style a plusieurs modèles : après le plan, « Autre variante » en montre un autre.</span></div>
           <div class="flabel" id="toitbox">Toiture
             <div class="chips" role="radiogroup" aria-label="Toiture">
               <label class="chip"><input type="radio" name="toit" value="auto" checked><span>Selon la région</span></label>
@@ -1968,11 +1969,46 @@ const REF_PAYS=(()=>{const bj="les villas de la cité de Ouèdo, près de Cotono
     "Burkina Faso":{eco:bf,std:bf+" pour les pièces et, pour les murs, les logements en blocs de terre comprimée de Bamako et de Niamey"},
     "Mali":{eco:ml,std:ml},"Niger":{std:ne,haut:ne},"Mauritanie":{haut:mr,luxe:mr},"Tchad":{eco:td,std:td}}})();
 const refModele=m=>{const P=REF_PAYS[paysDe(m.p&&m.p.city)];return (P&&P[m.std])||(REF_ZONE[m.zone]||REF_ZONE.cote)[m.std]||REF_ZONE.cote.std};
+/* D'après : villas de la lagune Ébrié à Abidjan (toits plats débordants, baies, bois et pierre), maisons coloniales de Grand-Bassam (galeries, toits débordants),
+   bâtiments en briques de terre de F. Kéré (grands toits de tôle détachés), maisons méditerranéennes (enduits blancs ou ocre, tuiles, toits-terrasses). */
+const NOIR_COP=0x26282B,BLANC="#F4F1EA";
+const STYLE_VAR={
+  moderne:[{look:{facade:"enduit",wall:BLANC,roof:"plat",frame:"anthra",floor:"beton"},mod:{acc:"bois",ov:1.0,win:"baie",cop:NOIR_COP,trim:0xF4F1EA,plinth:0xD8D4CB}},
+    {look:{facade:"enduit",wall:BLANC,roof:"plat",frame:"anthra",floor:"beton"},mod:{acc:"sombre",ov:0.8,win:"baie",cop:NOIR_COP,trim:0xF4F1EA,plinth:0x4A4D52}},
+    {look:{facade:"enduit",wall:BLANC,roof:"plat",frame:"anthra",floor:"beton"},mod:{acc:"pierre",ov:1.2,win:"baie",cop:NOIR_COP,trim:0xF4F1EA,plinth:0xD8D4CB}}],
+  tropical:[{look:{},mod:{}},
+    {look:{roof:"deux",roofMat:"tole",roofColor:"#3E4246",frame:"bois"},mod:{acc:"bois",ovP:1.2}},
+    {look:{wall:BLANC,roof:"mono",roofMat:"tole",roofColor:"#6A6F71"},mod:{acc:"pierre",ovP:1.1}}],
+  bio:[{look:{},mod:{}},
+    {look:{facade:"btc",roof:"mono",roofMat:"tole",roofColor:"#5B3E2E",frame:"bois"},mod:{ovP:1.0}},
+    {look:{facade:"enduit",wall:"#E9DFCF",roof:"deux",roofMat:"tuile"},mod:{acc:"bois",ovP:1.0}}],
+  mini:[{look:{roof:"plat",facade:"enduit"},mod:{}},
+    {look:{roof:"plat",facade:"enduit",wall:BLANC,frame:"anthra"},mod:{cop:NOIR_COP,trim:0xF4F1EA}},
+    {look:{roof:"plat",facade:"beton",frame:"anthra"},mod:{}}],
+  contemporain:[{look:{facade:"enduit",roof:"plat",frame:"anthra",floor:"beton"},mod:{}},
+    {look:{facade:"enduit",wall:"#A79A86",roof:"plat",frame:"anthra",floor:"beton"},mod:{acc:"pierre",ov:0.8}},
+    {look:{facade:"beton",roof:"mono",roofMat:"tole",roofColor:"#3E4246",frame:"anthra",floor:"beton"},mod:{acc:"bois",ovP:0.9}}],
+  afro:[{look:{facade:"btc",roof:"mono",roofColor:"#5B3E2E",frame:"bois"},mod:{}},
+    {look:{facade:"btc",roof:"plat",frame:"bois"},mod:{acc:"bois",ov:0.8,roofTop:0xC2A27C}},
+    {look:{facade:"enduit",wall:"#B98452",roof:"deux",roofMat:"tole",roofColor:"#8C3B2A",frame:"bois"},mod:{acc:"pierre",ovP:1.2}}],
+  colonial:[{look:{facade:"enduit",wall:"#E9DFCF",roof:"deux",roofMat:"tuile",frame:"blanc",floor:"parquet"},mod:{}},
+    {look:{facade:"enduit",wall:BLANC,roof:"deux",roofMat:"tole",roofColor:"#8C3B2A",frame:"bois",floor:"parquet"},mod:{ovP:1.2}},
+    {look:{facade:"enduit",wall:"#CDAE80",roof:"deux",roofMat:"tuile",frame:"blanc",floor:"parquet"},mod:{acc:"pierre",ovP:1.0}}],
+  mediterraneen:[{look:{facade:"enduit",wall:BLANC,roof:"deux",roofMat:"tuile",frame:"bois"},mod:{}},
+    {look:{facade:"enduit",wall:"#C89A5B",roof:"deux",roofMat:"tuile",frame:"blanc"},mod:{ovP:0.6}},
+    {look:{facade:"enduit",wall:BLANC,roof:"plat",frame:"bois"},mod:{acc:"pierre",ov:0.6}}]};
+// modèle du style pour ce plan, selon la variante (p.seed) ; le premier pour les projets d'avant l'étape 17.
+// Boutiques, bureaux, immeubles, marchés, écoles, centres de santé : la toiture reste celle du premier modèle (elle tient à la structure) ;
+// murs, teintes, menuiseries, couvertine, rives et soubassement changent.
+function styleVar(m){const L=STYLE_VAR[m&&m.style];if(!L) return {look:{},mod:{}};const p=m.p||{},V=L[p.sv?(Math.max(1,Math.round(+p.seed||1))-1)%L.length:0];
+  if(!m.pro&&!m.isTower) return V;
+  const look=Object.assign({},V.look),mod={};["roof","roofMat","roofColor"].forEach(k=>{if(L[0].look[k]!==undefined) look[k]=L[0].look[k];else delete look[k]});
+  ["cop","trim","plinth"].forEach(k=>{if(V.mod[k]!==undefined) mod[k]=V.mod[k]});return {look,mod}}
 function defaults3dBase(m){const z=m.zone;return {facade:(z==="savane"||z==="sahel")?"btc":"enduit",wall:z==="foret"?"#E9DFCF":"#F4F1EA",
   roof:z==="foret"?"deux":z==="savane"?"mono":"plat",roofMat:"tole",roofColor:z==="foret"?"#5B3E2E":z==="sahel"?"#B98E62":"#3E4246",frame:"anthra",floor:"carrelage",hour:10,veg:true,car:true}}
 // modèle réel d'une maison : réglages de sa zone et de sa finition, puis particularités du pays ; win : type de fenêtre montré en 3D
-function modele3d(m){const F=FIN3D[m.std]||FIN3D.std,house=!m.pro&&!m.isTower;if(!house) return {win:"coul"};
-  const P=PAYS_3D[paysDe(m.p&&m.p.city)];return Object.assign({win:F.win},(MODELES[m.zone]||MODELES.cote)[m.std]||{},P?P(m.std):{})}
+function modele3d(m){const F=FIN3D[m.std]||FIN3D.std,house=!m.pro&&!m.isTower;if(!house) return Object.assign({win:"coul"},styleVar(m).mod);
+  const P=PAYS_3D[paysDe(m.p&&m.p.city)];return Object.assign({win:F.win},(MODELES[m.zone]||MODELES.cote)[m.std]||{},P?P(m.std):{},styleVar(m).mod)}
 // réglages choisis dans l'éditeur 3D (p.o3) : toiture, pente, débord, hauteur sous plafond, façade, couleurs, menuiseries, sol
 function o3Of(m){const o=m&&m.p&&m.p.o3,r={};if(!o||typeof o!=="object") return r;
   if(["plat","mono","deux"].includes(o.roof)) r.roof=o.roof;if(["tole","tuile"].includes(o.roofMat)) r.roofMat=o.roofMat;
@@ -1995,7 +2031,7 @@ function roofCost(p,terrBase,roofA,k){const t=p&&TOIT_OK(p.type)?p.toit:"auto",r
 function roofNote(d){return d>0?{t:`Toiture : dalle en béton armé avec étanchéité (toit-terrasse), environ ${F(d)} de plus qu'une toiture en tôle. Elle permet d'ajouter un étage plus tard.`}
   :{t:`Toiture : toit en tôle sur charpente, environ ${F(-d)} de moins qu'une dalle en béton. Il ne permet pas d'ajouter un étage plus tard.`}}
 function defaults3d(m){const F=FIN3D[m.std]||FIN3D.std,MO=modele3d(m);
-  const byStyle={contemporain:{facade:"enduit",roof:"plat",frame:"anthra",floor:"beton"},afro:{facade:"btc",roof:"mono",roofColor:"#5B3E2E",frame:"bois"},colonial:{facade:"enduit",wall:"#E9DFCF",roof:"deux",roofMat:"tuile",frame:"blanc",floor:"parquet"},mediterraneen:{facade:"enduit",wall:"#F4F1EA",roof:"deux",roofMat:"tuile",frame:"bois"},mini:{roof:"plat",facade:"enduit"}}[m.style]||{};
+  const byStyle=styleVar(m).look;
   // la finition donne la teinte de l'enduit, les menuiseries, le sol et la couleur de toiture ; le modèle réel donne façade et toiture ; le style garde la main sur les matériaux
   const fin={wall:F.wall,frame:F.frame,floor:F.floor};if(F.roofColor) fin.roofColor=F.roofColor;
   const mod={};["facade","wall","roof","roofMat","roofColor"].forEach(k=>{if(MO[k]!==undefined) mod[k]=MO[k]});
@@ -2015,15 +2051,15 @@ function facadeTxt(m){
   const mur={enduit:"Murs enduits et peints",btc:"Murs en briques de terre comprimée laissées apparentes",pierre:"Murs habillés de pierre",bois:"Murs habillés de bois",beton:"Murs en béton brut laissé apparent"}[o.facade]||"Murs enduits";
   const toit=o.roof==="plat"?(terrDe(m)?"toit-terrasse"+((MO.ov||0)>=1?" aux larges débords":""):"toiture en bac alu cachée derrière un acrotère"):o.roof==="deux"?`toit à deux pentes en ${tu?"tuiles":"tôle"}${(MO.ovP||0)>=1?", débordant pour protéger les murs de la pluie":""}`:`toit à une pente en ${tu?"tuiles":"tôle"}, débordant`;
   const fen={naco:"fenêtres à lames de verre orientables",coul:"fenêtres coulissantes",baie:"grandes baies vitrées"}[MO.win]||"fenêtres coulissantes";
-  const acc=MO.acc&&MO.acc!==o.facade?` Côté séjour, un pan de façade est habillé de ${MO.acc==="pierre"?"pierre":"bois"}.`:"";
+  const acc=MO.acc&&MO.acc!==o.facade?` Côté séjour, un pan de façade est habillé de ${MO.acc==="bois"?"bois":"pierre"}.`:"";
   return `${mur}, ${toit} et ${fen}.${acc}${m.zone==="cote"?" Le rez-de-chaussée est surélevé sur un socle de 50 cm.":""} ${finTxt(m)} Modèle réel suivi : ${refModele(m)}.`}
 const DEF={area:500,shape:"rect",city:"grand-bassam",W:20,D:25,ra:5,rl:3,zone:"cote",or:"S",type:"pp",n:3,std:"std",style:"auto",inno:true,pm:210000,seed:1,fw:0,garage:0,piscine:false,bureau:false,openK:false,suites:false,service:false,cellier:false,solaire:false,citerne:false,nf:4,usage:"immeuble",apts:4,aptType:"auto",rdc:"apparts",lift:true,roofTerrace:true,genset:false,nb:3,plus:true,et:0,lot:300,ht:"pp",eqE:false,eqM:false,nbld:3,rnf:4,rapts:4,raptType:"auto",nst:150,nsh:20,mroof:"ombrieres",ncl:6,lib:false,cant:false,beds:0,mat:false,labo:false,toit:"auto",bet:0,amis:true,parRdc:false,chRdc:0,salonEt:true,balcon:true,bureauEt:false,etUse:"boutiques",rp:false,edisp:"auto",sdisp:"galerie",mdisp:"halle"};
 const BEAR={N:0,NE:45,E:90,SE:135,S:180,SO:225,O:270,NO:315},ROT=o=>180-(BEAR[o]===undefined?180:BEAR[o]);
 const OR_TXT={N:"au nord",NE:"au nord-est",E:"à l'est",SE:"au sud-est",S:"au sud",SO:"au sud-ouest",O:"à l'ouest",NO:"au nord-ouest"};
 const TYPES={pp:"Villa plain-pied",r1:"Duplex R+1",r2:"Maison R+2"},LVL=["Rez-de-chaussée","Étage R+1","Étage R+2"],LVS=["RDC","R+1","R+2"];
-const PRO_STYLE={mini:1,contemporain:1,afro:1,colonial:1,mediterraneen:1}; // styles proposés pour les boutiques et bureaux, en plus du style par défaut
+const PRO_STYLE={moderne:1,mini:1,contemporain:1,afro:1,colonial:1,mediterraneen:1}; // styles proposés pour les boutiques et bureaux, en plus du style par défaut
 const styleLabel=m=>m.pro?(PRO_STYLE[m.style]?(m.style==="colonial"?"Colonial":STYLES[m.style]):""):STYLES[m.style]||"";
-const STYLES={tropical:"Tropical moderne",bio:"Bioclimatique à patio",mini:"Minimaliste",contemporain:"Contemporain",afro:"Afro-contemporain",colonial:"Colonial à véranda",mediterraneen:"Méditerranéen"};
+const STYLES={moderne:"Moderne",tropical:"Tropical moderne",bio:"Bioclimatique à patio",mini:"Minimaliste",contemporain:"Contemporain",afro:"Afro-contemporain",colonial:"Colonial à véranda",mediterraneen:"Méditerranéen"};
 const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g,' ');
 const F=n=>fmt(n)+' FCFA';
 const dec=(n,k=2)=>n.toFixed(k).replace('.',',');
@@ -2142,7 +2178,7 @@ function program2(n,std,style,x){
   day.push({n:"Terrasse",a:style==="colonial"?17*big:eco?8:10*big,t:"out"});
   // en économique, salon et coin repas forment une seule pièce : « Espace repas » est placé contre le séjour, sans cloison entre eux
   // (les surfaces gardent la part jour/nuit des anciens plans, pour laquelle la mise en plan est réglée)
-  day.push({n:"Séjour",a:eco?19+3*n:(22+3*n)*big*(style==="contemporain"?1.1:1),t:"day"});
+  day.push({n:"Séjour",a:eco?19+3*n:(22+3*n)*big*(style==="contemporain"||style==="moderne"?1.1:1),t:"day"});
   day.push(eco?{n:"Espace repas",a:8,t:"day"}:{n:"Salle à manger",a:11*big,t:"day"});
   // la buanderie et le WC restent côte à côte, pour qu'aucune petite pièce ne se retrouve seule en lanière ;
   // en économique, pas de WC séparé : la salle de bain commune (il y en a toujours une) sert aussi aux visiteurs
@@ -2177,7 +2213,7 @@ function program(n,std,style,x){
   const big=std==="luxe"?1.4:std==="haut"?1.2:std==="eco"?0.85:1;
   const day=[],night=[];
   day.push({n:"Terrasse",a:(style==="colonial"?17:10)*big,t:"out"});
-  day.push({n:"Séjour",a:(22+3*n)*big*(style==="contemporain"?1.1:1),t:"day"});
+  day.push({n:"Séjour",a:(22+3*n)*big*(style==="contemporain"||style==="moderne"?1.1:1),t:"day"});
   day.push({n:"Salle à manger",a:11*big,t:"day"});
   day.push({n:"Cuisine",a:(hi?14:10)*big,t:"wet"});
   if(std!=="eco") day.push({n:"Buanderie",a:5,t:"wet"});
@@ -2559,7 +2595,7 @@ function computeBase(p){
   {const L0=levels[0],rp=L0.find(q=>q.n==="Espace repas"),sj=L0.find(q=>q.n==="Séjour");if(rp&&!(sj&&shared(rp,sj))) rp.n="Salle à manger"}
   const builtArea=levels.reduce((s,L)=>s+L.reduce((t,rm)=>{const a=rm.w*rm.h;return t+(rm.t==="patio"?0:rm.t==="out"?a*0.5:a)},0),0);
   const CITY=CITIES[p.city]||null,kCity=CITY?CITY.k:1,lieu=CITY?CITY.nom:ZONES[zone].nom;
-  const Z=ZONES[zone],kType=type==="r2"?1.16:type==="r1"?1.08:1,kStyle={bio:1.04,mini:1.02,contemporain:1.05,afro:0.97,colonial:1.06,mediterraneen:1.04}[style]||1;
+  const Z=ZONES[zone],kType=type==="r2"?1.16:type==="r1"?1.08:1,kStyle={moderne:1.08,bio:1.04,mini:1.02,contemporain:1.05,afro:0.97,colonial:1.06,mediterraneen:1.04}[style]||1;
   // équipements extérieurs
   const extras=[];let pool=null;
   if(p.piscine){const pw=Math.min(8,bw*0.7),pd=Math.min(4,by-1.6);if(pd>=2.5){pool={x:bx+(bw-pw)/2,y:by-1.0-pd,w:pw,h:pd};extras.push({n:`Piscine ${dec(pw,1)} × ${dec(pd,1)} m`,c:380000*pw*pd*kCity})}else notes.push({w:1,t:"Pas assez de place derrière la maison pour une piscine : réduisez le recul avant ou agrandissez le terrain."})}
@@ -2768,7 +2804,7 @@ function computeTower(p){
   const isTerr=q=>q.n==="Terrasse sur toit";
   const builtArea=levels.reduce((s,L)=>s+L.reduce((t,q)=>{const a=q.w*q.h;return t+(q.t==="patio"||isTerr(q)?0:q.t==="out"?a*0.5:a)},0),0);
   const CITY=CITIES[p.city]||null,kCity=CITY?CITY.k:1,lieu=CITY?CITY.nom:ZONES[zone].nom,Z=ZONES[zone];
-  const kType=1.16+0.04*(nf-2),kStyle={bio:1.04,mini:1.02,contemporain:1.05,afro:0.97,colonial:1.06,mediterraneen:1.04}[style]||1;
+  const kType=1.16+0.04*(nf-2),kStyle={moderne:1.08,bio:1.04,mini:1.02,contemporain:1.05,afro:0.97,colonial:1.06,mediterraneen:1.04}[style]||1;
   const stops=levels.length-(roofT?1:0),extras=[];let pool=null;
   if(lift) extras.push({n:`Ascenseur (${stops} niveaux desservis)`,c:(18000000+2000000*stops)*kCity});
   if(p.genset) extras.push({n:"Groupe électrogène",c:(fam?4500000:7500000)*kCity});
@@ -3711,7 +3747,7 @@ function computePro(p){
   if(mirror) levels.forEach(L=>L.forEach(rm=>{rm.x=2*bx+bw-rm.x-rm.w}));
   const builtArea=levels.reduce((s,L)=>s+L.reduce((t,rm)=>{const a=rm.w*rm.h;return t+(rm.t==="out"?a*0.5:a)},0),0);
   const CITY=CITIES[p.city]||null,kCity=CITY?CITY.k:1,lieu=CITY?CITY.nom:ZONES[zone].nom,Z=ZONES[zone];
-  const kType=1+0.08*(NL-1),kStyle={mini:1.02,contemporain:1.05,afro:0.97,colonial:1.06,mediterraneen:1.04}[p.style]||1;
+  const kType=1+0.08*(NL-1),kStyle={moderne:1.08,mini:1.02,contemporain:1.05,afro:0.97,colonial:1.06,mediterraneen:1.04}[p.style]||1;
   const extras=[];
   if(p.solaire) extras.push({n:"Panneaux solaires (kit 3 kWc)",c:2800000*kCity});
   if(p.citerne) extras.push({n:"Château d'eau et surpresseur",c:1500000*kCity});
@@ -5235,8 +5271,9 @@ function mount3D(el,m,o,st){
   const std=(p)=>new THREE.MeshStandardMaterial(Object.assign({roughness:0.85,metalness:0,envMapIntensity:inside?0.2:0.4},p));
   const facade={enduit:std({map:T.plaster,color:o.wall,roughness:0.95}),btc:std({map:T.btc,roughness:0.95}),pierre:std({map:T.stone,roughness:0.9}),bois:std({map:T.wood,roughness:0.75}),beton:std({map:T.concrete,color:0xB9B4AA,roughness:0.92})}[o.facade]||std({map:T.plaster,color:o.wall});
   const M={facade,inner:std({map:T.plaster,color:0xF6F4EF,roughness:0.95}),ceil:std({color:FIN.ceil,roughness:1}),
-    accent:MOD.acc&&MOD.acc!==o.facade?std(MOD.acc==="pierre"?{map:T.stone,roughness:0.9}:{map:T.wood,roughness:0.75}):null,
-    plinth:std({map:T.concrete,color:FIN.plinth}),slabSide:std({map:T.plaster,color:FIN.trim}),
+    accent:MOD.acc&&MOD.acc!==o.facade?std(MOD.acc==="pierre"?{map:T.stone,roughness:0.9}:MOD.acc==="sombre"?{map:T.stone,color:0x4A4D52,roughness:0.9}:{map:T.wood,roughness:0.75}):null,
+    cop:MOD.cop?std({color:MOD.cop,roughness:0.5,metalness:0.35}):null,
+    plinth:std({map:T.concrete,color:MOD.plinth||FIN.plinth}),slabSide:std({map:T.plaster,color:MOD.trim||FIN.trim}),
     roofFlat:std({map:T.concrete,color:MOD.roofTop||0xC9C6C0,roughness:0.95}),
     roofPitch:o.roofMat==="tuile"?std({map:T.tuile,roughness:0.8}):std({map:T.rib,color:o.roofColor,metalness:0.55,roughness:0.42}),
     coping:std({color:FIN.trim,roughness:0.7}),
@@ -5467,8 +5504,8 @@ function mount3D(el,m,o,st){
     if(SR.length){const g=slabGeo(SR,SL3,0.1,X,Z);if(g){const me=new THREE.Mesh(g,[M.ceil,top?M.roofFlat:M.inner,M.slabSide]);me.position.y=y0+H3;me.castShadow=true;me.receiveShadow=true;(top?roofGrp:grp).add(me);if(!top){ceils.push(me);me.userData.ceil=true}}}
     if(top&&!pitched){ // acrotère
       L.forEach(r=>{if(r.t==="patio"||r.hall||r.n==="Balcon"||r.n==="Terrasse sur toit") return;sides(r,m).forEach(sd=>{const hP=0.55,yy=y0+H3+SL3+hP/2,off=-0.5+0.1;
-        if(sd.o==="h"){const z=sd.side==="top"?r.y-AO:r.y+r.h+AO;box(r.w+(sides(r,m).some(q=>q.o==="v")?2*AO:0),hP,0.18,X(r.x+r.w/2),yy,Z(z),M.facade,roofGrp)}
-        else{const x=sd.side==="left"?r.x-AO:r.x+r.w+AO;box(0.18,hP,r.h+(sides(r,m).some(q=>q.o==="h")?2*AO:0),X(x),yy,Z(r.y+r.h/2),M.facade,roofGrp)}})})}
+        if(sd.o==="h"){const z=sd.side==="top"?r.y-AO:r.y+r.h+AO;const lw=r.w+(sides(r,m).some(q=>q.o==="v")?2*AO:0);box(lw,hP,0.18,X(r.x+r.w/2),yy,Z(z),M.facade,roofGrp);if(M.cop) box(lw+0.06,0.05,0.24,X(r.x+r.w/2),yy+hP/2+0.025,Z(z),M.cop,roofGrp)}
+        else{const x=sd.side==="left"?r.x-AO:r.x+r.w+AO;const lh=r.h+(sides(r,m).some(q=>q.o==="h")?2*AO:0);box(0.18,hP,lh,X(x),yy,Z(r.y+r.h/2),M.facade,roofGrp);if(M.cop) box(0.24,0.05,lh+0.06,X(x),yy+hP/2+0.025,Z(r.y+r.h/2),M.cop,roofGrp)}})})}
     // immeubles : une toiture parasol au-dessus de chaque terrasse sur le toit (la cage d'escalier garde son toit) ; maisons à toit plat : au-dessus du toit
     if(top&&INO.has("parasol")){const tt=L.filter(r=>r.n==="Terrasse sur toit"&&r.w>=1.8&&r.h>=1.8),ZN=tt.length?tt.map(r=>[r]):pitched?[]:[L.filter(r=>r.t!=="patio"&&r.t!=="out")];
       ZN.forEach(R0=>{if(!R0.length) return;const x0=Math.min(...R0.map(r=>r.x))+0.3,x1=Math.max(...R0.map(r=>r.x+r.w))-0.3,z0=Math.min(...R0.map(r=>r.y))+0.3,z1=Math.max(...R0.map(r=>r.y+r.h))-0.3,yb=tt.length?y0+0.05:y0+H3+SL3,hP=2.4;
@@ -5938,7 +5975,7 @@ function writeForm(p){
   if(!p.city||!CITIES[p.city]) p.city=Object.keys(CITIES).find(k=>CITIES[k].zone===p.zone)||"grand-bassam";
   $("#area").value=p.area;$("#city").value=p.city;$("#ra").value=p.ra;$("#rl").value=p.rl;$("#ch").value=p.n;$("#std").value=p.std;if($("#cov")) $("#cov").value=p.cov>0?p.cov:p.filled&&p.cov===0?"":50;$("#pm").value=p.pmU?p.pm:"";if($("#wish")){$("#wish").value=p.wish||"";$("#wish").dispatchEvent(new Event("input"))}if(typeof pmHint==="function") pmHint();
   ["or","type","style","shape"].forEach(k=>{const el=document.querySelector(`input[name=${k}][value="${p[k]}"]`);if(el) el.checked=true});
-  if(!p.filled){$("#area").value="";$("#city").value=p.cityU?p.city:"";$("#ch").value="";$("#std").value="";document.querySelectorAll("input[name=type]").forEach(e=>e.checked=false);
+  if(!p.filled){$("#area").value="";$("#city").value=p.cityU?p.city:"";$("#ch").value="";$("#std").value="";document.querySelectorAll("input[name=type],input[name=style]").forEach(e=>e.checked=false);
     [["shape","rect"],["or","S"]].forEach(([k,v])=>{if(!document.querySelector(`input[name=${k}]:checked`)){const e=document.querySelector(`input[name=${k}][value="${v}"]`);if(e) e.checked=true}})}
   $("#fw").value=p.fw||"";$("#garage").value=String(p.garage||0);["piscine","bureau","openK","suites","service","cellier","solaire","citerne"].forEach(k=>$("#x-"+k).checked=!!p[k]);
   $("#nf").value=String(p.nf||4);$("#apts").value=String(p.apts||4);$("#aptType").value=p.aptType||"auto";
@@ -6033,7 +6070,7 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 /* ---------- Étape 14 : style « Selon la région » (par défaut) et option « Idées innovantes adaptées à la région » ---------- */
 // le style choisi selon la région est enregistré tel quel (p.style), avec p.styleAuto pour retrouver « Selon la région » à la réouverture
 {const RF=readForm;readForm=function(){const p=RF();if(p.style==="auto"||!p.style){p.style=styleZone(p.zone,p.type,!!p.cp);p.styleAuto=true}
-  const x=$("#x-inno");p.inno=x?x.checked:true;return p};
+  const x=$("#x-inno");p.inno=x?x.checked:true;p.sv=1;return p};
  // projet enregistré avant l'étape 14 (sans p.inno) : la case reste décochée, comme son plan
  const WF=writeForm;writeForm=function(p){WF(p);const x=$("#x-inno");if(x) x.checked=!!p&&p.inno===true;
   if(p&&p.styleAuto){const a=document.querySelector("input[name=style][value=auto]");if(a&&!a.checked){a.checked=true;readForm()}}};
@@ -7350,7 +7387,8 @@ function parseWish(text,p){
   else if(/minimaliste|epure|minimalist|clean lines/.test(t)){set.style="mini";ok.push("style épuré")}
   else if(/africain|afro|african/.test(t)){set.style="afro";ok.push("style africain moderne")}
   else if(/mediterraneen|mediterranean/.test(t)){set.style="mediterraneen";ok.push("style méditerranéen")}
-  else if(/moderne|contemporain|modern|contemporary/.test(t)){set.style="contemporain";ok.push("style moderne")}
+  else if(/contemporain|contemporary/.test(t)){set.style="contemporain";ok.push("style contemporain")}
+  else if(/moderne|modern/.test(t)){set.style="moderne";ok.push("style moderne")}
   if(/luxe|luxueu|luxury|luxurious/.test(t)){set.std="luxe";ok.push("finition luxe")}
   else if(/haut standing|haut de gamme|standing|high[- ]end|upmarket|premium/.test(t)){set.std="haut";ok.push("finition haut de gamme")}
   else if(/economique|pas cher|petit budget|moins cher|budget (serre|limite|reduit)|cheap|low[- ]cost|affordable|economical|tight budget|low budget/.test(t)){set.std="eco";ok.push("finition économique")}
@@ -7384,6 +7422,7 @@ function formMissing(){
   if(!t) L.push(["le nombre d'étages",document.querySelector("input[name=type]")]);
   if(!imm&&!pro&&!$("#ch").value) L.push(["le nombre de chambres",$("#ch")]);
   if(!$("#std").value) L.push(["le niveau de finition",$("#std")]);
+  if(!q("style")) L.push(["le style",document.querySelector("input[name=style]")]);
   return L}
 function formOk(){const L=formMissing(),e=$("#formerr");
   if(L.length){e.hidden=false;e.textContent="Il manque : "+L.map(x=>x[0]).join(", ")+".";const el=L[0][1];wizGo(el);el.scrollIntoView({block:"center",behavior:"smooth"});try{el.focus({preventScroll:true})}catch(x){}return false}
