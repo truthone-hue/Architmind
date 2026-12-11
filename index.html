@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-DtaMOP39WQ829sNUJghbN7jb0GGRzlR/2/PWgaSICqU=' 'sha256-viJC0YBs64UlkCS2KLbboW+W2iNucmS9bazTVzwd17A=' 'sha256-Q+OEVFo9QYuJI3o1ghhFNovXD8d0LSUdbKOIFqnja7I=' 'sha256-Syi4yFKIs9YY+xhZU74k8KbsgUP3me3xBuQ5abBHO70=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-V63ATfJC8n7+EyIHMT7vRdSM4juMqyoq2LhiOp5LBbk=' 'sha256-4bOo0sRPAU1eWE+0cPxoslX3ZlmhG9Uz7cGsiLZyFpo=' 'sha256-Q+OEVFo9QYuJI3o1ghhFNovXD8d0LSUdbKOIFqnja7I=' 'sha256-cnHf+pzR64tLb6XR00LxeH9Rq4k3JxyNw8r0RJbOBis=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architmind CI · Plans de maison, coût des travaux et 3D</title>
@@ -446,6 +446,14 @@ td.n{font-family:var(--mono);font-size:12.5px}
 .three .ctl{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
 .three .ctl button{background:rgba(255,255,255,.82);color:#111;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12.5px;padding:8px 14px;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
 .three .ctl button[aria-pressed="true"]{background:#111;color:#fff}
+.photo3d{position:absolute;inset:0;z-index:30;background:rgba(12,12,12,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;color:#fff;text-align:center}
+.photo3d .pmsg{font-size:15px;max-width:34ch}
+.photo3d .pbar{width:min(320px,80%);height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.photo3d .pbar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .15s}
+.photo3d img{max-width:100%;max-height:calc(100% - 64px);object-fit:contain;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.photo3d .prow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.photo3d button,.photo3d a.pbtn{background:#fff;color:#111;font-size:14px;padding:10px 18px;border-radius:99px;border:0;text-decoration:none;cursor:pointer;font-weight:600}
+.photo3d button.sec{background:rgba(255,255,255,.18);color:#fff}
 .three .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#333;font-size:14px}
 .lock{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:36px 20px;border-radius:18px;min-height:260px;position:relative;overflow:hidden;border:1px solid var(--hair);
   background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--wet) 30%,var(--card)),transparent 60%),radial-gradient(circle at 75% 70%,color-mix(in srgb,var(--day) 30%,var(--card)),transparent 55%),var(--card)}
@@ -2460,6 +2468,30 @@ function compute(p){
   const m=computeBase(p);
   try{const I=innoOf(m);m.inno=I;I.forEach(x=>{if(x.c>0){m.extras=(m.extras||[]).concat([{n:x.n,c:x.c}]);m.extraSum=(m.extraSum||0)+x.c;m.total+=x.c}})}catch(e){m.inno=[]}
   return m}
+// rez-de-chaussée organisé : côté rue garage, séjour, entrée et escalier ; un dégagement ; les autres pièces côté jardin.
+// Renvoie null si la maison est trop petite ou le programme non prévu (l'ancienne mise en plan sert alors).
+function rdcOrganise(items,B,ST,notes){
+  const {bx,by,bw,bd}=B,flat=[];items.forEach(i=>i.grp?flat.push(...i.grp):flat.push(i));
+  if(!flat.every(i=>/^(Garage|Séjour|Entrée|Terrasse|Salle à manger|Espace repas|Cuisine|Cuisine africaine|Buanderie|WC|Bureau|Cellier|Salon TV|Chambre d'amis|SDB amis)$/.test(i.n))) return null;
+  const get=n=>flat.find(i=>i.n===n),G=get("Garage");if(!G) return null;
+  const q=v=>Math.round(v*100)/100,hC=1.2,hF=q(Math.max(5.2,ST.d,Math.min(6.8,bd*0.55))),hB=q(bd-hC-hF),gw=G.a>20?5.6:3.2,ew=2.2,rem=q(bw-gw-ew-ST.w);
+  const col=(w,min,...r)=>({w,min,rs:r.filter(Boolean)});
+  const back=[col(3.6,3,get("Chambre d'amis")),col(1.8,1.6,get("SDB amis"),get("WC")),col(2.8,2.4,get("Bureau")),
+    col(2,1.7,get("Buanderie"),get("Cuisine africaine"),get("Cellier")),col(3.2,2.4,get("Cuisine")),col(3.8,2.8,get("Salle à manger")||get("Espace repas"))].filter(c=>c.rs.length);
+  const mn=back.reduce((t,c)=>t+c.min,0),want=back.reduce((t,c)=>t+c.w-c.min,0);
+  if(rem<3.6||hB<3||mn>bw) return null;
+  const out=[],put=(n,t,a,x,y,w,h)=>out.push({n,t,a,x:q(x),y:q(y),w:q(w),h:q(h)}),yF=by+bd-hF,T=get("Terrasse"),tw=T&&rem>=6?2.4:0;
+  let x=bx;put("Garage","day",G.a,x,yF,gw,hF);x+=gw;
+  if(tw){put("Terrasse","out",T.a,x,yF,tw,hF);x+=tw}
+  put("Séjour","day",get("Séjour").a,x,yF,rem-tw,hF);x+=rem-tw;
+  put("Entrée","day",5,x,yF,ew,hF);
+  const sx=bx+bw-ST.w,yS=by+bd-ST.d;if(yS-yF>0.05) put("Palier","day",0,sx,yF,ST.w,yS-yF);put("Escalier","day",0,sx,yS,ST.w,ST.d);
+  put("Dégagement","day",0,bx,by+hB,bw,hC);
+  let xx=bx;const k=(bw-mn)/(want||1);
+  back.forEach((c,i)=>{const w=i===back.length-1?bx+bw-xx:c.min+(c.w-c.min)*k,h=hB/c.rs.length;c.rs.forEach((r,j)=>put(r.n,r.t,r.a,xx,by+j*h,w,h));xx+=w});
+  if(T&&!tw) notes.push({t:"La façade est occupée par le garage et le séjour : pas de terrasse couverte au rez-de-chaussée."});
+  if(get("Salon TV")) notes.push({t:"Le salon TV n'est pas placé au rez-de-chaussée, pour garder des pièces bien proportionnées."});
+  return out}
 function computeBase(p){
   p=Object.assign({},DEF,{style:"tropical",inno:false},p);
   if(p.type==="rn") return computeTower(p);
@@ -2486,7 +2518,7 @@ function computeBase(p){
   const cov=Math.max(0,Math.min(90,+p.cov||0));
   foot=cov?Math.min(plot*cov/100,bwMax*bdMax):Math.min(need,bwMax*bdMax,plot*0.6);
   bw=Math.min(bwMax,Math.max(6,Math.sqrt(foot*1.5)));
-  if(or==="E"||or==="O") bw=Math.min(bwMax,Math.max(6,Math.sqrt(foot/1.4)));
+  if((or==="E"||or==="O")&&!(p.pv>=4&&p.garage&&type!=="pp")) bw=Math.min(bwMax,Math.max(6,Math.sqrt(foot/1.4)));
   bd=Math.min(bdMax,foot/bw);
   if(bd<6&&bdMax>=6){bd=Math.min(bdMax,6);bw=Math.min(bwMax,foot/bd)}
   bw=Math.round(bw*10)/10; bd=Math.round(bd*10)/10; foot=bw*bd;
@@ -2581,7 +2613,8 @@ function computeBase(p){
     // version 3 : au rez-de-chaussée, le séjour (ou l'entrée) est placé contre l'escalier, la terrasse à l'autre bout
     const dayV=v3?(()=>{const d=day.filter(i=>i.n!=="Terrasse"),t=day.find(i=>i.n==="Terrasse"),k=d.findIndex(i=>i.n==="Entrée")>=0?d.findIndex(i=>i.n==="Entrée"):d.findIndex(i=>i.n==="Séjour");
       const c=k>=0?d.splice(k,1):[];return (t?[t]:[]).concat(d,c)})():day;
-    levels=[build(g0,dayV,P.patio,frac,"Galerie",false,ST)];
+    levels=[(p.pv>=4&&ST&&!P.patio&&p.garage&&rdcOrganise([...g0,...day],{bx,by,bw,bd},ST,notes))||build(g0,dayV,P.patio,frac,"Galerie",false,ST)];
+    if(p.pv>=4&&p.garage&&!levels[0].some(q=>q.n==="Dégagement")) notes.push({w:1,t:"Ces choix ne permettent pas encore un rez-de-chaussée organisé : vérifiez l'accès au garage et la circulation."});
     const nightUp=RP?(night.some(i=>suite.includes(i))&&night.indexOf(suite[0])===0?[upS,...upU]:[...upU,upS.slice().reverse()]).flat():night;
     if(type==="r1") levels.push(build(nightUp.length?nightUp:[{n:"Bureau",a:10,t:"day"},{n:"Salle de sport",a:12,t:"day"}],RP?g1:v3?[g1[1],g1[0]]:g1,vide,frac,"Coursive",true,ST));
     else{const half=Math.ceil(upU.length/2),nA=(r()>0.5?[upS,...upU.slice(0,half)]:[...upU.slice(0,half),upS]).flat(),nB=upU.slice(half).flat();
@@ -3895,6 +3928,8 @@ function openings(m,li){
     ext.forEach(e=>{const r=L[e.room];if(!r.shop||e.side!=="bottom") return;const len=e.s1-e.s0;if(len<1.6) return;const dw=Math.min(1.1,len*0.35);
       e.open.push({k:"entry",d0:e.s0+0.25,d1:e.s0+0.25+dw,bot:0,top:2.3,shop:true});if(len-dw-0.75>0.8) e.open.push({k:"win",d0:e.s0+0.5+dw,d1:e.s1-0.25,bot:0.3,top:2.5});e.done=true});
   }
+  // porte pour les voitures, sur la rue
+  if(li===0&&m.p&&m.p.pv>=4) ext.forEach(e=>{if(L[e.room].n!=="Garage"||e.side!=="bottom"||e.s1-e.s0<2.8) return;const w=Math.min(e.s1-e.s0-0.4,5),c=(e.s0+e.s1)/2;e.open.push({k:"gar",d0:c-w/2,d1:c+w/2,bot:0,top:2.4});e.done=true});
   ext.forEach(e=>{
     const r=L[e.room];
     if(e.done||NOWIN.has(r.n)) return;
@@ -4176,6 +4211,7 @@ function drawTech(m,li,opt={}){
   O.ext.forEach(e=>e.open.forEach(op=>{
     if(op.k==="win") s+=winSym(e.o,e.c,TO,op.d0,op.d1);
     if(op.k==="cla") s+=claSym(e.o,e.c,TO,op.d0,op.d1);
+    if(op.k==="gar") s+=gap(e.o,e.c,TO,op.d0,op.d1)+`<line x1="${op.d0}" y1="${e.c}" x2="${op.d1}" y2="${e.c}" stroke="currentColor" stroke-width="0.07" stroke-dasharray="0.25 0.15"/>`;
     if(op.k==="entry"){s+=gap(e.o,e.c,TO,op.d0,op.d1)+doorSym(e.o,e.inC,op.d0,op.d1,e.dir)}
   }));
   // libellés
@@ -5641,7 +5677,7 @@ function mount3D(el,m,o,st){
   const draw=()=>{if(dome) dome.position.copy(cam.position);renderer.render(scene,cam);if(ao&&!ao.off) ao.run(scene,cam)};
   viewer={el,scene,renderer,cam,controls,ro,env,raf:0,mode:st.mode,roofGrp,levels,tour:tourApi,clay,base,X,Z,W,D,m,ceils,ao,draw};
   const loop=()=>{viewer.raf=requestAnimationFrame(loop);if(tourTick) tourTick();else controls.update();draw();
-    if(ao&&!ao.off){const t=performance.now(),dt=t-fL;fL=t;if(dt<500&&++fN>30){fT+=dt;if(fN===150&&fT/120>45) ao.off=true}}};loop();
+    if(ao&&!ao.off){const t=performance.now(),dt=t-fL;fL=t;if(dt<500&&++fN>30){fT+=dt;if(fN===150&&fT/120>45) ao.off=true}}};viewer.loop=loop;loop();
   if(tourApi){tourTick();if(st.onTour) st.onTour({i:-1,n:tourApi.stops.length,phase:"doll",playing:true,room:null,li:0})}
   if(cao) caoAttach(viewer,m,o,st);
   return viewer;
@@ -5934,7 +5970,7 @@ function bigGate(p){if(!isBig(p.type)||O().big) return false;toast(`Les grands p
 function proGate(p){if(!isPro(p.type)||O().pro) return false;toast(`Les plans de boutiques et de bureaux sont inclus dans les offres ${OFFERS.moyen.nom} et ${OFFERS.max.nom}.`);location.hash="tarifs";return true}
 // version des plans de maison : 2 pour un nouveau projet (pièces et fenêtres d'après des maisons réelles) ;
 // un projet déjà enregistré garde la sienne tant qu'il est ouvert, pour que son plan ne change pas quand on le modifie
-let formPv=3;
+let formPv=4;
 const STD_TXT={eco:"Économique : comme dans les logements économiques, séjour avec coin repas, cuisine, salle de bain commune et fenêtres à lames de verre.",
   std:"Standard : comme dans les villas de lotissement, séjour et salle à manger, buanderie, toilette des visiteurs, salle de bain pour les parents.",
   haut:"Haut de gamme : comme dans les villas haut standing, une salle de bain par chambre, dressing, bureau, grandes baies vitrées et marbre.",
@@ -5970,7 +6006,7 @@ function readForm(){syncTower();const area=Math.max(100,+$("#area").value||DEF.a
 // choix d'une liste : une valeur venue des souhaits (« 7 classes ») est ajoutée à la liste si elle n'y est pas
 function selSet(id,v,lab){const e=$(id);v=String(v);if(![...e.options].some(o=>o.value===v)){const o=document.createElement("option");o.value=v;o.textContent=lab?lab(v):v;e.appendChild(o)}e.value=v}
 function writeForm(p){
-  formPv=p.filled?(p.pv||1):3;
+  formPv=p.filled?(p.pv||1):4;
   if(!p.area){p.area=Math.round(p.W*p.D);const r=p.D/p.W;p.shape=r<1.12?"carre":r<1.6?"rect":"long"}
   if(!p.city||!CITIES[p.city]) p.city=Object.keys(CITIES).find(k=>CITIES[k].zone===p.zone)||"grand-bassam";
   $("#area").value=p.area;$("#city").value=p.city;$("#ra").value=p.ra;$("#rl").value=p.rl;$("#ch").value=p.n;$("#std").value=p.std;if($("#cov")) $("#cov").value=p.cov>0?p.cov:p.filled&&p.cov===0?"":50;$("#pm").value=p.pmU?p.pm:"";if($("#wish")){$("#wish").value=p.wish||"";$("#wish").dispatchEvent(new Event("input"))}if(typeof pmHint==="function") pmHint();
@@ -6805,6 +6841,69 @@ async function export3D(fmt,S){
   const C=exp3DScene(S.m);if(!C||!C.cats.size) throw {code:"lib3d"};
   return fmt==="glb"?new Blob([await exp3DGlb(C,S.name)],{type:"model/gltf-binary"}):await exp3DObj(C,slug(S.name));
 }
+/* ---------- étape 18 : « Rendu photo » (image fine : bords nets, ombres douces, lumière du ciel, retouche façon photo d'architecte) ---------- */
+function photoBlur(a,w,h,r){const t=new Float32Array(a.length),n=2*r+1;
+  for(let it=0;it<2;it++){
+    for(let y=0;y<h;y++)for(let c=0;c<3;c++){const row=y*w;let s=0;for(let i=-r;i<=r;i++) s+=a[(row+Math.min(w-1,Math.max(0,i)))*3+c];
+      for(let x=0;x<w;x++){t[(row+x)*3+c]=s/n;s+=a[(row+Math.min(w-1,x+r+1))*3+c]-a[(row+Math.max(0,x-r))*3+c]}}
+    for(let x=0;x<w;x++)for(let c=0;c<3;c++){let s=0;for(let i=-r;i<=r;i++) s+=t[(Math.min(h-1,Math.max(0,i))*w+x)*3+c];
+      for(let y=0;y<h;y++){a[(y*w+x)*3+c]=s/n;s+=t[(Math.min(h-1,y+r+1)*w+x)*3+c]-t[(Math.max(0,y-r)*w+x)*3+c]}}
+  }return a}
+function photoFinish(acc,n,W,H){
+  const k=1/n,w4=Math.max(1,W>>2),h4=Math.max(1,H>>2),hi=new Float32Array(w4*h4*3);
+  for(let y=0;y<h4;y++)for(let x=0;x<w4;x++)for(let c=0;c<3;c++){let s=0;for(let j=0;j<4;j++)for(let i=0;i<4;i++){const yy=Math.min(H-1,y*4+j),xx=Math.min(W-1,x*4+i);s+=Math.max(0,acc[(yy*W+xx)*3+c]*k-0.6)}hi[(y*w4+x)*3+c]=s/16}
+  const b1=photoBlur(hi.slice(),w4,h4,1),b2=photoBlur(hi.slice(),w4,h4,3),b3=photoBlur(hi.slice(),w4,h4,8),halo=new Float32Array(hi.length);
+  for(let i=0;i<halo.length;i++) halo[i]=(b1[i]*0.5+b2[i]*0.35+b3[i]*0.25)*0.45;
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d"),img=g.createImageData(W,H),d=img.data;
+  const srgb=x=>{x=x<0?0:x>1?1:x;return x<=0.0031308?x*12.92:1.055*Math.pow(x,1/2.4)-0.055};
+  for(let ys=0;ys<H;ys++){const y=H-1-ys,fy=Math.max(0,Math.min(h4-1,ys/4-0.5)),y0=Math.floor(fy),y1=Math.min(h4-1,y0+1),ty=fy-y0;
+    for(let x=0;x<W;x++){const fx=Math.max(0,Math.min(w4-1,x/4-0.5)),x0=Math.floor(fx),x1=Math.min(w4-1,x0+1),tx=fx-x0,s=(ys*W+x)*3,o=(y*W+x)*4,v=[0,0,0];
+      for(let c=0;c<3;c++){const h=(halo[(y0*w4+x0)*3+c]*(1-tx)+halo[(y0*w4+x1)*3+c]*tx)*(1-ty)+(halo[(y1*w4+x0)*3+c]*(1-tx)+halo[(y1*w4+x1)*3+c]*tx)*ty;v[c]=acc[s+c]*k+h}
+      const lum=0.2126*v[0]+0.7152*v[1]+0.0722*v[2],w=Math.min(1,Math.max(0,lum/0.6));
+      v[0]=v[0]*(1-w)*0.985+v[0]*w*1.025;v[1]=v[1];v[2]=v[2]*(1-w)*1.02+v[2]*w*0.97;
+      const rr=Math.hypot((x-W/2)/(W/2),(y-H/2)/(H/2)),vig=1-0.2*Math.pow(Math.max(rr-0.6,0),1.6);
+      for(let c=0;c<3;c++){let q=srgb(v[c]);q+=0.14*(q-0.5)*(1-Math.abs(2*q-1));q=q*vig+(Math.random()-0.5)*0.012;d[o+c]=Math.max(0,Math.min(255,Math.round(q*255)))}
+      d[o+3]=255}}
+  g.putImageData(img,0,0);return cv}
+// n images moyennées : bords nets, léger flou de profondeur, soleil étendu (ombres douces), lumière du ciel venant de partout avec ses ombres
+async function photo3D(v,o){
+  const R=v.renderer,cam=v.cam,sc=v.scene,gl=R.getContext(),sz=R.getSize(new THREE.Vector2()),pr=R.getPixelRatio(),cw=sz.x,ch=sz.y;
+  const W=o.W,H=Math.max(2,Math.round(W*ch/cw)),n=o.n;let sun=null,hemi=null;
+  sc.traverse(x=>{if(x.isDirectionalLight&&x.castShadow&&!sun) sun=x;if(x.isHemisphereLight&&!hemi) hemi=x});
+  const P0=cam.position.clone(),Q0=cam.quaternion.clone(),asp0=cam.aspect;
+  let T0=v.controls&&v.controls.target?v.controls.target.clone():null;if(!T0||T0.distanceTo(P0)<0.3) T0=P0.clone().add(cam.getWorldDirection(new THREE.Vector3()).multiplyScalar(8));
+  const fwd=T0.clone().sub(P0).normalize(),rt=new THREE.Vector3().crossVectors(fwd,cam.up).normalize(),up=new THREE.Vector3().crossVectors(rt,fwd).normalize(),dist=P0.distanceTo(T0);
+  const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
+  const lin=new Float32Array(256);for(let i=0;i<256;i++){const c=i/255;lin[i]=c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4)}
+  const acc=new Float32Array(W*H*3),px=new Uint8Array(W*H*4);
+  const sunOk=!!sun&&sun.intensity>0.5,skyOn=sunOk&&v.mode!=="int",hI=hemi?hemi.intensity:0,share=0.55;let sky=null,sp0=null,tg=null,sd=null,sdist=0,t1=null,t2=null;
+  if(sun){sp0=sun.position.clone();tg=sun.target.position.clone();sd=sp0.clone().sub(tg);sdist=sd.length();sd.normalize();
+    t1=new THREE.Vector3().crossVectors(sd,new THREE.Vector3(0,1,0));if(t1.lengthSq()<1e-6) t1.set(1,0,0);t1.normalize();t2=new THREE.Vector3().crossVectors(t1,sd).normalize()}
+  if(skyOn){sky=new THREE.DirectionalLight(0xbfd8f5,0);sky.castShadow=true;const m=o.phone?1024:2048;sky.shadow.mapSize.set(m,m);
+    ["left","right","top","bottom","near","far"].forEach(k=>{sky.shadow.camera[k]=sun.shadow.camera[k]});sky.shadow.camera.updateProjectionMatrix();
+    sky.shadow.bias=sun.shadow.bias;sky.shadow.normalBias=sun.shadow.normalBias;sc.add(sky);sc.add(sky.target);sky.target.position.copy(tg);if(hemi) hemi.intensity=hI*(1-share)}
+  const col=new THREE.Color(),col2=new THREE.Color(0xf4f2ea);
+  try{
+    R.setPixelRatio(1);R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
+    for(let f=0;f<n;f++){
+      if(o.stop&&o.stop()) throw {code:"stop"};const k=f+1;
+      cam.setViewOffset(W,H,hal(k,2)-0.5,hal(k,3)-0.5,W,H);
+      const a=2*Math.PI*hal(k,5),r=0.0012*dist*Math.sqrt(hal(k,7));cam.position.copy(P0).addScaledVector(rt,Math.cos(a)*r).addScaledVector(up,Math.sin(a)*r);cam.lookAt(T0);
+      if(sun){const sa=2*Math.PI*hal(k,11),sr=0.02*Math.sqrt(hal(k,13));sun.position.copy(tg).addScaledVector(sd.clone().addScaledVector(t1,Math.cos(sa)*sr).addScaledVector(t2,Math.sin(sa)*sr).normalize(),sdist)}
+      if(sky){const u1=(hal(k,17)+f*0.618034)%1,u2=hal(k,19),phi=2*Math.PI*u1,ct=Math.sqrt(1-u2*0.96),st=Math.sqrt(1-ct*ct);
+        sky.position.set(Math.cos(phi)*st,ct,Math.sin(phi)*st).multiplyScalar(sdist).add(tg);col.setHex(0xbfd8f5).lerp(col2,0.5*(1-ct)).convertSRGBToLinear();sky.color.copy(col);sky.intensity=hI*share*1.1}
+      R.shadowMap.needsUpdate=true;R.render(sc,cam);
+      gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,px);for(let i=0,j=0;i<W*H*3;i+=3,j+=4){acc[i]+=lin[px[j]];acc[i+1]+=lin[px[j+1]];acc[i+2]+=lin[px[j+2]]}
+      if(o.onProgress) o.onProgress((f+1)/n);await new Promise(res=>setTimeout(res,0));
+    }
+    return photoFinish(acc,n,W,H);
+  }finally{
+    cam.clearViewOffset();cam.position.copy(P0);cam.quaternion.copy(Q0);cam.aspect=asp0;cam.updateProjectionMatrix();
+    R.setPixelRatio(pr);R.setSize(cw,ch,false);
+    if(sun) sun.position.copy(sp0);if(hemi) hemi.intensity=hI;if(sky){sc.remove(sky);sc.remove(sky.target);if(sky.shadow.map) sky.shadow.map.dispose()}
+  }
+}
+
 function snap3D(m){
   try{
     if(typeof THREE==="undefined"||!O().d3) return null;
@@ -6884,7 +6983,7 @@ function renderExamples(){const g=document.getElementById("exgrid");if(!g) retur
       <span class="exmeta">${m.n} chambres · ${fmt(m.builtArea)} m² · terrain de ${fmt(m.plot)} m² à ${m.lieu}</span>
       <div class="excost"><span>Coût estimé des travaux</span><b>${F(m.total)}</b></div>
       <button type="button" class="ghost" data-ex="${i}">Partir de cet exemple</button></div></article>`}).join("");
-  g.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{cur=Object.assign({},DEF,EXAMPLES[+b.dataset.ex],{filled:true,pv:3});writeForm(cur);location.hash="creation"});
+  g.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{cur=Object.assign({},DEF,EXAMPLES[+b.dataset.ex],{filled:true,pv:4});writeForm(cur);location.hash="creation"});
 }
 /* ---------- Page résultat : onglets ---------- */
 function syncRes(){
@@ -7621,10 +7720,32 @@ function area3D(host,m){
   if(m.pro&&m.pro.kind==="com"){const L0=m.levels[0],u1=(L0.find(r=>r.shop)||{}).u;rooms=L0.filter(r=>r.shop).concat(L0.filter(r=>!r.shop&&r.t!=="out"&&r.u===u1)).map(r=>({n:r.n,li:0,u:r.u}))}
   rooms=rooms.slice(0,40);var ROOMS=rooms}
   const rooms=ROOMS,lvShort=li=>((mi.planLevels||[]).find(x=>x.li===li)||{short:lvName(li,true)}).short;
+  // rendu photo : image fine, affichée dans une fenêtre, à télécharger
+  const photoUI=async()=>{
+    const v=viewer;if(!v||!v.renderer||st.mode==="tour"||st.mode==="cao") return;
+    const phoneP=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<900;
+    const box=document.createElement("div");box.className="photo3d";box.setAttribute("role","dialog");box.setAttribute("aria-label","Rendu photo");
+    box.innerHTML=`<div class="pmsg" data-p="msg">Création de l'image…</div><div class="pbar"><i data-p="bar"></i></div><div class="prow"><button type="button" class="sec" data-p="cancel">Annuler</button></div>`;
+    three.appendChild(box);let stop=false,url=null;const pq=k=>box.querySelector(`[data-p="${k}"]`);
+    const close=()=>{stop=true;if(url) URL.revokeObjectURL(url);box.remove()};
+    pq("cancel").onclick=close;
+    cancelAnimationFrame(v.raf);
+    try{
+      const cv=await photo3D(v,{W:window.__photoW||(phoneP?1280:1920),n:window.__photoN||(phoneP?20:40),phone:phoneP,mode:st.mode,stop:()=>stop||viewer!==v,onProgress:p=>{const b=pq("bar");if(b) b.style.width=Math.round(p*100)+"%"}});
+      if(stop||viewer!==v) return;
+      const blob=await new Promise(res=>cv.toBlob(res,"image/jpeg",0.93));url=URL.createObjectURL(blob);
+      box.innerHTML=`<img alt="Rendu photo de la maquette 3D" src="${url}"><div class="prow"><a class="pbtn" href="${url}" download="architmind-rendu-photo.jpg">Télécharger l'image</a><button type="button" class="sec" data-p="close">Fermer</button></div>`;
+      pq("close").onclick=close;
+    }catch(e){
+      if(!(e&&e.code==="stop")&&box.isConnected){box.innerHTML=`<div class="pmsg">Le rendu photo n'a pas pu se faire sur cet appareil.</div><div class="prow"><button type="button" class="sec" data-p="close">Fermer</button></div>`;pq("close").onclick=close}
+    }finally{if(viewer===v&&v.loop){v.loop()}}
+  };
   const ctl=()=>{
     if(st.mode==="ext"||st.mode==="cao") q("ctl").innerHTML=`<button type="button" data-c="spin" aria-pressed="${st.spin}">Rotation</button><button type="button" data-c="roof" aria-pressed="${!st.roof}">Sans toit</button>${m.levels.length>1&&!m.site?`<button type="button" data-c="upper" aria-pressed="${!st.upper}">Masquer ${m.levels.length>2?"les étages":"l'étage"}</button>`:""}`;
     else q("ctl").innerHTML="";
+    if(st.mode==="ext"||st.mode==="int") q("ctl").insertAdjacentHTML("beforeend",`<button type="button" data-c="photo">Rendu photo</button>`);
     q("ctl").querySelectorAll("button").forEach(b=>b.onclick=()=>{const c=b.dataset.c;
+      if(c==="photo"){photoUI();return}
       if(c==="spin"){st.spin=!st.spin;if(viewer) viewer.controls.autoRotate=st.spin}
       if(c==="roof"){st.roof=!st.roof;if(viewer) viewer.roofGrp.visible=st.roof&&st.upper}
       if(c==="upper"){st.upper=!st.upper;if(viewer){viewer.levels.forEach((g,i)=>{if(i>0) g.visible=st.upper});viewer.roofGrp.visible=st.roof&&st.upper}}
@@ -8078,7 +8199,7 @@ function wizInit(){const f=$("#f");if(!f||!$("#wizhead")) return;
     if(WIZ.cur===2&&!pmOk()) return;
     e.hidden=true;wizSet(Math.min(3,WIZ.cur+1));top()});
   // « Pas d'idée ? » : une villa de 3 chambres dans la ville choisie, affichée tout de suite (ce n'est pas un plan du quota)
-  $("#wizex").addEventListener("click",()=>{cur=Object.assign({},DEF,EXAMPLES[0],{filled:true,pv:3,city:$("#city").value||DEF.city});writeForm(cur);
+  $("#wizex").addEventListener("click",()=>{cur=Object.assign({},DEF,EXAMPLES[0],{filled:true,pv:4,city:$("#city").value||DEF.city});writeForm(cur);
     level=null;SHOW3D=false;RTAB="plan";showResult();toast("Exemple : une villa sans étage de 3 chambres. Changez les réglages pour votre terrain.")})}
 // pictogrammes (sortes de bâtiments) et petits plans (dispositions), dessinés au trait comme le reste du site
 const CHIPI={
@@ -8167,7 +8288,7 @@ const stG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},stS=(k,v
 const XP_BUD={"25":{max:25e6,txt:"moins de 25 millions"},"50":{max:50e6,txt:"25 à 50 millions"},"100":{max:100e6,txt:"50 à 100 millions"},"200":{max:200e6,txt:"100 à 200 millions"},"max":{max:Infinity,txt:"plus de 200 millions"},"?":{max:null,txt:""}};
 const XP_STD=["luxe","haut","std","eco"],XP_TYPES=["pp","r1","r2"];
 function xpParams(city,area,n,std,type,extra){const dm=dimsFrom(area,"rect",0),C=CITIES[city];
-  return Object.assign({},DEF,{area,shape:"rect",W:dm.W,D:dm.D,fw:0,city,cityU:true,zone:C.zone,or:"S",type,n,std,pm:PRICE[std],pmU:false,style:"auto",toit:"auto",inno:true,cov:0,ra:5,rl:3,filled:true,pv:3,seed:1,garage:0,piscine:false},extra||{})}
+  return Object.assign({},DEF,{area,shape:"rect",W:dm.W,D:dm.D,fw:0,city,cityU:true,zone:C.zone,or:"S",type,n,std,pm:PRICE[std],pmU:false,style:"auto",toit:"auto",inno:true,cov:0,ra:5,rl:3,filled:true,pv:4,seed:1,garage:0,piscine:false},extra||{})}
 // pièces réduites faute de place (note du moteur « Les pièces ont été réduites de 26 % »)
 const xpRed=m=>{let r=0;(m.notes||[]).forEach(x=>{const t=typeof x==="string"?x:(x&&x.t)||"",k=t.match(/réduites de (\d+)\s?%/);if(k) r=Math.max(r,+k[1])});return r};
 // le nombre d'étages : la maison la plus basse dont les pièces gardent leur taille (réduction de 10 % au plus)
