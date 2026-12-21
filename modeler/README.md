@@ -1,0 +1,37 @@
+# Modeleur 3D d'ArchitMind — code source
+
+Le fichier `modeler.js` (chargé par le site) est **fabriqué** à partir du dossier `src/`. Ne modifiez pas `modeler.js` à la main.
+
+## Construire
+```
+cd modeler
+npm install three@0.170.0 zustand@5.0.2 esbuild@0.24.0 typescript@5.7.2 @types/three@0.170.0
+npm run check   # vérifie les types
+npm run build   # écrit modeler.js
+```
+Tests de la géométrie : `npx esbuild test/geo.ts --bundle --platform=node --outfile=test/geo.cjs && node test/geo.cjs`
+
+## Organisation
+| Dossier | Rôle |
+|---|---|
+| `src/scene` | Scène three.js : rendu à la demande, caméras perspective / parallèle, grille, axes, lumière, ombres, navigation (clic molette = orbite, Maj + clic molette = déplacer, molette = zoom vers le curseur), vues prédéfinies |
+| `src/geometry` | Modèle B-rep simplifié (sommets, arêtes, faces avec trous) : faces créées quand un contour se ferme, faces coupées par une ligne, fenêtres = trous, Pousser/Tirer, fusion des faces dans le prolongement ; affichage en un seul maillage |
+| `src/snapping` | Accrochage : extrémités, milieux, arêtes, faces, sol, inférences d'axe (rouge X, vert Y, bleu Z), verrouillage d'axe |
+| `src/tools` | Un outil = une classe (`activate`, `deactivate`, `onPointerDown/Move/Up`, `onKeyDown`, `onVCB` pour les cotes tapées) |
+| `src/history` | Annuler / Rétablir illimité (Ctrl + Z / Ctrl + Y) : chaque commande garde l'état avant et après |
+| `src/io` | Enregistrer / ouvrir en JSON, export OBJ, image PNG, brouillon automatique dans le navigateur |
+| `src/ui` | Barre d'outils, vues, fichier, barre d'état avec saisie des cotes, panneau Propriétés, style |
+| `src/store.ts` | État central (Zustand) |
+
+## Raccourcis
+Espace sélection · L ligne · R rectangle · C cercle / polygone · P pousser / tirer · T mètre · E gomme · B peinture · O orbite · H main · Maj + Z tout voir · Ctrl + Z / Ctrl + Y · Ctrl + S enregistrer · Ctrl + O ouvrir · Suppr effacer la sélection · flèches ou X / Y / Z : verrouiller un axe pendant le tracé.
+Cotes : tapez la valeur puis Entrée (« 2,5 », « 250cm », « 4;3 » pour un rectangle, « 12c » pour 12 côtés).
+
+## Étapes
+1. Scène, navigation, grille — fait
+2. Ligne, Rectangle (et Cercle), faces automatiques, division des faces — fait
+3. Pousser / Tirer — fait
+4. Accrochage et saisie des cotes — fait
+5. Déplacer / Rotation / Échelle — à faire
+6. Annuler / Rétablir et sauvegarde JSON — fait (avec brouillon automatique)
+7. Groupes et composants, matériaux, calques, export GLB, import GLTF / OBJ — à faire (peinture de faces et export OBJ / PNG déjà là)

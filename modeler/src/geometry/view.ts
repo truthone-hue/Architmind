@@ -1,0 +1,69 @@
+// Affichage du modèle : toutes les faces dans un seul maillage (rapide même avec des milliers de faces),
+// toutes les arêtes dans un seul tracé ; correspondance triangle → face pour la sélection à la souris.
+import * as THREE from "three";
+import { Model, Face } from "./model";
+import { V3, newell, norm, planeBasis, to2, dot, cross, sub } from "./vec";
+
+export const FRONT = "#f2efe9", BACK = "#9fb0c8", SEL = "#2f6fdf";
+
+export class ModelView {
+  group = new THREE.Group();
+  private front: THREE.Mesh; private back: THREE.Mesh; private lines: THREE.LineSegments;
+  private selFaces: THREE.Mesh; private selLines: THREE.LineSegments; private hover: THREE.Mesh;
+  triFace: number[] = []; edgeIds: number[] = []; private builtVersion = -1;
+  private bbox: THREE.Box3 | null = null;
+  constructor(public model: Model) {
+    const fm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0, side: THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    const bm = new THREE.MeshStandardMaterial({ color: BACK, roughness: 0.9, side: THREE.BackSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    this.front = new THREE.Mesh(new THREE.BufferGeometry(), fm); this.back = new THREE.Mesh(this.front.geometry, bm);
+    this.front.castShadow = this.front.receiveShadow = true; this.back.castShadow = true; this.back.receiveShadow = true;
+    this.lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x1d1f22 }));
+    this.selFaces = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SEL, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+    this.selLines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: SEL, depthTest: false, transparent: true }));
+    this.hover = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SEL, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+    this.selLines.renderOrder = 5; this.group.add(this.front, this.back, this.lines, this.selFaces, this.selLines, this.hover);
+  }
+  /** Triangles d'une face (positions), dans le bon sens. */
+  triangulate(f: Face): V3[] {
+    const m = this.model, pts = f.loop.map(v => m.p(v)), n = norm(newell(pts)), [u, w] = planeBasis(n), o = pts[0];
+    const contour = pts.map(p => new THREE.Vector2(...to2(p, o, u, w))), holesP = f.holes.map(h => h.map(v => m.p(v)));
+    const holes = holesP.map(h => h.map(p => new THREE.Vector2(...to2(p, o, u, w))));
+    const all = [...pts, ...holesP.flat()], tris = THREE.ShapeUtils.triangulateShape(contour, holes), out: V3[] = [];
+    for (const [a, b, c] of tris) { let A = all[a], B = all[b], C = all[c]; if (dot(cross(sub(B, A), sub(C, A)), n) < 0) [B, C] = [C, B]; out.push(A, B, C); }
+    return out;
+  }
+  sync(force = false) {
+    const m = this.model; if (!force && m.version === this.builtVersion) return false; this.builtVersion = m.version;
+    const pos: number[] = [], nor: number[] = [], col: number[] = [], tf: number[] = [], c = new THREE.Color();
+    for (const f of m.faces.values()) {
+      let tris: V3[]; try { tris = this.triangulate(f); } catch { continue; }
+      const n = norm(newell(f.loop.map(v => m.p(v)))); c.set(f.color || FRONT);
+      for (let i = 0; i < tris.length; i++) { pos.push(...tris[i]); nor.push(...n); col.push(c.r, c.g, c.b); if (i % 3 === 0) tf.push(f.id); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.computeBoundingSphere(); g.computeBoundingBox();
+    this.front.geometry.dispose(); this.front.geometry = g; this.back.geometry = g; this.triFace = tf;
+    const lp: number[] = [], ids: number[] = [];
+    for (const [id, [a, b]] of m.edges) { lp.push(...m.p(a), ...m.p(b)); ids.push(id); }
+    const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(lp, 3)); this.lines.geometry.dispose(); this.lines.geometry = lg; this.edgeIds = ids;
+    const b = m.bounds(); this.bbox = b ? new THREE.Box3(new THREE.Vector3(...b.min), new THREE.Vector3(...b.max)) : null;
+    return true;
+  }
+  bounds() { return this.bbox; }
+  /** Face sous le rayon : id, point, normale. */
+  pickFace(ray: THREE.Ray): { face: number; point: THREE.Vector3; normal: THREE.Vector3 } | null {
+    const rc = new THREE.Raycaster(ray.origin, ray.direction); const hits = rc.intersectObject(this.front, false).concat(rc.intersectObject(this.back, false)).sort((a, b) => a.distance - b.distance);
+    const h = hits[0]; if (!h || h.faceIndex == null) return null;
+    const id = this.triFace[h.faceIndex]; const f = this.model.faces.get(id); if (!f) return null;
+    return { face: id, point: h.point, normal: new THREE.Vector3(...this.model.normal(f)) };
+  }
+  private facesGeom(ids: number[]) { const p: number[] = []; for (const id of ids) { const f = this.model.faces.get(id); if (f) try { for (const t of this.triangulate(f)) p.push(...t); } catch { /* face invalide */ } } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); return g; }
+  setSelection(faces: number[], edges: number[]) {
+    this.selFaces.geometry.dispose(); this.selFaces.geometry = this.facesGeom(faces);
+    const lp: number[] = []; const all = new Set(edges);
+    for (const id of faces) { const f = this.model.faces.get(id); if (f) for (const r of this.model.rings(f)) r.forEach((v, i) => { const e = this.model.edgeBetween(v, r[(i + 1) % r.length]); if (e !== undefined) all.add(e); }); }
+    for (const e of all) { const ab = this.model.edges.get(e); if (ab) lp.push(...this.model.p(ab[0]), ...this.model.p(ab[1])); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(lp, 3)); this.selLines.geometry.dispose(); this.selLines.geometry = g;
+  }
+  setHover(face: number | null) { this.hover.geometry.dispose(); this.hover.geometry = this.facesGeom(face == null ? [] : [face]); }
+}
