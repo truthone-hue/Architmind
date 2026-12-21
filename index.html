@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-N2UVnxfCB0ywJVuFnHzi8ZX9TENNTnOAR0q4DvbTaGw=' 'sha256-kyStkh5KqkEAE6W7cqjHnk8UESmuOktsZgZejEZSzHo=' 'sha256-Q+OEVFo9QYuJI3o1ghhFNovXD8d0LSUdbKOIFqnja7I=' 'sha256-dXg/k6S5nwFHCfjApWelH9V3XHnyVaPDPK3oQGBmQi0=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-R46nD8H4Hlv4c6kofOk7lXVbLm8uGvsHbh7oCTTV2wA=' 'sha256-o+ktIgpfP2ktvBht/0I5cMaCjbfD0LP/Y5yLajuM4HU=' 'sha256-Q+OEVFo9QYuJI3o1ghhFNovXD8d0LSUdbKOIFqnja7I=' 'sha256-3465aCHQ/oCeXw7Xu+oWEdr3MShXhG/CTC6fDhKvgR0=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architmind CI · Plans de maison, coût des travaux et 3D</title>
@@ -1849,7 +1849,7 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
     <nav class="fcol" aria-label="Découvrir"><h4>Découvrir</h4><a href="#accueil" data-en="Home">Accueil</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions fréquentes</a></nav>
     <div class="fcol"><h4>Couverture</h4><span><b class="nvilles">66</b> villes et communes</span><span>Côte d'Ivoire et Afrique de l'Ouest</span><span>De la villa à l'immeuble R+10</span></div>
     <div class="fbottom">
-      <span>© 2026 Architmind CI · v73 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
+      <span>© 2026 Architmind CI · v74 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
       <nav class="flegal" aria-label="Informations légales"><a href="conditions.html">Conditions d'utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="remboursement.html">Remboursement</a><a href="mentions-legales.html">Mentions légales</a></nav>
       <span class="pcredit">Photos d'illustration : Unsplash</span>
     </div>
@@ -2035,6 +2035,14 @@ function defaults3dBase(m){const z=m.zone;return {facade:(z==="savane"||z==="sah
 // modèle réel d'une maison : réglages de sa zone et de sa finition, puis particularités du pays ; win : type de fenêtre montré en 3D
 function modele3d(m){const F=FIN3D[m.std]||FIN3D.std,house=!m.pro&&!m.isTower;if(!house) return Object.assign({win:"coul"},styleVar(m).mod);
   const P=PAYS_3D[paysDe(m.p&&m.p.city)];return Object.assign({win:F.win},(MODELES[m.zone]||MODELES.cote)[m.std]||{},P?P(m.std):{},styleVar(m).mod)}
+// détails d'architecte de la maquette (étape 19) : encadrements de fenêtres en saillie, bandeaux entre étages, dalle de toit épaisse,
+// pilier d'accent en brique ou en pierre près de l'entrée, auvent au-dessus de la porte. Styles modernes : gris anthracite ; les autres : teinte des rives.
+function det3d(m,MOD){const st=m&&m.style,sd=(m&&m.p&&+m.p.seed)||1,modern=/^(moderne|urbain|contemporain|mini)$/.test(st||""),house=!m.pro&&!m.isTower&&!m.site;
+  const light=MOD.trim||0xF4F1EA,dark=st==="urbain"?0x3A3D42:0x55595D;
+  if(modern) return {sur:dark,band:dark,fascia:0x3A3D41,pillar:house?(st==="urbain"||sd%2===0?"brique":"pierre"):null,canopy:house,posts:house,fins:house,sw:0.15,sd:0.16};
+  if(/^(tropical|colonial|mediterraneen)$/.test(st||"")) return {sur:light,band:light,fascia:null,pillar:null,canopy:house,sw:0.12,sd:0.08};
+  if(st==="afro"||st==="bio") return {sur:null,band:0x8A6A4F,fascia:null,pillar:null,canopy:house,sw:0.12,sd:0.08};
+  return {sur:light,band:light,fascia:null,pillar:null,canopy:house,sw:0.12,sd:0.1}}
 // réglages choisis dans l'éditeur 3D (p.o3) : toiture, pente, débord, hauteur sous plafond, façade, couleurs, menuiseries, sol
 function o3Of(m){const o=m&&m.p&&m.p.o3,r={};if(!o||typeof o!=="object") return r;
   if(["plat","mono","deux"].includes(o.roof)) r.roof=o.roof;if(["tole","tuile"].includes(o.roofMat)) r.roofMat=o.roofMat;
@@ -5461,6 +5469,21 @@ function big3D(m,L,y0,K){const {roofGrp,inner,box,cyl,M,X,Z,T,std}=K,P=m.pro,d=n
     L.filter(r=>r.n==="Cour plantée").forEach(r=>{const k=Math.max(1,Math.min(5,Math.round(r.w/9)));trees3D(inner,Array.from({length:k},(_,i)=>[X(r.x+r.w*(i+0.5)/k),Z(r.y+r.h/2),r.h>=9?1.2:0.9]),M)})}
 }
 // « Vue maquette » : fond clair, horizon qui s'estompe, toit et étages retirés, caméra en hauteur (comme une maquette d'architecte)
+// affichage « Croquis » façon SketchUp : bâtiment en blanc et gris, traits noirs sur les arêtes, ciel clair ; brique, pierre et bois gardent leur texture
+function croqToggle(st){const v=viewer;if(!v||typeof THREE==="undefined") return;
+  if(!v._croq){const keep=new Map(),lines=[],mk=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:1,metalness:0,envMapIntensity:0.12},o||{}));
+    const white=mk(0xF7F6F3),grey=mk(0xBFC2C5),dark=mk(0x4A4D52),glass=mk(0x8FB4D2,{roughness:0.15,transparent:true,opacity:0.6,envMapIntensity:0.5}),edge=new THREE.LineBasicMaterial({color:0x1d1f22,transparent:true,opacity:0.85});
+    const conv=mt=>{if(Array.isArray(mt)) return mt.map(conv);if(!mt||!mt.isMaterial||!mt.color) return mt;if(mt.userData&&mt.userData.croq==="keep") return mt;
+      if(mt.transparent&&mt.opacity<0.95) return glass;const c=mt.color,l=0.2126*c.r+0.7152*c.g+0.0722*c.b;return l<0.4?dark:l<0.62?grey:white};
+    const add=o=>{if(!o.isMesh||o.isInstancedMesh||!o.visible&&o.parent&&o.parent.visible) return;keep.set(o,o.material);o.material=conv(o.material);
+      const g=o.geometry;if(g&&g.attributes&&g.attributes.position&&g.attributes.position.count<20000){const l=new THREE.LineSegments(new THREE.EdgesGeometry(g,28),edge);l.raycast=()=>{};o.add(l);lines.push(l)}};
+    v.levels.forEach(l=>(l.userData.shell||l).traverse(add));v.roofGrp.traverse(add);v.scene.children.forEach(o=>{if(o.userData&&o.userData.croq) o.traverse(add)});
+    const c=document.createElement("canvas");c.width=4;c.height=256;const g=c.getContext("2d"),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,"#5E9FD6");gr.addColorStop(0.55,"#BFD9EE");gr.addColorStop(1,"#EEF3F6");g.fillStyle=gr;g.fillRect(0,0,4,256);
+    const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding,hid=[];
+    v.scene.traverse(o=>{if(o.isMesh&&o.visible&&o.material&&o.material.side===THREE.BackSide&&o.geometry&&/Sphere/.test(o.geometry.type)){hid.push(o);o.visible=false}});
+    v._croq={keep,lines,bg:v.scene.background,fog:v.scene.fog,tx,hid};v.scene.background=tx;v.scene.fog=null}
+  else{const q=v._croq;q.keep.forEach((mt,o)=>{o.material=mt});q.lines.forEach(l=>{if(l.parent) l.parent.remove(l);l.geometry.dispose()});v.scene.background=q.bg;v.scene.fog=q.fog;q.hid.forEach(o=>{o.visible=true});q.tx.dispose();v._croq=null}
+  st.croq=!!v._croq}
 function maqToggle(st){const v=viewer;if(!v||typeof THREE==="undefined") return;
   if(!v._maq){const big=Math.max(v.W,v.D),bg=new THREE.Color(0xf2f0ec);v._maq={bg:v.scene.background,fog:v.scene.fog,cp:v.cam.position.clone(),ct:v.controls.target.clone(),roof:st.roof,upper:st.upper,hid:[],pol:v.controls.maxPolarAngle};
     v.scene.background=bg;v.scene.fog=new THREE.Fog(bg.getHex(),big*1.1,big*2.3);
@@ -5504,7 +5527,7 @@ function mount3D(el,m,o,st){
   const sc=Math.max(big*0.8,HT*0.9);Object.assign(sun.shadow.camera,{left:-sc,right:sc,top:sc,bottom:-sc,near:1,far:Math.max(big*5,HT*7)});sun.shadow.camera.updateProjectionMatrix();
   const shm=phone?1024:(renderer.capabilities.maxTextureSize>=4096?4096:2048);sun.shadow.mapSize.set(shm,shm);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.03;scene.add(sun);scene.add(sun.target);
   // matériaux ; FIN : palette du niveau de finition
-  const FIN=FIN3D[m.std]||FIN3D.std,MOD=modele3d(m.site?m.unit:m); // MOD : modèle réel de la maison (fenêtres, pan de façade du séjour, débords de toit)
+  const FIN=FIN3D[m.std]||FIN3D.std,MOD=modele3d(m.site?m.unit:m),DET=st.mode==="edit"?{}:det3d(m.site?Object.assign({},m.unit,{site:false}):m,MOD); // MOD : modèle réel de la maison (fenêtres, pan de façade du séjour, débords de toit)
   const std=(p)=>new THREE.MeshStandardMaterial(Object.assign({roughness:0.85,metalness:0,envMapIntensity:inside?0.2:0.4},p));
   const facade={enduit:std({map:T.plaster,color:o.wall,roughness:0.95}),btc:std({map:T.btc,roughness:0.95}),pierre:std({map:T.stone,roughness:0.9}),bois:std({map:T.wood,roughness:0.75}),beton:std({map:T.concrete,color:0xB9B4AA,roughness:0.92})}[o.facade]||std({map:T.plaster,color:o.wall});
   const M={facade,inner:std({map:T.plaster,color:0xF6F4EF,roughness:0.95}),ceil:std({color:FIN.ceil,roughness:1}),
@@ -5515,6 +5538,9 @@ function mount3D(el,m,o,st){
     roofFlat:std({map:T.concrete,color:MOD.roofTop||0xC9C6C0,roughness:0.95}),
     roofPitch:o.roofMat==="tuile"?std({map:T.tuile,roughness:0.8}):std({map:T.rib,color:o.roofColor,metalness:0.55,roughness:0.42}),
     coping:std({color:FIN.trim,roughness:0.7}),
+    sur:DET.sur?std({map:T.plaster,color:DET.sur,roughness:0.8}):null,band:DET.band?std({map:T.plaster,color:DET.band,roughness:0.8}):null,
+    fascia:DET.fascia?std({map:T.plaster,color:DET.fascia,roughness:0.75}):null,
+    pillar:DET.pillar==="brique"?Object.assign(std({map:T.btc,color:0xC9835F,roughness:0.95}),{userData:{croq:"keep"}}):DET.pillar==="pierre"?Object.assign(std({map:T.stone,color:0x8E8F8C,roughness:0.92}),{userData:{croq:"keep"}}):null,
     glass:new THREE.MeshStandardMaterial({color:0x1f3340,metalness:0.95,roughness:0.04,transparent:true,opacity:inside?0.18:0.5,envMapIntensity:1.8,side:THREE.DoubleSide,emissive:S.night&&!inside?0xffc27a:0x000000,emissiveIntensity:S.night?0.35:0}),
     frame:std({color:{anthra:0x33383c,blanc:0xf2f2f0,bois:0x7a4f2e}[o.frame]||0x33383c,metalness:o.frame==="bois"?0:0.6,roughness:0.4}),
     door:std({color:0x5a3a24,roughness:0.55}),metal:std({color:0x2c2f31,metalness:0.8,roughness:0.35}),
@@ -5532,6 +5558,7 @@ function mount3D(el,m,o,st){
     lamp:new THREE.MeshStandardMaterial({color:0xfff1d6,emissive:0xffd9a0,emissiveIntensity:lightsOn?1.4:0.05,roughness:0.5}),
     car:std({color:0x2E4C6D,metalness:0.6,roughness:0.28}),tire:std({color:0x151515,roughness:0.9})};
   if(!M.floorNight) M.floorNight=M.floorMain;
+  [M.accent,M.accent2].forEach(x=>{if(x) x.userData.croq="keep"}); // le croquis garde la pierre et le bois
   if(INO.has("claustra")) M.claustra=std({map:clauTex(),color:0xffffff,roughness:0.9,alphaTest:0.5,side:THREE.DoubleSide});
   if(INO.has("pluie")) M.rainTank=std({color:0x2E5B4C,roughness:0.55});
   // ordinateur : sols et murs intérieurs en relief (joints du carrelage, lames du parquet, grain de l'enduit)
@@ -5634,7 +5661,7 @@ function mount3D(el,m,o,st){
   if(m.p.citerne&&!m.site){const cx=X(m.rl*0.5+0.4),cz=Z(0.9);[[-0.6,-0.6],[0.6,-0.6],[-0.6,0.6],[0.6,0.6]].forEach(([a,b])=>box(0.12,4,0.12,cx+a,2,cz+b,M.metal));box(1.6,0.12,1.6,cx,4.05,cz,M.metal);cyl(0.75,0.75,1.6,cx,4.9,cz,new THREE.MeshStandardMaterial({name:"tank",color:0x1f4e8c,roughness:0.6}),null,24)}
   /* --- bâtiment --- */
   const base=m.zone==="cote"?0.5:0.3;
-  if(!m.site&&!cao) box(m.bw+0.3,base,m.bd+0.3,X(m.bx+m.bw/2),base/2,Z(m.by+m.bd/2),M.plinth);
+  if(!m.site&&!cao) box(m.bw+0.3,base,m.bd+0.3,X(m.bx+m.bw/2),base/2,Z(m.by+m.bd/2),M.plinth).userData.croq=1;
   const levels=[],ceils=[],roofGrp=new THREE.Group();scene.add(roofGrp);
   let roomSel=null;
   if(inside&&!m.site){const all=m.levels.flatMap((L,li)=>L.map(r=>Object.assign({li},r)));roomSel=all.find(r=>r.n===st.room&&r.li===st.roomLi&&(st.roomU===undefined||r.u===st.roomU))||all.find(r=>r.n===st.room&&r.li===st.roomLi)||all.find(r=>/^Séjour/.test(r.n))||all[0]}
@@ -5666,6 +5693,9 @@ function mount3D(el,m,o,st){
     P(len,ft,0.08,mid,y0+op.bot+ft/2,0,M.frame);
     if(len>1.3) P(0.04,top-op.bot,0.07,mid,y0+(op.bot+top)/2,0,M.frame);
     if(op.bot>0.2&&extSign) P(len+0.12,0.05,0.2,mid,y0+op.bot-0.025,extSign*(t/2+0.06),M.coping);
+    if(M.sur&&extSign&&!rise&&(op.k==="win"||op.k==="baie")&&!lite){const w=DET.sw||0.12,d=DET.sd||0.1,n=extSign*(t/2+d/2),tp=Math.min(op.top,H3-0.02);
+      P(len+2*w,w,d,mid,y0+Math.min(tp+w/2,H3-w/2),n,M.sur);P(w,tp-op.bot,d,a-w/2,y0+(op.bot+tp)/2,n,M.sur);P(w,tp-op.bot,d,b+w/2,y0+(op.bot+tp)/2,n,M.sur);
+      if(op.bot>0.2) P(len+2*w,w,d,mid,y0+op.bot-w/2,n,M.sur)}
     // finition économique : fenêtres à lames de verre orientables
     if(MOD.win==="naco"&&op.k==="win"&&extSign&&gh>0.5) for(let y=op.bot+0.13;y<top-(rise||0)-0.08;y+=0.15) P(len-2*ft,0.014,0.1,mid,y0+y,0,M.steel);
   };
@@ -5721,13 +5751,18 @@ function mount3D(el,m,o,st){
     [[m.bx+TO/2,m.by+TO/2],[m.bx+m.bw-TO/2,m.by+TO/2],[m.bx+TO/2,m.by+m.bd-TO/2],[m.bx+m.bw-TO/2,m.by+m.bd-TO/2]].forEach(([x,z])=>{if(L.some(r=>r.t!=="out"&&r.t!=="patio"&&x>=r.x-EPS&&x<=r.x+r.w+EPS&&z>=r.y-EPS&&z<=r.y+r.h+EPS)){
       if(CADV&&CADV.corners){const me=new THREE.Mesh(cornerGeo(TO,H3,0.08,x<m.bx+m.bw/2?-1:1,z<m.by+m.bd/2?-1:1),M.facade);me.position.set(X(x),y0,Z(z));me.castShadow=true;me.receiveShadow=true;grp.add(me)}
       else box(TO,H3,TO,X(x),y0+H3/2,Z(z),M.facade,grp)}});
+    // bandeau en saillie au niveau de la dalle (entre deux niveaux), sur chaque façade
+    if(M.band&&!top&&!lite) O.ext.forEach(e=>{const R=L[e.room];if(!R||R.t==="out"||R.t==="patio") return;const sg=extSg[e.side],d=0.14,hb=SL3+0.14,len=e.s1-e.s0+2*d,mid=(e.s0+e.s1)/2,f=e.c+sg*(TO/2+d/2-0.01),yb=y0+H3+SL3/2+0.02;
+      if(e.o==="h") box(len,hb,d,X(mid),yb,Z(f),M.band,grp);else box(d,hb,len,X(f),yb,Z(mid),M.band,grp)});
     // poteaux des espaces extérieurs, garde-corps
     L.forEach(r=>{if(r.t!=="out") return;const ss=r.n==="Terrasse sur toit"?[]:sides(r,m).map(s=>s.side);
       if(m.pro&&m.pro.big&&r.gal) L.forEach(q=>{if(q.t!=="patio") return;const sh=shared(r,q);if(sh) ss.push(sh.o==="h"?(Math.abs(sh.c-r.y)<EPS?"top":"bottom"):(Math.abs(sh.c-r.x)<EPS?"left":"right"))});
       [[r.x+0.12,r.y+0.12,"top","left"],[r.x+r.w-0.12,r.y+0.12,"top","right"],[r.x+0.12,r.y+r.h-0.12,"bottom","left"],[r.x+r.w-0.12,r.y+r.h-0.12,"bottom","right"]].forEach(([x,z,a,b])=>{if(ss.includes(a)||ss.includes(b)){if(CADV&&CADV.roundPosts){const p=cyl(0.125,0.125,H3,X(x),y0+H3/2,Z(z),M.facade,grp,24),u=p.geometry.attributes.uv;for(let i=0;i<u.count;i++) u.setXY(i,u.getX(i)*0.785,u.getY(i)*H3)}
         else box(0.24,H3,0.24,X(x),y0+H3/2,Z(z),M.facade,grp)}});
       if(li>0) sides(r,m).forEach(sd=>{const g2=sd.o==="h";const zz=sd.side==="top"?r.y:r.y+r.h,xx=sd.side==="left"?r.x:r.x+r.w;
-        if(g2){box(r.w,1.0,0.02,X(r.x+r.w/2),y0+0.55,Z(zz),M.glass,grp);box(r.w,0.05,0.06,X(r.x+r.w/2),y0+1.07,Z(zz),M.steel,grp)}else{box(0.02,1.0,r.h,X(xx),y0+0.55,Z(r.y+r.h/2),M.glass,grp);box(0.06,0.05,r.h,X(xx),y0+1.07,Z(r.y+r.h/2),M.steel,grp)}});
+        if(g2){box(r.w,1.0,0.02,X(r.x+r.w/2),y0+0.55,Z(zz),M.glass,grp);box(r.w,0.05,0.06,X(r.x+r.w/2),y0+1.07,Z(zz),M.steel,grp)}else{box(0.02,1.0,r.h,X(xx),y0+0.55,Z(r.y+r.h/2),M.glass,grp);box(0.06,0.05,r.h,X(xx),y0+1.07,Z(r.y+r.h/2),M.steel,grp)}
+        if(!lite){const L2=g2?r.w:r.h,n=Math.max(1,Math.round(L2/1.2));for(let k=0;k<=n;k++){const u=(g2?r.x:r.y)+L2*k/n;if(g2) box(0.05,1.08,0.05,X(u),y0+0.56,Z(zz),M.metal,grp);else box(0.05,1.08,0.05,X(xx),y0+0.56,Z(u),M.metal,grp)}
+          if(g2) box(r.w,0.04,0.05,X(r.x+r.w/2),y0+0.1,Z(zz),M.metal,grp);else box(0.05,0.04,r.h,X(xx),y0+0.1,Z(r.y+r.h/2),M.metal,grp)}});
       // garde-corps le long d'un vide (vide sur cour, vide sur patio)
       if(li>0) L.forEach(q=>{if(q.t!=="patio") return;const sh=shared(r,q);if(!sh) return;const len=sh.s1-sh.s0,mid=(sh.s0+sh.s1)/2;
         if(sh.o==="h"){box(len,1.0,0.02,X(mid),y0+0.55,Z(sh.c),M.glass,grp);box(len,0.05,0.06,X(mid),y0+1.07,Z(sh.c),M.steel,grp)}else{box(0.02,1.0,len,X(sh.c),y0+0.55,Z(mid),M.glass,grp);box(0.06,0.05,len,X(sh.c),y0+1.07,Z(mid),M.steel,grp)}})});
@@ -5744,8 +5779,9 @@ function mount3D(el,m,o,st){
     if(SR.length){const g=slabGeo(SR,SL3,0.1,X,Z);if(g){const me=new THREE.Mesh(g,[M.ceil,top?M.roofFlat:M.inner,M.slabSide]);me.position.y=y0+H3;me.castShadow=true;me.receiveShadow=true;(top?roofGrp:grp).add(me);if(!top){ceils.push(me);me.userData.ceil=true}}}
     if(top&&!pitched){ // acrotère
       L.forEach(r=>{if(r.t==="patio"||r.hall||r.n==="Balcon"||r.n==="Terrasse sur toit") return;sides(r,m).forEach(sd=>{const hP=0.55,yy=y0+H3+SL3+hP/2,off=-0.5+0.1;
-        if(sd.o==="h"){const z=sd.side==="top"?r.y-AO:r.y+r.h+AO;const lw=r.w+(sides(r,m).some(q=>q.o==="v")?2*AO:0);box(lw,hP,0.18,X(r.x+r.w/2),yy,Z(z),M.facade,roofGrp);if(M.cop) box(lw+0.06,0.05,0.24,X(r.x+r.w/2),yy+hP/2+0.025,Z(z),M.cop,roofGrp)}
-        else{const x=sd.side==="left"?r.x-AO:r.x+r.w+AO;const lh=r.h+(sides(r,m).some(q=>q.o==="h")?2*AO:0);box(0.18,hP,lh,X(x),yy,Z(r.y+r.h/2),M.facade,roofGrp);if(M.cop) box(0.24,0.05,lh+0.06,X(x),yy+hP/2+0.025,Z(r.y+r.h/2),M.cop,roofGrp)}})})}
+        const FA=M.fascia,dh=FA?SL3+0.18:0,am=FA||M.facade,at=FA?0.22:0.18,ay=yy-dh/2,ah=hP+dh;
+        if(sd.o==="h"){const z=sd.side==="top"?r.y-AO:r.y+r.h+AO;const lw=r.w+(sides(r,m).some(q=>q.o==="v")?2*AO:0);box(lw,ah,at,X(r.x+r.w/2),ay,Z(z+(FA?(sd.side==="top"?-0.04:0.04):0)),am,roofGrp);if(M.cop&&!FA) box(lw+0.06,0.05,0.24,X(r.x+r.w/2),yy+hP/2+0.025,Z(z),M.cop,roofGrp)}
+        else{const x=sd.side==="left"?r.x-AO:r.x+r.w+AO;const lh=r.h+(sides(r,m).some(q=>q.o==="h")?2*AO:0);box(at,ah,lh,X(x+(FA?(sd.side==="left"?-0.04:0.04):0)),ay,Z(r.y+r.h/2),am,roofGrp);if(M.cop&&!FA) box(0.24,0.05,lh+0.06,X(x),yy+hP/2+0.025,Z(r.y+r.h/2),M.cop,roofGrp)}})})}
     // immeubles : une toiture parasol au-dessus de chaque terrasse sur le toit (la cage d'escalier garde son toit) ; maisons à toit plat : au-dessus du toit
     if(top&&INO.has("parasol")){const tt=L.filter(r=>r.n==="Terrasse sur toit"&&r.w>=1.8&&r.h>=1.8),ZN=tt.length?tt.map(r=>[r]):pitched?[]:[L.filter(r=>r.t!=="patio"&&r.t!=="out")];
       ZN.forEach(R0=>{if(!R0.length) return;const x0=Math.min(...R0.map(r=>r.x))+0.3,x1=Math.max(...R0.map(r=>r.x+r.w))-0.3,z0=Math.min(...R0.map(r=>r.y))+0.3,z1=Math.max(...R0.map(r=>r.y+r.h))-0.3,yb=tt.length?y0+0.05:y0+H3+SL3,hP=2.4;
@@ -5779,6 +5815,29 @@ function mount3D(el,m,o,st){
       for(let i=0;i<n;i++){const u=0.2+dep*(i+0.5);if(long) box(wd,rise*(i+1),dep,X(r.x+r.w/2),y0+rise*(i+1)/2,Z(r.sd?r.y+u:r.y+r.h-u),M.oak,inner); else box(dep,rise*(i+1),wd,X(r.x+u),y0+rise*(i+1)/2,Z(r.y+r.h/2),M.oak,inner)}});
     if((m.isTower||(m.pro&&m.pro.big))&&st.mode!=="edit"){lev.updateMatrixWorld(true);const mg=mergeByMaterial(grp);lev.remove(grp);grp.traverse(o=>{if(o.geometry) o.geometry.dispose()});lev.add(mg);lev.userData.shell=mg}
   });
+  if(!lite&&(M.pillar||DET.canopy)&&!m.pro&&!m.isTower) try{const O0=openings(m,0),HT0=base+m.levels.length*(H3+SL3);
+    O0.ext.forEach(e=>{const sg=extSg[e.side],R=m.levels[0][e.room];if(!R||R.t==="out") return;e.open.forEach(op=>{if(op.k!=="entry"||op.shop) return;
+      const at=(w,h,d,u,y,off,mat)=>{const me=e.o==="h"?box(w,h,d,X(u),y,Z(e.c+sg*off),mat):box(d,h,w,X(e.c+sg*off),y,Z(u),mat);me.userData.croq=1;return me};
+      const dt=op.top||2.2;
+      // auvent en béton au-dessus de la porte, bord sombre
+      if(DET.canopy){const cw=op.d1-op.d0+1.2,cd=DET.posts?1.6:1.2,yc=base+Math.min(dt+0.42,H3-0.12),uc=(op.d0+op.d1)/2;at(cw,0.16,cd,uc,yc,TO/2+cd/2,M.band||M.slabSide);if(M.fascia) at(cw+0.04,0.06,0.06,uc,yc+0.11,TO/2+cd-0.03,M.fascia);
+        // porche : deux poteaux fins sous l'auvent, côté jardin
+        if(DET.posts) [uc-cw/2+0.12,uc+cw/2-0.12].forEach(u=>at(0.16,yc-0.08-base+0.02,0.16,u,base+(yc-0.08-base)/2,TO/2+cd-0.14,M.fascia||M.metal))}
+      // pilier d'accent sur toute la hauteur, à côté de la porte, sans cacher de fenêtre
+      // pilier d'accent : à côté de la porte ou à l'angle de la façade, monté aussi haut que possible sans cacher de fenêtre
+      if(M.pillar&&!e.pillar){const pw=0.9,inWall=u=>u-pw/2>=e.s0-0.01&&u+pw/2<=e.s1+0.01,
+        freeLv=(u,li)=>{const O2=li===0?O0:openings(m,li);return !O2.ext.some(f=>f.side===e.side&&Math.abs(f.c-e.c)<0.05&&f.open.some(q=>q.k!=="entry"&&q.d1>u-pw/2-0.05&&q.d0<u+pw/2+0.05))},
+        levelsFree=u=>{let k=0;while(k<m.levels.length&&freeLv(u,k)) k++;return k};
+        let best=null;[op.d1+0.15+pw/2,op.d0-0.15-pw/2,e.s0+pw/2,e.s1-pw/2].filter(inWall).forEach(u=>{const k=levelsFree(u);if(k&&(!best||k>best.k)) best={u,k}});
+        if(best){const hp=best.k===m.levels.length?HT0+0.35:base+best.k*(H3+SL3);at(pw,hp,0.3,best.u,hp/2,TO/2+0.15-0.02,M.pillar);e.pillar=true}}})});
+    // lames verticales devant un pan de façade sans fenêtre, au dernier étage (côté rue)
+    if(DET.fins&&m.levels.length>1){const li=m.levels.length-1,OL=openings(m,li),y0=base+li*(H3+SL3);let done=false;
+      OL.ext.forEach(e=>{if(done||e.side!=="bottom") return;const R=m.levels[li][e.room];if(!R||R.t==="out") return;const sg=extSg[e.side],ops=e.open.slice().sort((a,b)=>a.d0-b.d0);
+        let prev=e.s0;const gaps=[];ops.forEach(q=>{gaps.push([prev,q.d0]);prev=q.d1});gaps.push([prev,e.s1]);
+        const g=gaps.map(([a,b])=>[a+0.25,b-0.25]).filter(([a,b])=>b-a>=1.2).sort((p,q)=>(q[1]-q[0])-(p[1]-p[0]))[0];if(!g) return;
+        const n=Math.min(7,Math.floor((g[1]-g[0])/0.28)),w0=(g[1]-g[0]-(n-1)*0.28)/2+g[0];
+        for(let k=0;k<n;k++){const u=w0+k*0.28,me=e.o==="h"?box(0.07,H3+SL3,0.26,X(u),y0+(H3+SL3)/2,Z(e.c+sg*(TO/2+0.2)),M.fascia||M.metal):box(0.26,H3+SL3,0.07,X(e.c+sg*(TO/2+0.2)),y0+(H3+SL3)/2,Z(u),M.fascia||M.metal);me.userData.croq=1}done=true})}
+  }catch(e){}
   if(m.p.solaire&&!lite){const topY=base+(m.levels.length-(m.roofT?1:0))*(H3+SL3),panel=new THREE.MeshStandardMaterial({name:"solar",color:0x14213d,metalness:0.6,roughness:0.15,envMapIntensity:1.6});
     const flat=o.roof==="plat",n=Math.min(10,Math.max(4,Math.floor(m.bw/1.2)));
     for(let i=0;i<n;i++){const pw=1.0,x=m.bx+0.8+i*1.15,z=m.roofT?m.by+m.bd*0.85:m.by+m.bd*0.35;if(x+pw>m.bx+m.bw-0.5) break;
@@ -8144,11 +8203,12 @@ function area3D(host,m){
   const ctl=()=>{
     if(st.mode==="ext"||st.mode==="cao") q("ctl").innerHTML=`<button type="button" data-c="spin" aria-pressed="${st.spin}">Rotation</button><button type="button" data-c="roof" aria-pressed="${!st.roof}">Sans toit</button>${m.levels.length>1&&!m.site?`<button type="button" data-c="upper" aria-pressed="${!st.upper}">Masquer ${m.levels.length>2?"les étages":"l'étage"}</button>`:""}`;
     else q("ctl").innerHTML="";
-        if(st.mode==="ext") q("ctl").insertAdjacentHTML("beforeend",`<button type="button" data-c="maq" aria-pressed="${!!(viewer&&viewer._maq)}">Vue maquette</button>`);
+        if(st.mode==="ext") q("ctl").insertAdjacentHTML("beforeend",`<button type="button" data-c="maq" aria-pressed="${!!(viewer&&viewer._maq)}">Vue maquette</button><button type="button" data-c="croq" aria-pressed="${!!(viewer&&viewer._croq)}">Croquis</button>`);
     if(st.mode==="ext"||st.mode==="int") q("ctl").insertAdjacentHTML("beforeend",`<button type="button" data-c="photo">Rendu photo</button>`);
     q("ctl").querySelectorAll("button").forEach(b=>b.onclick=()=>{const c=b.dataset.c;
       if(c==="photo"){photoUI();return}
       if(c==="maq"){maqToggle(st)}
+      if(c==="croq"){croqToggle(st)}
       if(c==="spin"){st.spin=!st.spin;if(viewer) viewer.controls.autoRotate=st.spin}
       if(c==="roof"){st.roof=!st.roof;if(viewer) viewer.roofGrp.visible=st.roof&&st.upper}
       if(c==="upper"){st.upper=!st.upper;if(viewer){viewer.levels.forEach((g,i)=>{if(i>0) g.visible=st.upper});viewer.roofGrp.visible=st.roof&&st.upper}}

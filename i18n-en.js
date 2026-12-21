@@ -77,6 +77,7 @@ var A={
 "Naviguez dans la scène comme dans SketchUp. Les outils de dessin arrivent aux étapes suivantes.":"Move around the scene as in SketchUp. The drawing tools come in the next steps.",
 "Chargement du modeleur…":"Loading the modeller…",
 "Quitter le plein écran":"Exit full screen",
+"Croquis":"Sketch",
 "Niveau fini étage":"Upper floor finished level",
 "Régénérer ce plan avec le nouveau moteur ? Vos réglages sont conservés, mais vos retouches faites à la main seront perdues. L'escalier sera placé près de l'entrée et les pièces mieux reliées.":"Regenerate this plan with the new engine? Your settings are kept, but your manual changes will be lost. The staircase will be placed near the entrance and the rooms better connected.",
 "Ces choix ne permettent pas encore un rez-de-chaussée organisé : vérifiez l'accès au garage et la circulation.":"These choices do not yet allow a well-organised ground floor: check the access to the garage and the circulation.",
