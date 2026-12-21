@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-N2UVnxfCB0ywJVuFnHzi8ZX9TENNTnOAR0q4DvbTaGw=' 'sha256-kyStkh5KqkEAE6W7cqjHnk8UESmuOktsZgZejEZSzHo=' 'sha256-Q+OEVFo9QYuJI3o1ghhFNovXD8d0LSUdbKOIFqnja7I=' 'sha256-qM99vXBZMr9hgBCBcbsJSnMskOZqGx42gDQN+02g1Jw=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-N2UVnxfCB0ywJVuFnHzi8ZX9TENNTnOAR0q4DvbTaGw=' 'sha256-kyStkh5KqkEAE6W7cqjHnk8UESmuOktsZgZejEZSzHo=' 'sha256-Q+OEVFo9QYuJI3o1ghhFNovXD8d0LSUdbKOIFqnja7I=' 'sha256-dXg/k6S5nwFHCfjApWelH9V3XHnyVaPDPK3oQGBmQi0=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architmind CI · Plans de maison, coût des travaux et 3D</title>
@@ -441,6 +441,10 @@ td.n{font-family:var(--mono);font-size:12.5px}
 .rooms button{background:var(--card);color:var(--ink);font-size:12.5px;font-weight:500;padding:7px 13px;box-shadow:inset 0 0 0 1px var(--hair)}
 .rooms button[aria-pressed="true"]{background:var(--ink);color:var(--card);box-shadow:none}
 .three{position:relative;height:500px;border-radius:18px;overflow:hidden;background:#cfdde6;border:1px solid var(--hair)}
+.v3d.fs3d{position:fixed;inset:0;z-index:95;background:var(--ground,#f6f4ef);padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px));overflow:auto;gap:8px}
+.three canvas{max-width:100%}.v3d.fs3d>*{flex-shrink:0}.v3d.fs3d .three{height:calc(100dvh - 92px);min-height:260px}
+.v3d.fs3d [data-r="hint"]{display:none}
+.fs3db{display:inline-flex;align-items:center;gap:6px}.fs3db svg{width:16px;height:16px}
 @media (max-width:600px){.three{height:340px}}
 .three canvas{display:block;width:100%;height:100%}
 .three .ctl{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
@@ -1845,7 +1849,7 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
     <nav class="fcol" aria-label="Découvrir"><h4>Découvrir</h4><a href="#accueil" data-en="Home">Accueil</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions fréquentes</a></nav>
     <div class="fcol"><h4>Couverture</h4><span><b class="nvilles">66</b> villes et communes</span><span>Côte d'Ivoire et Afrique de l'Ouest</span><span>De la villa à l'immeuble R+10</span></div>
     <div class="fbottom">
-      <span>© 2026 Architmind CI · v72 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
+      <span>© 2026 Architmind CI · v73 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
       <nav class="flegal" aria-label="Informations légales"><a href="conditions.html">Conditions d'utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="remboursement.html">Remboursement</a><a href="mentions-legales.html">Mentions légales</a></nav>
       <span class="pcredit">Photos d'illustration : Unsplash</span>
     </div>
@@ -8093,12 +8097,22 @@ function area3D(host,m){
   const st={mode:"ext",room:null,roomLi:0,spin:true,roof:true,upper:true,keep:false};
   host.innerHTML=`<div class="v3d">
     <div class="v3dtop"><div class="tabs" data-r="mode"><button type="button" data-mode="ext" aria-pressed="true">Vue extérieure</button><button type="button" data-mode="int" aria-pressed="false">Vue intérieure</button><button type="button" data-mode="tour" aria-pressed="false">Visite guidée</button></div>
-      <div class="v3dr"><span class="tag" data-r="hint">Glissez pour tourner · molette ou pincement pour zoomer</span><details class="dlmenu dl3d" data-dl="${host.id==="p3d"?"prop":"creation"}" data-only="3d"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Exporter la 3D</span></summary></details></div></div>
+      <div class="v3dr"><span class="tag" data-r="hint">Glissez pour tourner · molette ou pincement pour zoomer</span><button type="button" class="ghost fs3db" data-r="fs" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Plein écran</span></button><details class="dlmenu dl3d" data-dl="${host.id==="p3d"?"prop":"creation"}" data-only="3d"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Exporter la 3D</span></summary></details></div></div>
     <div class="rooms" data-r="rooms" hidden></div>
     <div class="three" data-r="three"><div class="ctl" data-r="ctl"></div><div class="tourui" data-r="tour" hidden></div></div>
     <div class="caop" data-r="cao" hidden></div>
     <div data-r="tools"></div></div>`;
   const q=k=>host.querySelector(`[data-r="${k}"]`),three=q("three");
+  // plein écran de la 3D : vrai plein écran si le navigateur le permet, sinon la maquette couvre la page (iPhone)
+  {const box=host.querySelector(".v3d"),fb=q("fs"),fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+    const set=on=>{box.classList.toggle("fs3d",on);document.documentElement.classList.toggle("noscroll",on);fb.setAttribute("aria-pressed",String(on));
+      const t=fb.querySelector("span");t.textContent=on?"Quitter le plein écran":"Plein écran";if(typeof tr==="function"&&window.AM_LANG==="en") t.textContent=tr(t.textContent)};
+    const exit=()=>{if(fsEl()===box){const x=document.exitFullscreen||document.webkitExitFullscreen;try{const r=x&&x.call(document);if(r&&r.catch) r.catch(()=>{})}catch(e){}}set(false)};
+    fb.onclick=()=>{if(box.classList.contains("fs3d")){exit();return}set(true);const rf=box.requestFullscreen||box.webkitRequestFullscreen;
+      if(rf&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){try{const r=rf.call(box);if(r&&r.catch) r.catch(()=>{})}catch(e){}}};
+    const onFs=()=>{if(!fsEl()&&box.classList.contains("fs3d")&&box.dataset.fsReal) {delete box.dataset.fsReal;set(false)}else if(fsEl()===box) box.dataset.fsReal="1"};
+    document.addEventListener("fullscreenchange",onFs);document.addEventListener("webkitfullscreenchange",onFs);
+    box.addEventListener("keydown",e=>{if(e.key==="Escape"&&box.classList.contains("fs3d")&&!fsEl()) set(false)});}
   // cité ou résidence : la vue intérieure et la visite guidée se font dans la maison type (du modèle choisi) ou l'immeuble type, sur son terrain
   const mi=m.site?m.unit:m,unitName=!m.site?"":m.type==="cite"?((m.units||[]).filter(x=>x.n>0).length>1?"Maison des lots "+LOT_L(m.mt||0):"Maison type"):"Immeuble type";
   {const m=mi;let rooms;
