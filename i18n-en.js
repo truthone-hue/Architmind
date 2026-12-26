@@ -79,12 +79,13 @@ var A={
 "Quitter le plein écran":"Exit full screen",
 "Croquis":"Sketch",
 "Niveau fini étage":"Upper floor finished level",
-"Régénérer ce plan avec le nouveau moteur ? Vos réglages sont conservés, mais vos retouches faites à la main seront perdues. L'escalier sera placé près de l'entrée et les pièces mieux reliées.":"Regenerate this plan with the new engine? Your settings are kept, but your manual changes will be lost. The staircase will be placed near the entrance and the rooms better connected.",
+"Régénérer ce plan avec le nouveau moteur ? Vos réglages sont conservés, mais vos retouches faites à la main seront perdues. Les pièces auront des tailles plus réalistes et seront mieux reliées.":"Regenerate this plan with the new engine? Your settings are kept, but your manual changes will be lost. The rooms will have more realistic sizes and be better connected.",
 "Ces choix ne permettent pas encore un rez-de-chaussée organisé : vérifiez l'accès au garage et la circulation.":"These choices do not yet allow a well-organised ground floor: check the access to the garage and the circulation.",
 "La façade est occupée par le garage et le séjour : pas de terrasse couverte au rez-de-chaussée.":"The front is taken up by the garage and the living room: no covered terrace on the ground floor.",
 "Le corps principal étant étroit, le bureau et les pièces de service sont placés derrière le garage, le long du couloir.":"As the main block is narrow, the study and the service rooms are placed behind the garage, along the corridor.",
 "Le salon TV n'est pas placé au rez-de-chaussée, pour garder des pièces bien proportionnées.":"The TV lounge is not placed on the ground floor, to keep well-proportioned rooms.",
 "Terrain étroit : le bureau est placé à l'étage ou omis au rez-de-chaussée.":"Narrow plot: the study is placed upstairs or left out of the ground floor.",
+"Terrain peu profond : les pièces sont alignées côté rue, le long d'un couloir placé à l'arrière.":"Shallow plot: the rooms are lined up on the street side, along a corridor at the back.",
 "Terrain très étroit : au rez-de-chaussée, seuls le garage, l'entrée, l'escalier, le séjour, la cuisine et le WC sont placés ; les autres pièces ne tiennent pas.":"Very narrow plot: on the ground floor, only the garage, entrance, stairs, living room, kitchen and toilet are placed; the other rooms do not fit.",
 "Ce plan n'a pas passé tous les contrôles (accès, entrée, garage, escalier) : vérifiez-le avec un professionnel ou changez de variante.":"This plan did not pass every check (access, entrance, garage, stairs): have it checked by a professional or choose another variant.",
 "Ce terrain est trop petit pour un garage intégré à la maison. Prévoyez un abri ou un stationnement ouvert (environ § × § m par voiture) dans le retrait côté rue.":"This plot is too small for a garage built into the house. Plan a carport or open parking space (about § × § m per car) in the front setback.",
@@ -95,6 +96,7 @@ for(var k in A) D[k]=A[k];
 var R=E.r||(E.r=[]);
 R.push([/^Quelques pièces sont nettement plus petites, plus étroites ou plus allongées que l'usage courant : (.+?)(…?)\.$/,function(m,l,e){return "Some rooms are clearly smaller, narrower or longer than usual: "+rooms(l)+e+"."}]);
 R.push([/^Pour garder des pièces bien proportionnées, une partie de certaines pièces trop longues devient une autre pièce : (.+)\.$/,function(m,l){return "To keep well-proportioned rooms, part of some rooms that were too long becomes another room: "+l.split(", ").map(function(x){var p=x.split(" → ");return room(p[0])+" → "+room(p[1]||"")}).join(", ")+"."}]);
+R.push([/^Faute de place sur ce terrain, ces pièces ne sont pas placées : (.+)\.$/,function(m,l){return "For lack of space on this plot, these rooms are not placed: "+rooms(l)+"."}]);
 R.push([/^Faute de place sur ce terrain, ces pièces ne sont pas placées au rez-de-chaussée : (.+)\.$/,function(m,l){return "For lack of space on this plot, these rooms are not placed on the ground floor: "+rooms(l)+"."}]);
 R.push([/^Faute de place, ces pièces ne sont pas placées : (.+)\.$/,function(m,l){return "For lack of space, these rooms are not placed: "+rooms(l)+"."}]);
 R.push([/^Faute de place pour un palier au sommet de l'escalier, la chambre (\S+) de l'étage n'a pas pu être placée\.$/,function(m,k){return "For lack of space for a landing at the top of the stairs, upstairs bedroom "+k+" could not be placed."}]);
