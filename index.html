@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-em+1sXdg46v0B6evr8FXd3oV2FXM8FSQET4A1dtlLuU=' 'sha256-tEoUS69gRHTaUaxdknL1S2h0A0aPbv0cA8URhFoFoP4=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-ybTHXeLSwZUhB7hNCIkuicftugTLPkSnUjRneV3DZW4=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-Luv6M368Rvw8gyrcmpzjyIYxJnKn6RC85/Bu6HmJxVw=' 'sha256-tEoUS69gRHTaUaxdknL1S2h0A0aPbv0cA8URhFoFoP4=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-l7ZzzNvfeYvc0nYmrhENCuH71tRuk+hBN+4uDFpXe7k=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architmind CI · Plans de maison, coût des travaux et 3D</title>
@@ -1976,7 +1976,7 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
     <nav class="fcol" aria-label="Découvrir"><h4>Découvrir</h4><a href="#accueil" data-en="Home">Accueil</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions fréquentes</a></nav>
     <div class="fcol"><h4>Couverture</h4><span><b class="nvilles">66</b> villes et communes</span><span>Côte d'Ivoire et Afrique de l'Ouest</span><span>De la villa à l'immeuble R+10</span></div>
     <div class="fbottom">
-      <span>© 2026 Architmind CI · v85 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
+      <span>© 2026 Architmind CI · v86 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
       <nav class="flegal" aria-label="Informations légales"><a href="conditions.html">Conditions d'utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="remboursement.html">Remboursement</a><a href="mentions-legales.html">Mentions légales</a></nav>
       <span class="pcredit">Photos d'illustration : Unsplash</span>
     </div>
@@ -2048,7 +2048,10 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
 
 <script>
 /* ====================== MOTEUR (fonctions pures) ====================== */
-const PRICE={eco:160000,std:210000,haut:300000,luxe:420000};
+// prix au m² affichés en FCFA (standard : 160 000, choisi par Aki le 26 décembre 2026)
+const PRICE={eco:160000,std:160000,haut:300000,luxe:420000};
+// base de conversion des autres monnaies : le client y écrit son propre prix, les options gardent leur proportion
+const PRICE_REF={eco:160000,std:210000,haut:300000,luxe:420000};
 /* Couleurs de la maquette 3D selon le niveau de finition : teinte de l'enduit, soubassement, bandeaux, menuiseries, sols,
    murs intérieurs par type de pièce et mur d'accent des pièces de vie et des chambres, textiles.
    Ce sont les réglages de départ : l'offre Max peut ensuite changer façade, toiture, menuiseries et sols. */
@@ -2215,7 +2218,7 @@ function facadeTxt(m){
   const fen={naco:"fenêtres à lames de verre orientables",coul:"fenêtres coulissantes",baie:"grandes baies vitrées"}[MO.win]||"fenêtres coulissantes";
   const acc=MO.acc&&MO.acc!==o.facade?` Côté séjour, un pan de façade est habillé de ${MO.acc==="bois"?"bois":"pierre"}.`:"";
   return `${mur}, ${toit} et ${fen}.${acc}${m.zone==="cote"?" Le rez-de-chaussée est surélevé sur un socle de 50 cm.":""} ${finTxt(m)}${horsZone(m.p)?"":` Modèle réel suivi : ${refModele(m)}.`}`}
-const DEF={area:500,shape:"rect",city:"grand-bassam",W:20,D:25,ra:5,rl:3,zone:"cote",or:"S",type:"pp",n:3,std:"std",style:"auto",inno:true,pm:210000,seed:1,fw:0,garage:0,piscine:false,bureau:false,openK:false,suites:false,service:false,cellier:false,solaire:false,citerne:false,nf:4,usage:"immeuble",apts:4,aptType:"auto",rdc:"apparts",lift:true,roofTerrace:true,genset:false,nb:3,plus:true,et:0,lot:300,ht:"pp",eqE:false,eqM:false,nbld:3,rnf:4,rapts:4,raptType:"auto",nst:150,nsh:20,mroof:"ombrieres",ncl:6,lib:false,cant:false,beds:0,mat:false,labo:false,toit:"auto",bet:0,parRdc:false,chRdc:0,balcon:true,bureauEt:false,etUse:"boutiques",rp:false,edisp:"auto",sdisp:"galerie",mdisp:"halle"};
+const DEF={area:500,shape:"rect",city:"grand-bassam",W:20,D:25,ra:5,rl:3,zone:"cote",or:"S",type:"pp",n:3,std:"std",style:"auto",inno:true,pm:160000,seed:1,fw:0,garage:0,piscine:false,bureau:false,openK:false,suites:false,service:false,cellier:false,solaire:false,citerne:false,nf:4,usage:"immeuble",apts:4,aptType:"auto",rdc:"apparts",lift:true,roofTerrace:true,genset:false,nb:3,plus:true,et:0,lot:300,ht:"pp",eqE:false,eqM:false,nbld:3,rnf:4,rapts:4,raptType:"auto",nst:150,nsh:20,mroof:"ombrieres",ncl:6,lib:false,cant:false,beds:0,mat:false,labo:false,toit:"auto",bet:0,parRdc:false,chRdc:0,balcon:true,bureauEt:false,etUse:"boutiques",rp:false,edisp:"auto",sdisp:"galerie",mdisp:"halle"};
 const BEAR={N:0,NE:45,E:90,SE:135,S:180,SO:225,O:270,NO:315},ROT=o=>180-(BEAR[o]===undefined?180:BEAR[o]);
 const OR_TXT={N:"au nord",NE:"au nord-est",E:"à l'est",SE:"au sud-est",S:"au sud",SO:"au sud-ouest",O:"à l'ouest",NO:"au nord-ouest"};
 const TYPES={pp:"Villa plain-pied",r1:"Duplex R+1",r2:"Maison R+2"},LVL=["Rez-de-chaussée","Étage R+1","Étage R+2"],LVS=["RDC","R+1","R+2"];
@@ -6862,7 +6865,7 @@ function readForm(){syncTower();unitSync();const area=Math.max(100,uV("#area",2)
   $("#dimhint").textContent=+$("#area").value>0&&document.querySelector("input[name=shape]:checked")?enFt()?`Soit environ ${dec(dm.W*FT,0)} ft côté rue × ${dec(dm.D*FT,0)} ft de profondeur`:`Soit environ ${dec(dm.W,1)} m côté rue × ${dec(dm.D,1)} m de profondeur`:"";
   $("#covhint").textContent=+$("#area").value>0&&isPro(val("type"))?`Soit au plus ${aTxt(area*covVal()/100)} au sol sur votre terrain de ${aTxt(area)}. Le reste sert au stationnement.`:+$("#area").value>0&&!covVal()?"Case vide : la maison prend la taille de ses pièces.":+$("#area").value>0?`Soit une maison d'environ ${aTxt(area*covVal()/100)} au sol sur votre terrain de ${aTxt(area)}.`:isPro(val("type"))?"Par défaut, le bâtiment occupe au plus la moitié du terrain.":"Par défaut, la maison occupe la moitié du terrain.";
   $("#cityhint").textContent=!$("#city").value?"":"Climat : "+ZONES[C.zone].nom+(C.k!==1?` · prix local ${C.k>1?"+":"−"}${Math.round(Math.abs(C.k-1)*100)} %`:"");
-  return {area,shape,city,W:dm.W,D:dm.D,ra:raU?Math.min(15,uV("#ra")):RC.ra,rl:rlU?Math.min(10,uV("#rl")):RC.rl,...(raU?{raU:1}:{}),...(rlU?{rlU:1}:{}),...(horsZone({city})?{lieuT:$("#lieuT").value.trim().slice(0,60)}:{}),...(loc?(dev==="XAF"?{dev}:{}):{dev,pmL:+$("#pm").value||0}),...(enFt()?{ft:1}:{}),zone:C.zone,or:val("or"),type:val("type"),n:+$("#ch").value||DEF.n,std:$("#std").value||DEF.std,style:val("style"),pm:loc&&+$("#pm").value||PRICE[$("#std").value||DEF.std],pmU:loc&&+$("#pm").value>0,cov:covVal(),filled:formMissing().length===0,cityU:!!$("#city").value,seed:cur.seed||1,pv:formPv,fw,garage:+$("#garage").value,
+  return {area,shape,city,W:dm.W,D:dm.D,ra:raU?Math.min(15,uV("#ra")):RC.ra,rl:rlU?Math.min(10,uV("#rl")):RC.rl,...(raU?{raU:1}:{}),...(rlU?{rlU:1}:{}),...(horsZone({city})?{lieuT:$("#lieuT").value.trim().slice(0,60)}:{}),...(loc?(dev==="XAF"?{dev}:{}):{dev,pmL:+$("#pm").value||0}),...(enFt()?{ft:1}:{}),zone:C.zone,or:val("or"),type:val("type"),n:+$("#ch").value||DEF.n,std:$("#std").value||DEF.std,style:val("style"),pm:loc?+$("#pm").value||PRICE[$("#std").value||DEF.std]:PRICE_REF[$("#std").value||DEF.std],pmU:loc&&+$("#pm").value>0,cov:covVal(),filled:formMissing().length===0,cityU:!!$("#city").value,seed:cur.seed||1,pv:formPv,fw,garage:+$("#garage").value,
   piscine:$("#x-piscine").checked,bureau:$("#x-bureau").checked,openK:$("#x-openK").checked,suites:$("#x-suites").checked,service:$("#x-service").checked,cellier:$("#x-cellier").checked,solaire:$("#x-solaire").checked,citerne:$("#x-citerne").checked,
   nf:+$("#nf").value,usage:val("usage"),apts:+$("#apts").value,aptType:$("#aptType").value,rdc:val("rdc"),lift:$("#x-lift").checked,roofTerrace:$("#x-roofT").checked,genset:$("#x-genset").checked,nb:+$("#nb").value||DEF.nb,plus:$("#x-plus").checked,et:isPro(val("type"))?Math.max(0,Math.min(4,+val("et")||0)):0,toit:TOIT_OK(val("type"))?(val("toit")||"auto"):"auto",etUse:val("type")==="com"&&+val("et")>0&&$("#etUse").value==="bureaux"?"bureaux":"boutiques",bet:val("type")==="ecole"?Math.max(0,Math.min(2,+$("#bet").value||0)):val("type")==="sante"?Math.max(0,Math.min(1,+$("#bet").value||0)):0,
   ...(()=>{const ok=O().ed,q={amis:ok?$("#x-amis").checked:formPv<8,parRdc:ok&&$("#x-parRdc").checked,chRdc:ok?+$("#chRdc").value||0:0,salonEt:ok?$("#x-salonEt").checked:formPv<8,balcon:ok?$("#x-balcon").checked:true,bureauEt:ok&&$("#x-bureauEt").checked};
@@ -9217,7 +9220,7 @@ let AM_MOD=null,AM_LOAD=null;
 function openModeler(){const host=$("#modeler-host");if(!host) return;
   if(!(typeof AUTH!=="undefined"&&AUTH.admin)){if(!AM_MOD) host.innerHTML='<p style="padding:24px;color:var(--muted)">Le modeleur n\'est pas encore ouvert au public.</p>';else AM_MOD.setActive(false);return}if(AM_MOD){AM_MOD.setActive(true);return}if(AM_LOAD) return;
   host.innerHTML='<p style="padding:24px;color:var(--muted)">Chargement du modeleur…</p>';
-  AM_LOAD=import("./modeler/modeler.js?v=85").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
+  AM_LOAD=import("./modeler/modeler.js?v=86").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
 function pauseModeler(){if(AM_MOD) AM_MOD.setActive(false)}
 function route(){
   let v=(location.hash||"").replace("#","");
@@ -9526,7 +9529,7 @@ function drGo(){const er=$("#dr-err"),n=drNl(),bad=(t,id)=>{er.textContent=t;er.
   if(DR.cal) return bad("Réglez d'abord l'échelle de votre image : écrivez la longueur du trait rouge.","#dr-dist");
   if(DR.L[0].filter(r=>!/^(esc|ter|bal|gar|deg)$/.test(r.k)).length<2) return bad("Posez au moins deux pièces au rez-de-chaussée, par exemple le séjour et une chambre.");
   if(!CITIES[city]) return bad("Choisissez la ville de votre terrain.","#dr-city");if(!(area>=100&&area<=20000)) return bad("Écrivez la surface de votre terrain, entre 100 et 20 000 m².","#dr-area");
-  const w=horsZone({city}),ex={};if(w){ex.lieuT=$("#dr-lieu").value.trim().slice(0,60);ex.dev=$("#dr-dev").value||"XOF";const pm=+$("#dr-pm").value||0;if(isF(ex)){if(pm>0) ex.pm=pm}else ex.pmL=pm}
+  const w=horsZone({city}),ex={};if(w){ex.lieuT=$("#dr-lieu").value.trim().slice(0,60);ex.dev=$("#dr-dev").value||"XOF";const pm=+$("#dr-pm").value||0;if(isF(ex)){if(pm>0){ex.pm=pm;ex.pmU=true}}else{ex.pmL=pm;ex.pm=PRICE_REF[std]}}
   if(needVerif()) return;if(!useQuota()) return limitReached();
   const fw=+$("#dr-fw").value||0,dm=dimsFrom(area,"rect",fw>=6?fw:0),L=DR.L.slice(0,n).map(l=>l.map(r=>[r.k,r.x,r.y,r.w,r.h])),wish=$("#dr-wish").value.slice(0,WISH_MAX).trim(),p=xpParams(city,area,Math.max(1,L.flat().filter(q=>/^ch/.test(q[0])).length),std,type,Object.assign({fw:fw>=6?fw:0,W:dm.W,D:dm.D,...reculs(dm.W,dm.D),dr:{L}},ex));
   if(wish){p.wish=wish;const q=parseWish(wish,p).set;DR_KEEP.forEach(k=>{if(k in q) p[k]=q[k]});if(q.style) delete p.styleAuto;if("std" in q&&!ex.pm) p.pm=PRICE[p.std]}
