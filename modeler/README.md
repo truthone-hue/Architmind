@@ -39,6 +39,10 @@ Outils `K` et `G` (`src/tools/items.ts`). Éléments autonomes gardés dans `ite
 
 Outil `M` (`src/tools/move.ts`) : fenêtres, portes, poteaux, garde-corps (et bouts de garde-corps). La nouvelle place est cherchée sur une copie du modèle sans l'élément. Les murs et volumes ne se déplacent pas encore. Tests : `test/move.ts`.
 
+## Matériaux (v80)
+
+`src/geometry/materials.ts` : huit motifs dessinés par le code (aucune image), à l'échelle réelle. Une face garde `mat:brique` à la place de `#rrggbb`. L'affichage (`view.ts`) fait un groupe de triangles par matériau. L'export OBJ ne contient pas les couleurs ni les matériaux.
+
 ## Étapes
 1. Scène, navigation, grille — fait
 2. Ligne, Rectangle (et Cercle), faces automatiques, division des faces — fait

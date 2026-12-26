@@ -20,7 +20,8 @@ export const CSS = `
 .amod .amod-tools .sep{height:1px;background:var(--hair,#e3e0da);margin:3px 4px}
 .amod .amod-sw{display:grid;grid-template-columns:repeat(2,16px);gap:3px;padding:4px 7px}
 .amod .amod-sw button{width:16px!important;height:16px!important;border-radius:5px;border:1px solid rgba(0,0,0,.15)!important}
-.amod .amod-sw button[aria-pressed=true]{outline:2px solid #2f6fdf;outline-offset:1px;background:inherit!important}
+.amod .amod-sw button[aria-pressed=true]{outline:2px solid #2f6fdf;outline-offset:1px}
+.amod .amod-sw .mat{padding:0;overflow:hidden}.amod .amod-sw .mat canvas{display:block;width:100%;height:100%}
 .amod .amod-views{top:10px;left:78px;padding:4px;display:flex;gap:2px;align-items:center;flex-wrap:nowrap;max-width:calc(100% - 88px);overflow:auto;scrollbar-width:none}
 .amod .amod-views button{flex:0 0 auto}
 .amod .amod-views button,.amod .amod-file button{padding:6px 10px;white-space:nowrap;font-size:13px}
@@ -59,7 +60,7 @@ export const CSS = `
 }
 @container (max-height:860px) and (min-width:601px) and (max-width:1040px){.amod .amod-file{top:58px;left:106px;right:auto}.amod .amod-help{display:none}}
 .amod .amod-file button:last-child span{display:inline}
-@container (max-height:480px) and (min-width:601px){.amod .amod-sw{display:none}.amod[data-tool=paint] .amod-sw{display:grid}.amod[data-tool=paint] .amod-tools button{height:33px}.amod[data-tool=paint] .amod-sw button{height:17px}}
+@container (max-height:480px) and (min-width:601px){.amod .amod-tools{grid-template-columns:repeat(3,38px)}.amod .amod-sw{display:none;grid-template-columns:repeat(6,1fr)}.amod[data-tool=paint] .amod-sw{display:grid}.amod .amod-sw button{height:20px!important}.amod .amod-views{left:146px;max-width:calc(100% - 156px)}.amod .amod-file{left:146px!important}}
 @media (pointer:coarse){.amod .amod-views button,.amod .amod-file button{min-height:36px;min-width:36px;justify-content:center}}
 @container (max-width:600px){
 /* téléphone : fichier puis vues en haut, outils en grille en bas (à portée de pouce), aucune barre ne se chevauche */
@@ -74,7 +75,7 @@ export const CSS = `
 .amod .amod-status{left:8px;right:8px;bottom:8px;height:48px;padding:4px 10px;gap:8px;flex-wrap:nowrap}
 .amod .amod-status .msg{flex:1 1 0;font-size:12px;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .amod .amod-status .xyz{display:none}.amod .amod-status .vcb span{display:none}.amod .amod-status .vcb input{width:92px;font-size:16px;height:36px}.amod .amod-status select{font-size:16px;height:36px}
-.amod .amod-info{right:8px;bottom:160px;max-width:calc(100% - 16px);padding:6px 10px;font-size:12px}.amod[data-tool=paint] .amod-info{bottom:200px}
+.amod .amod-info{right:8px;bottom:160px;max-width:calc(100% - 16px);padding:6px 10px;font-size:12px}.amod[data-tool=paint] .amod-info{bottom:236px}
 .amod .amod-toast{top:112px;max-width:calc(100% - 24px)}
 }
 @container (max-height:520px){.amod .amod-help{display:none}}

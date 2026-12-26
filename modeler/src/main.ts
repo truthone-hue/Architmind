@@ -19,7 +19,7 @@ import { toFile, fromFile, download, pickFile, toOBJ, saveDraft, loadDraft, clea
 import { fmt, Units } from "./units";
 import { V3, sub, dot } from "./geometry/vec";
 
-export const VERSION = "0.5.0 (étapes 1 à 4 et 6 ; éléments prêts à poser et à déplacer)";
+export const VERSION = "0.6.0 (étapes 1 à 4 et 6 ; éléments à poser et à déplacer, matériaux)";
 
 /** Petite maison de démonstration, construite avec les vrais outils du modeleur. */
 function demo(m: Model) {
@@ -35,6 +35,9 @@ function demo(m: Model) {
   for (const x of [7.6, 9.6]) { const t = m.fitPost([x, -1.3, 0], 0.2, null); if (typeof t !== "string") m.placeItem(t); }
   const low = [...m.faces.values()].find(f => m.normal(f)[2] > 0.99 && f.loop.every(v => Math.abs(m.p(v)[2] - 3) < 1e-6));
   if (low) for (const p of [[3, 0, 3], [0, 4, 3], [3, 8, 3]] as V3[]) { const e = m.railEdge(low.id, p); if (typeof e === "string") continue; const t = m.fitRail(e.a, e.b, 1); if (typeof t !== "string") m.placeItem(t); }
+  // matériaux : crépi sur les façades, pierre et bois en accent, carrelage sur la terrasse
+  for (const f of [...m.faces.values()]) { if (f.g) continue; const n = m.normal(f), x = Math.max(...f.loop.map(v => m.p(v)[0])), y = Math.min(...f.loop.map(v => m.p(v)[1])), z = Math.max(...f.loop.map(v => m.p(v)[2]));
+    if (y < -1.4) m.setColor(f.id, "mat:bois"); else if (Math.abs(n[2]) < 0.01) m.setColor(f.id, n[0] > 0.99 && x > 11.9 ? "mat:pierre" : n[0] < -0.99 && x > 6.9 ? "mat:bois" : "mat:crepi"); else if (n[2] > 0.99) m.setColor(f.id, z < 3.1 ? "mat:carrelage" : "mat:beton"); }
   m.version++;
 }
 

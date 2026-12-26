@@ -3,6 +3,8 @@ import { BaseTool, ToolEvent } from "./base";
 import { ICONS } from "../ui/icons";
 import { V3, add, mul, dist } from "../geometry/vec";
 import type { Snap } from "../snapping/snap";
+import { MATERIALS, matOf } from "../geometry/materials";
+import { connected } from "./select";
 
 export class EraserTool extends BaseTool {
   id = "eraser"; label = "Gomme"; key = "E"; icon = ICONS.eraser;
@@ -37,14 +39,22 @@ export class TapeTool extends BaseTool {
 
 export class PaintTool extends BaseTool {
   id = "paint"; label = "Peinture"; key = "B"; icon = ICONS.paint;
-  hint = "Cliquez une face pour la peindre avec la couleur choisie. Alt + clic : prendre la couleur d'une face.";
+  hint = "Touchez une face pour la peindre. Deux fois de suite : tous les murs. Alt + clic : prendre la couleur d'une face.";
+  reset() { super.reset(); if (this.c) { const m = MATERIALS[matOf(this.c.store.getState().paintColor)]; if (m) this.msg(m.name + " : touchez une face. Deux fois de suite : tous les murs."); } }
+  private value() { const c = this.c.store.getState().paintColor; return c === "#f2efe9" ? undefined : c; }
+  /** Double-clic : toutes les faces du volume de même sorte (tous les murs, ou tous les sols et toits plats). */
+  onDoubleClick(e: ToolEvent) {
+    const m = this.c.model, h = this.c.view.pickFace(this.c.vp.rayAt(e.x, e.y)); if (!h || e.alt || m.faces.get(h.face)?.g) return;
+    const kind = (id: number) => { const z = m.normal(m.faces.get(id)!)[2]; return z > 0.99 ? 1 : z < -0.99 ? 2 : Math.abs(z) < 0.01 ? 0 : 3; }, k = kind(h.face);
+    this.c.commit("Peinture", () => connected(m, h.face).filter(f => !m.faces.get(f)!.g && kind(f) === k).forEach(f => m.setColor(f, this.value())));
+  }
   onPointerMove(e: ToolEvent) { const h = this.c.view.pickFace(this.c.vp.rayAt(e.x, e.y)); this.c.view.setHover(h ? h.face : null); this.c.vp.requestRender(); }
   onPointerDown(e: ToolEvent) {
     if (e.button !== 0) return; const h = this.c.view.pickFace(this.c.vp.rayAt(e.x, e.y)); if (!h) return;
     const st = this.c.store.getState();
     if (e.alt) { const f = this.c.model.faces.get(h.face); st.set({ paintColor: f?.color || "#f2efe9" }); return; }
     const sel = st.selection.faces.includes(h.face) ? st.selection.faces : [h.face];
-    this.c.commit("Peinture", () => sel.forEach(f => this.c.model.setColor(f, st.paintColor === "#f2efe9" ? undefined : st.paintColor)));
+    this.c.commit("Peinture", () => sel.forEach(f => this.c.model.setColor(f, this.value())));
   }
   deactivate() { this.c?.view.setHover(null); super.deactivate(); }
 }

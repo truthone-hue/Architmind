@@ -7,6 +7,7 @@ import { CSS } from "./css";
 import type { Units } from "../units";
 import { fmt, fmtArea } from "../units";
 
+import { MATERIALS, matId, paintMat } from "../geometry/materials";
 export const PALETTE = ["#f2efe9", "#c9a27a", "#b85042", "#e7d8b8", "#8a9a5b", "#6b7f99", "#3a3d42", "#d9d4cb"];
 export interface UIActions {
   activate(id: string): void; view(v: keyof typeof VIEWS): void; projection(p: "perspective" | "orthographic"): void; frameAll(): void;
@@ -28,8 +29,13 @@ export class UI {
         const b = el("button", "", t.icon + `<i>${t.key === "Espace" ? "␣" : t.key}</i>`) as HTMLButtonElement; b.type = "button";
         b.title = `${t.label} (${t.key})${t.disabled ? " — " + t.disabled : ""}`; b.setAttribute("aria-label", t.label); b.setAttribute("aria-pressed", "false");
         if (t.disabled) b.disabled = true; b.addEventListener("click", () => act.activate(id)); bar.appendChild(b); this.toolBtns.set(id, b); }
-      if (g.includes("paint")) { const sw = el("div", "amod-sw"); PALETTE.forEach(c => { const b = el("button") as HTMLButtonElement; b.type = "button"; b.style.background = c; b.title = "Couleur de peinture"; b.setAttribute("aria-label", "Couleur " + c);
-        b.addEventListener("click", () => { store.getState().set({ paintColor: c }); act.activate("paint"); }); sw.appendChild(b); this.swBtns.push(b); }); bar.appendChild(sw); }
+      if (g.includes("paint")) { const sw = el("div", "amod-sw"); PALETTE.forEach(c => { const b = el("button") as HTMLButtonElement; b.type = "button"; b.style.background = c; b.title = "Couleur de peinture"; b.dataset.c = c; b.setAttribute("aria-label", "Couleur " + c);
+        b.addEventListener("click", () => { store.getState().set({ paintColor: c }); act.activate("paint"); }); sw.appendChild(b); this.swBtns.push(b); });
+        for (const m of MATERIALS) { const b = el("button") as HTMLButtonElement; b.type = "button"; b.className = "mat"; b.title = m.name; b.dataset.c = matId(m); b.setAttribute("aria-label", "Matériau " + m.name);
+          // vignette : un morceau du motif
+          const src = paintMat(m), t = document.createElement("canvas"); t.width = t.height = 48; t.getContext("2d")!.drawImage(src, 0, 0, 256, 256, 0, 0, 48, 48); b.appendChild(t);
+          b.addEventListener("click", () => { store.getState().set({ paintColor: matId(m) }); act.activate("paint"); }); sw.appendChild(b); this.swBtns.push(b); }
+        bar.appendChild(sw); }
     });
     const views = el("div", "amod-views amod-panel"); views.setAttribute("role", "toolbar"); views.setAttribute("aria-label", "Vues");
     (["persp", "top", "front", "right", "iso"] as const).forEach(v => { const b = el("button", "", VIEWS[v].label) as HTMLButtonElement; b.type = "button"; b.addEventListener("click", () => act.view(v)); views.appendChild(b); this.viewBtns.set(v, b); });
@@ -64,7 +70,7 @@ export class UI {
     this.toolBtns.forEach((b, id) => b.setAttribute("aria-pressed", String(id === s.activeTool)));
     this.viewBtns.forEach((b, id) => b.setAttribute("aria-pressed", String(id === s.view)));
     this.projBtns.forEach((b, id) => b.setAttribute("aria-pressed", String(id === s.projection)));
-    this.swBtns.forEach(b => b.setAttribute("aria-pressed", String(b.style.background && this.same(b.style.background, s.paintColor))));
+    this.swBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === s.paintColor)));
     this.msg.textContent = s.message; this.vcbBox.hidden = !s.vcbLabel; this.vcbLab.textContent = s.vcbLabel; this.vcbInput.placeholder = s.vcbLabel; this.vcbInput.setAttribute("aria-label", s.vcbLabel || "Cote");
     if (document.activeElement !== this.vcbInput && this.vcbInput.value !== s.vcbValue) this.vcbInput.value = s.vcbValue;
     const c = s.cursor; this.xyz.innerHTML = c ? `<i class="x">X</i> ${fmt(c[0], s.units)} &nbsp;<i class="y">Y</i> ${fmt(c[1], s.units)} &nbsp;<i class="z">Z</i> ${fmt(c[2], s.units)}` : "";
