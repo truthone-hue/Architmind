@@ -31,6 +31,7 @@ export class PushPullTool extends BaseTool {
     if (e.button !== 0) return;
     if (this.f == null) {
       const h = this.c.view.pickFace(this.c.vp.rayAt(e.x, e.y)); if (!h) return;
+      if (this.c.model.faces.get(h.face)?.g) { this.msg("Fenêtre ou porte : pour la retirer, utilisez la Gomme. Pour pousser le mur, touchez le mur."); return; }
       this.f = h.face; this.n = [h.normal.x, h.normal.y, h.normal.z]; this.p0 = [h.point.x, h.point.y, h.point.z]; this.d = 0; this.setHover(null);
       this.msg("Déplacez la souris puis cliquez, ou tapez la distance puis Entrée."); return;
     }

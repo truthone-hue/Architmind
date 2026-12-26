@@ -21,7 +21,7 @@ export class UI {
   constructor(private root: HTMLElement, private store: Store, tools: Tool[], private act: UIActions, private describe: (s: UIState) => string) {
     if (!document.getElementById("amod-css")) { const st = el("style"); st.id = "amod-css"; st.textContent = CSS; document.head.appendChild(st); }
     const bar = el("div", "amod-tools amod-panel"); bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Outils"); bar.setAttribute("aria-orientation", "vertical");
-    const groups = [["select"], ["line", "rect", "circle"], ["pushpull", "move", "rotate", "scale"], ["tape", "eraser", "paint"], ["orbit", "pan"]];
+    const groups = [["select"], ["line", "rect", "circle"], ["window", "door"], ["pushpull", "move", "rotate", "scale"], ["tape", "eraser", "paint"], ["orbit", "pan"]];
     groups.forEach((g, gi) => {
       if (gi) bar.appendChild(el("div", "sep"));
       for (const id of g) { const t = tools.find(x => x.id === id); if (!t) continue;

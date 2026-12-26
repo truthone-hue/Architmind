@@ -22,6 +22,9 @@ export class SelectTool extends BaseTool {
     const edge = this.c.pickEdge(e.x, e.y, 6), hit = this.c.view.pickFace(this.c.vp.rayAt(e.x, e.y));
     if (this.clicks >= 3 && hit) { const all = connected(this.c.model, hit.face); this.c.select(all, []); return; }
     if (this.clicks === 2 && hit) { this.c.select([hit.face], []); return; }
+    // fenêtre ou porte : on sélectionne tout l'élément
+    const m = this.c.model, g = (edge != null ? m.facesOfEdge(edge).find(f => f.g)?.g : undefined) ?? (hit && edge == null ? m.faces.get(hit.face)?.g : undefined);
+    if (g) { this.apply(m.openingFaces(g).map(f => f.id), [], e.shift, cur); return; }
     if (edge != null) this.apply([], [edge], e.shift, cur); else if (hit) this.apply([hit.face], [], e.shift, cur); else if (!e.shift) this.c.select([], []);
   }
   private apply(faces: number[], edges: number[], shift: boolean, cur: { faces: number[]; edges: number[] }) {

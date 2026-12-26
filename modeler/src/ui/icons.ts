@@ -6,6 +6,8 @@ export const ICONS: Record<string, string> = {
   rect: s('<rect x="4" y="6" width="16" height="12" rx="0.5"/>'),
   circle: s('<circle cx="12" cy="12" r="7.5"/><path d="M12 12h7.5"/>'),
   pushpull: s('<path d="M4 15l8 4 8-4-8-4z"/><path d="M12 11V3m-3 3l3-3 3 3"/>'),
+  window: s('<rect x="4" y="4" width="16" height="16" rx="0.5"/><path d="M12 4v16M4 12h16"/>'),
+  door: s('<path d="M6 20.500V3.500h12v17M3.500 20.500h17"/><circle cx="14.800" cy="12.500" r="0.900"/>'),
   move: s('<path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/>'),
   rotate: s('<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/>'),
   scale: s('<rect x="4" y="10" width="10" height="10"/><path d="M10 4h10v10M14 10l6-6"/>'),

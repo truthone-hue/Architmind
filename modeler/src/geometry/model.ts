@@ -2,16 +2,24 @@
 // Toutes les modifications passent par ces méthodes ; l'historique enregistre l'état avant chaque commande.
 import { V3, add, sub, mul, dot, cross, len, dist, norm, lerp, newell, planeBasis, to2, inPoly, segCross, closestSegSeg } from "./vec";
 
-export interface Face { id: number; loop: number[]; holes: number[][]; color?: string }
-export interface ModelJSON { v: number[][]; e: number[][]; f: { id: number; l: number[]; h?: number[][]; c?: string }[]; n: number }
+export interface Face { id: number; loop: number[]; holes: number[][]; color?: string; g?: number }
+export type OpeningKind = "window" | "door";
+/** Élément posé sur un mur. ring : contour du trou dans le mur (bas gauche, bas droite, haut droite, haut gauche). */
+export interface Opening { id: number; k: OpeningKind; w: number; h: number; sill: number; ring: number[] }
+export interface Fit { face: number; k: OpeningKind; w: number; h: number; sill: number; left: number; x: number; y: number; ok: boolean; outer: V3[]; inner: V3[] }
+export interface ModelJSON { v: number[][]; e: number[][]; f: { id: number; l: number[]; h?: number[][]; c?: string; g?: number }[]; n: number; o?: Opening[] }
 
 const TOL = 1e-4; // 0,1 mm
+// fenêtres et portes (mètres) : largeur et relief de l'encadrement, retrait du cadre dans le mur, seuil de porte ; couleurs
+const SURROUND = 0.1, RELIEF = 0.04, RETRAIT = 0.12, SEUIL = 0.02;
+const C_SUR = "#fdfcfa", C_FRAME = "#3a3d42", C_GLASS = "#8fb4cc", C_DOOR = "#7a4a2b", C_PANEL = "#8f5a36", C_HANDLE = "#d9d4cb";
 const cyc = <T>(r: T[], i: number) => r[(i + r.length) % r.length];
 
 export class Model {
   verts = new Map<number, V3>();
   edges = new Map<number, [number, number]>();
   faces = new Map<number, Face>();
+  openings = new Map<number, Opening>();
   private adj = new Map<number, Set<number>>();
   private grid = new Map<string, number>();
   nextId = 1;
@@ -119,7 +127,12 @@ export class Model {
   private link(a: number, b: number): number {
     if (a === b) return -1;
     const ex = this.edgeBetween(a, b); if (ex !== undefined) return ex;
+    if (this.inOpening(lerp(this.p(a), this.p(b), 0.5))) return -1; // la ligne s'arrête au bord d'une fenêtre ou d'une porte
     const e = this.addEdge(a, b); this.afterEdge(a, b); return e;
+  }
+  private inOpening(c: V3): boolean {
+    for (const q of this.openings.values()) { const P = q.ring.map(i => this.p(i)), n = norm(newell(P)); if (Math.abs(dot(sub(c, P[0]), n)) > 1e-3) continue; const [u, v] = planeBasis(n); if (inPoly(to2(c, P[0], u, v), P.map(i => to2(i, P[0], u, v)))) return true; }
+    return false;
   }
   private afterEdge(a: number, b: number) {
     const pa = this.p(a), pb = this.p(b), mid = lerp(pa, pb, 0.5);
@@ -149,6 +162,8 @@ export class Model {
       if (!this.simple(path, pl.n)) continue;
       const sig = [...path].sort((x, y) => x - y).join(",");
       if ([...this.faces.values()].some(f => [...f.loop].sort((x, y) => x - y).join(",") === sig)) continue;
+      // contour qui longe une fenêtre ou une porte : le mur existe déjà, pas de seconde face par-dessus
+      if ([...this.openings.values()].some(q => q.ring.some(v => path.includes(v)) && this.openingHost(q.id) && path.every(v => Math.abs(dot(sub(this.p(v), this.p(q.ring[0])), this.normal(this.openingHost(q.id)!))) < 1e-3))) continue;
       this.newFace(path);
     }
   }
@@ -196,12 +211,15 @@ export class Model {
   }
 
   // ---------- effacer ----------
-  deleteFace(id: number) { this.faces.delete(id); this.version++; }
+  deleteFace(id: number) {
+    const f = this.faces.get(id); if (!f) return; if (f.g) { this.removeOpening(f.g); return; }
+    const op = this.openingsIn(f); this.faces.delete(id); op.forEach(o => this.removeOpening(o.id)); this.version++;
+  }
   deleteEdge(e: number) {
     if (!this.edges.has(e)) return;
-    const fs = this.facesOfEdge(e), [a, b] = this.edges.get(e)!;
+    const fs = this.facesOfEdge(e), [a, b] = this.edges.get(e)!, el = fs.find(f => f.g); if (el) { this.removeOpening(el.g!); return; }
     if (fs.length === 2 && this.coplanar(fs[0], fs[1]) && fs[0].loop.includes(a) && fs[1].loop.includes(a) && fs[0].loop.includes(b) && fs[1].loop.includes(b) && fs[0].holes.length + fs[1].holes.length === 0) this.merge(fs[0], fs[1], a, b);
-    else { fs.forEach(f => this.faces.delete(f.id)); this.dropEdge(e); }
+    else { const op = fs.flatMap(f => this.openingsIn(f)); fs.forEach(f => this.faces.delete(f.id)); op.forEach(o => this.removeOpening(o.id)); this.dropEdge(e); }
     this.dropVertexIfOrphan(a); this.dropVertexIfOrphan(b); this.version++;
   }
   /** Fusionne deux faces coplanaires qui partagent l'arête a-b. */
@@ -235,18 +253,23 @@ export class Model {
   // ---------- pousser / tirer ----------
   /** Extrude une face d'une distance d le long de sa normale. Renvoie false si l'opération est impossible. */
   pushPull(id: number, d: number): boolean {
-    const f = this.faces.get(id); if (!f || Math.abs(d) < 1e-6) return false;
+    const f = this.faces.get(id); if (!f || f.g || Math.abs(d) < 1e-6) return false;
     const n = this.normal(f), rings = this.rings(f), o = this.p(f.loop[0]);
     const edgeList: [number, number][] = []; rings.forEach(r => r.forEach((v, i) => edgeList.push([v, cyc(r, i + 1)])));
     const others = edgeList.map(([a, b]) => this.facesOfEdge(this.edgeBetween(a, b)!).filter(g => g !== f));
+    // éléments posés (fenêtres, portes) : ils suivent leur mur ; une face voisine ne peut pas les écraser
+    const own = this.openingsIn(f);
+    for (const op of this.openings.values()) { if (own.includes(op)) continue; if (op.ring.some(v => f.loop.includes(v))) return false;
+      if (others.some(x => x.some(g => this.holdsRing(g, op.ring))) && op.ring.some(v => dot(sub(this.p(v), o), n) > d - 0.02)) return false; }
     // face d'un volume ou d'un mur : toutes ses arêtes touchent une autre face (sinon c'est une face libre, posée au sol par exemple)
     const attached = others.every(x => x.length > 0);
     // face d'un volume dont tous les voisins sont perpendiculaires : on la déplace (le volume grandit ou rétrécit)
     if (attached && others.every(x => x.length > 0 && x.every(g => Math.abs(dot(this.normal(g), n)) < 1e-4))) {
       if (d < 0) { let lim = 0; for (const x of others) for (const g of x) for (const v of g.loop) lim = Math.min(lim, dot(sub(this.p(v), o), n)); if (d <= lim + 1e-3) return false; }
-      const vs = new Set(rings.flat()); for (const v of vs) this.moveVertex(v, add(this.p(v), mul(n, d)));
+      const vs = new Set(rings.flat()); own.forEach(op => this.openingFaces(op.id).forEach(g => this.rings(g).flat().forEach(v => vs.add(v)))); for (const v of vs) this.moveVertex(v, add(this.p(v), mul(n, d)));
       this.version++; return true;
     }
+    if (own.length) return false;
     const top = new Map<number, number>(); for (const v of new Set(rings.flat())) top.set(v, this.addVertex(add(this.p(v), mul(n, d))));
     const sgn = Math.sign(d), sides: Face[] = [];
     for (const r of rings) for (let i = 0; i < r.length; i++) {
@@ -278,20 +301,95 @@ export class Model {
   translate(vs: Iterable<number>, delta: V3) { for (const v of new Set(vs)) this.moveVertex(v, add(this.p(v), delta)); this.version++; }
   setColor(id: number, c: string | undefined) { const f = this.faces.get(id); if (f) { f.color = c; this.version++; } }
 
+  // ---------- fenêtres et portes ----------
+  openingFaces(id: number) { return [...this.faces.values()].filter(f => f.g === id); }
+  private holdsRing(f: Face, r: number[]) { return !f.g && (f.holes.some(h => h.includes(r[2]) && h.includes(r[3])) || (f.loop.includes(r[2]) && f.loop.includes(r[3]))); }
+  private openingsIn(f: Face) { return f.g ? [] : [...this.openings.values()].filter(o => this.holdsRing(f, o.ring)); }
+  openingHost(id: number): Face | undefined { const o = this.openings.get(id); return o && [...this.faces.values()].find(f => this.holdsRing(f, o.ring)); }
+  /** Place d'une fenêtre ou d'une porte autour du point p d'un mur : position ajustée, et ok = elle tient. Texte = raison du refus. */
+  fitOpening(faceId: number, p: V3, k: OpeningKind, w: number, h: number): Fit | string {
+    const f = this.faces.get(faceId); if (!f || f.g) return "Touchez un mur.";
+    const n = this.normal(f); if (Math.abs(n[2]) > 0.01) return "Une fenêtre ou une porte se pose sur un mur vertical.";
+    const [u, v] = planeBasis(n), o = this.p(f.loop[0]), P2 = (r: number[]) => r.map(i => to2(this.p(i), o, u, v)), L = P2(f.loop), H = f.holes.map(P2), [px, py] = to2(p, o, u, v);
+    const S = SURROUND, G = 0.02, xs = L.map(q => q[0]), ys = L.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const cl = (t: number, a: number, b: number) => (a > b ? (a + b) / 2 : Math.max(a, Math.min(b, t)));
+    // position arrondie à 5 cm depuis le bord gauche du mur
+    const x = cl(x0 + Math.round((px - w / 2 - x0) / 0.05) * 0.05, x0 + S + G, x1 - w - S - G);
+    let y: number, base = y0;
+    if (k === "door") {
+      // le sol de la porte : le bord horizontal du mur juste sous le pointeur
+      const rings = new Set([...this.openings.values()].flatMap(q => [q.ring[2], q.ring[3]])), cx = x + w / 2; let best = -Infinity;
+      const bord = (ax: number, bx: number, yy: number) => { let c = ax; for (let g = 0; g < 60; g++) { const i = L.findIndex((q, j) => { const r = cyc(L, j + 1); return Math.abs(q[1] - yy) < 1e-6 && Math.abs(r[1] - yy) < 1e-6 && q[0] <= c + 1e-6 && r[0] > c + 1e-6; }); if (i < 0) return false; c = cyc(L, i + 1)[0]; if (c >= bx - 1e-6) return true; } return false; };
+      L.forEach((q, i) => { const r = cyc(L, i + 1); if (Math.abs(q[1] - r[1]) > 1e-6 || rings.has(f.loop[i]) || r[0] <= q[0]) return; if (q[0] <= cx && r[0] >= cx && q[1] <= py + 1e-6 && q[1] > best) best = q[1]; });
+      if (best === -Infinity) return "Pas la place pour une porte ici : visez le bas d'un mur libre.";
+      base = best; y = base + SEUIL; if (!bord(x - S, x + w + S, base)) return "Pas la place pour une porte ici : visez le bas d'un mur libre.";
+    } else {
+      // appui aligné sur les fenêtres voisines, sinon à 1 m du bas du mur quand on en est proche
+      const cand = [...this.openingsIn(f).filter(q => q.k === "window").map(q => to2(this.p(q.ring[0]), o, u, v)[1] + S), y0 + 1], want = py - h / 2, near = cand.filter(c => Math.abs(c - want) < 0.3).sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0];
+      y = cl(near ?? y0 + Math.round((want - y0) / 0.05) * 0.05, y0 + S + G, y1 - h - S - G);
+    }
+    const rect = (a: number, b: number, c: number, d: number): [number, number][] => [[a, b], [c, b], [c, d], [a, d]], low = k === "door" ? base : y - S;
+    const T = rect(x - S - G + 1e-4, k === "door" ? base + 1e-3 : low - G + 1e-4, x + w + S + G - 1e-4, y + h + S + G - 1e-4);
+    const ok = T.every(q => inPoly(q, L) && !H.some(r => inPoly(q, r))) && ![L, ...H].some(r => r.some((q, i) => inPoly(q, T) || T.some((t, j) => segCross(q, cyc(r, i + 1), t, T[(j + 1) % 4]))));
+    const at = (R: [number, number][]) => R.map(([a, b]) => add(o, add(mul(u, a), mul(v, b))));
+    return { face: faceId, k, w, h, sill: y - base, left: x - x0, x, y, ok, outer: at(rect(x - S, low, x + w + S, y + h + S)), inner: at(rect(x, y, x + w, y + h)) };
+  }
+  /** Pose l'élément : trou net dans le mur, encadrement en relief, embrasure, cadre et vitres (ou panneau de porte). */
+  placeOpening(t: Fit): boolean {
+    const f = this.faces.get(t.face); if (!f || !t.ok) return false;
+    const n = this.normal(f), [u, v] = planeBasis(n), o: V3 = [...this.p(f.loop[0])], id = this.nextId++, { x, y, w, h } = t;
+    const V = (a: number, b: number, d: number) => this.addVertex(add(o, add(add(mul(u, a), mul(v, b)), mul(n, d)))), move = (P: V3[], d: number) => P.map(q => this.addVertex(add(q, mul(n, d))));
+    const O = t.outer.map((q, i) => (t.k === "door" && i < 2 ? this.insertPoint(q) : this.addVertex(q)));
+    let seuil: number[] = []; // points déjà présents au pied du mur, sous la porte (cloison dessinée au sol, par exemple)
+    if (t.k === "door") {
+      const i = f.loop.indexOf(O[0]); if (i < 0 || !f.loop.includes(O[1])) return false;
+      const R = [...f.loop.slice(i), ...f.loop.slice(0, i)]; seuil = R.slice(1, R.indexOf(O[1])); f.loop = [O[0], O[3], O[2], ...R.slice(R.indexOf(O[1]))]; this.addEdge(O[0], O[3]); this.addEdge(O[1], O[2]);
+    } else f.holes.push([...O].reverse());
+    const mk = (loop: number[], color: string, holes: number[][] = []) => { this.addFace(loop, holes, color).g = id; };
+    const O1 = move(t.outer, RELIEF), I1 = move(t.inner, RELIEF), I = move(t.inner, -RETRAIT), q4 = [0, 1, 2, 3], nx = (i: number) => (i + 1) % 4;
+    q4.forEach(i => mk([O[i], ...(i ? [] : seuil), O[nx(i)], O1[nx(i)], O1[i]], C_SUR)); mk(O1, C_SUR, [[...I1].reverse()]); q4.forEach(i => mk([I1[i], I1[nx(i)], I[nx(i)], I[i]], C_SUR));
+    // panneaux du cadre
+    const pan: { r: number[]; c: string }[] = [], box = (a: number, b: number, c: number, d: number, col: string) => pan.push({ r: [V(a, b, -RETRAIT), V(c, b, -RETRAIT), V(c, d, -RETRAIT), V(a, d, -RETRAIT)], c: col });
+    const c = 0.06, win = t.k === "window", k = win ? (w < 0.8 ? 1 : w < 1.9 ? 2 : Math.min(6, Math.round(w / 0.9))) : w < 1.3 ? 1 : 2, m = win ? c : 0.11, pw = (w - m * (k + 1)) / k;
+    for (let i = 0; i < k; i++) {
+      const a = x + m + i * (pw + m);
+      if (win) box(a, y + c, a + pw, y + h - c, C_GLASS);
+      else if (h > 1.5) { box(a, y + 0.14, a + pw, y + h * 0.42, C_PANEL); box(a, y + h * 0.42 + 0.2, a + pw, y + h - 0.12, C_PANEL); }
+      else box(a, y + 0.14, a + pw, y + h - 0.12, C_PANEL);
+    }
+    if (!win && h > 1.5) { const hy = y + h * 0.42 + 0.03, hx = k === 1 ? x + w - 0.085 : x + w / 2 - 0.02; box(hx, hy, hx + 0.04, hy + 0.14, C_HANDLE); }
+    mk(I, win ? C_FRAME : C_DOOR, pan.map(q => [...q.r].reverse())); pan.forEach(q => mk(q.r, q.c));
+    this.openings.set(id, { id, k: t.k, w, h, sill: t.sill, ring: O }); this.version++; return true;
+  }
+  /** Retire l'élément et referme le mur. */
+  removeOpening(id: number) {
+    const op = this.openings.get(id); if (!op) return; const r = op.ring, host = this.openingHost(id), vs = new Set<number>(r);
+    const turn = (L: number[]) => { const i = L.indexOf(r[0]), R = [...L.slice(i), ...L.slice(0, i)]; return { R, j: R.indexOf(r[1]) }; };
+    const bas = this.openingFaces(id).find(g => g.loop.includes(r[0]) && g.loop.includes(r[1])), tb = bas && turn(bas.loop), seuil = tb ? tb.R.slice(1, tb.j) : [];
+    for (const g of this.openingFaces(id)) { this.rings(g).flat().forEach(q => vs.add(q)); this.faces.delete(g.id); }
+    this.openings.delete(id);
+    if (host) { const i = host.holes.findIndex(q => q.includes(r[2]) && q.includes(r[3])); if (i >= 0) host.holes.splice(i, 1); else { const t = turn(host.loop); host.loop = [r[0], ...seuil, ...t.R.slice(t.j)]; } }
+    for (const [e, [a, b]] of [...this.edges]) if (vs.has(a) && vs.has(b) && !this.facesOfEdge(e).length) this.dropEdge(e);
+    for (const q of vs) if (this.verts.has(q)) this.dropVertexIfOrphan(q);
+    if (op.k === "door") for (const q of [r[0], r[1]]) if (this.verts.has(q)) this.heal(q);
+    this.version++;
+  }
+
   bounds(): { min: V3; max: V3 } | null {
     if (!this.verts.size) return null; const min: V3 = [Infinity, Infinity, Infinity], max: V3 = [-Infinity, -Infinity, -Infinity];
     for (const p of this.verts.values()) for (let i = 0; i < 3; i++) { min[i] = Math.min(min[i], p[i]); max[i] = Math.max(max[i], p[i]); }
     return { min, max };
   }
   toJSON(): ModelJSON {
-    return { n: this.nextId, v: [...this.verts].map(([id, p]) => [id, ...p]), e: [...this.edges].map(([id, [a, b]]) => [id, a, b]),
-      f: [...this.faces.values()].map(f => ({ id: f.id, l: [...f.loop], ...(f.holes.length ? { h: f.holes.map(h => [...h]) } : {}), ...(f.color ? { c: f.color } : {}) })) };
+    return { ...(this.openings.size ? { o: [...this.openings.values()].map(o => ({ ...o, ring: [...o.ring] })) } : {}), n: this.nextId, v: [...this.verts].map(([id, p]) => [id, ...p]), e: [...this.edges].map(([id, [a, b]]) => [id, a, b]),
+      f: [...this.faces.values()].map(f => ({ id: f.id, l: [...f.loop], ...(f.holes.length ? { h: f.holes.map(h => [...h]) } : {}), ...(f.color ? { c: f.color } : {}), ...(f.g ? { g: f.g } : {}) })) };
   }
   load(j: ModelJSON) {
-    this.verts.clear(); this.edges.clear(); this.faces.clear(); this.adj.clear(); this.grid.clear();
+    this.verts.clear(); this.edges.clear(); this.faces.clear(); this.adj.clear(); this.grid.clear(); this.openings.clear();
     for (const [id, x, y, z] of j.v) { this.verts.set(id, [x, y, z]); this.grid.set(this.key([x, y, z]), id); this.adj.set(id, new Set()); }
     for (const [id, a, b] of j.e) { this.edges.set(id, [a, b]); this.adj.get(a)!.add(id); this.adj.get(b)!.add(id); }
-    for (const f of j.f) this.faces.set(f.id, { id: f.id, loop: [...f.l], holes: (f.h || []).map(h => [...h]), color: f.c });
+    for (const f of j.f) this.faces.set(f.id, { id: f.id, loop: [...f.l], holes: (f.h || []).map(h => [...h]), color: f.c, ...(f.g ? { g: f.g } : {}) });
+    for (const o of j.o || []) this.openings.set(o.id, { ...o, ring: [...o.ring] });
     this.nextId = j.n; this.version++;
   }
   clear() { this.load({ v: [], e: [], f: [], n: 1 }); }

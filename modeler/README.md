@@ -27,6 +27,10 @@ Tests de la géométrie : `npx esbuild test/geo.ts --bundle --platform=node --ou
 Espace sélection · L ligne · R rectangle · C cercle / polygone · P pousser / tirer · T mètre · E gomme · B peinture · O orbite · H main · Maj + Z tout voir · Ctrl + Z / Ctrl + Y · Ctrl + S enregistrer · Ctrl + O ouvrir · Suppr effacer la sélection · flèches ou X / Y / Z : verrouiller un axe pendant le tracé.
 Cotes : tapez la valeur puis Entrée (« 2,5 », « 250cm », « 4;3 » pour un rectangle, « 12c » pour 12 côtés).
 
+## Fenêtres et portes (v77)
+
+Outils `F` et `D` (`src/tools/opening.ts`, `placeOpening` / `removeOpening` dans `model.ts`). Un élément posé = plusieurs faces qui portent le même `g`, plus une entrée dans `openings` (clé `o` du JSON, absente des anciens fichiers). Tests : même commande que ci-dessus avec `test/openings.ts`.
+
 ## Étapes
 1. Scène, navigation, grille — fait
 2. Ligne, Rectangle (et Cercle), faces automatiques, division des faces — fait
