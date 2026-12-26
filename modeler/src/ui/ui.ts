@@ -43,7 +43,9 @@ export class UI {
     fb("file", "Nouveau", "Nouveau modèle", act.newModel); fb("open", "Ouvrir", "Ouvrir un modèle (.json) (Ctrl + O)", act.open); fb("save", "Enregistrer", "Enregistrer le modèle (.json) (Ctrl + S)", act.save);
     fb("image", "Image", "Image PNG de la vue", act.png); fb("save", "OBJ", "Exporter en OBJ", act.obj);
     const status = el("div", "amod-status amod-panel"); this.msg = el("div", "msg") as HTMLDivElement; this.msg.setAttribute("aria-live", "polite");
-    this.vcbBox = el("label", "vcb") as HTMLLabelElement; this.vcbLab = el("span"); this.vcbInput = el("input") as HTMLInputElement; this.vcbInput.inputMode = "decimal"; this.vcbInput.autocomplete = "off";
+    this.vcbBox = el("label", "vcb") as HTMLLabelElement; this.vcbLab = el("span"); this.vcbInput = el("input") as HTMLInputElement; this.vcbInput.inputMode = "decimal"; this.vcbInput.autocomplete = "off"; this.vcbInput.enterKeyHint = "done";
+    // au doigt : clavier complet, car le clavier numérique n'a ni « Entrée » ni « ; » (cotes d'un rectangle : 4;3)
+    if (matchMedia("(pointer: coarse)").matches) this.vcbInput.inputMode = "text";
     this.vcbInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); act.vcb(this.vcbInput.value); } e.stopPropagation(); });
     this.vcbInput.addEventListener("input", () => store.getState().set({ vcbValue: this.vcbInput.value }));
     this.vcbBox.append(this.vcbLab, this.vcbInput);
@@ -58,11 +60,12 @@ export class UI {
     this.unsub = store.subscribe(s => this.update(s)); this.update(store.getState());
   }
   update(s: UIState) {
+    this.root.dataset.tool = s.activeTool;
     this.toolBtns.forEach((b, id) => b.setAttribute("aria-pressed", String(id === s.activeTool)));
     this.viewBtns.forEach((b, id) => b.setAttribute("aria-pressed", String(id === s.view)));
     this.projBtns.forEach((b, id) => b.setAttribute("aria-pressed", String(id === s.projection)));
     this.swBtns.forEach(b => b.setAttribute("aria-pressed", String(b.style.background && this.same(b.style.background, s.paintColor))));
-    this.msg.textContent = s.message; this.vcbBox.hidden = !s.vcbLabel; this.vcbLab.textContent = s.vcbLabel;
+    this.msg.textContent = s.message; this.vcbBox.hidden = !s.vcbLabel; this.vcbLab.textContent = s.vcbLabel; this.vcbInput.placeholder = s.vcbLabel; this.vcbInput.setAttribute("aria-label", s.vcbLabel || "Cote");
     if (document.activeElement !== this.vcbInput && this.vcbInput.value !== s.vcbValue) this.vcbInput.value = s.vcbValue;
     const c = s.cursor; this.xyz.innerHTML = c ? `<i class="x">X</i> ${fmt(c[0], s.units)} &nbsp;<i class="y">Y</i> ${fmt(c[1], s.units)} &nbsp;<i class="z">Z</i> ${fmt(c[2], s.units)}` : "";
     this.undoB.disabled = !s.canUndo; this.redoB.disabled = !s.canRedo;
