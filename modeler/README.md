@@ -31,6 +31,10 @@ Cotes : tapez la valeur puis Entrée (« 2,5 », « 250cm », « 4;3 » pour un 
 
 Outils `F` et `D` (`src/tools/opening.ts`, `placeOpening` / `removeOpening` dans `model.ts`). Un élément posé = plusieurs faces qui portent le même `g`, plus une entrée dans `openings` (clé `o` du JSON, absente des anciens fichiers). Tests : même commande que ci-dessus avec `test/openings.ts`.
 
+## Poteaux et garde-corps (v78)
+
+Outils `K` et `G` (`src/tools/items.ts`). Éléments autonomes gardés dans `items` (clé `i` du JSON) : leurs faces sont reconstruites à partir de leurs points (`itemBoxes`), et leurs sommets ne sont jamais soudés au reste du dessin. Tests : `test/items.ts`.
+
 ## Étapes
 1. Scène, navigation, grille — fait
 2. Ligne, Rectangle (et Cercle), faces automatiques, division des faces — fait

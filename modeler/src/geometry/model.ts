@@ -6,13 +6,20 @@ export interface Face { id: number; loop: number[]; holes: number[][]; color?: s
 export type OpeningKind = "window" | "door";
 /** Élément posé sur un mur. ring : contour du trou dans le mur (bas gauche, bas droite, haut droite, haut gauche). */
 export interface Opening { id: number; k: OpeningKind; w: number; h: number; sill: number; ring: number[] }
+/** Élément autonome : poteau (p = pied) ou garde-corps (p = les deux bouts). c : couleur choisie. */
+export interface Item { id: number; k: "post" | "rail"; p: V3[]; w: number; h: number; c?: string }
+/** Ligne d'un garde-corps le long d'un bord, déjà décalée vers l'intérieur. */
+export interface RailEdge { a: V3; b: V3 }
 export interface Fit { face: number; k: OpeningKind; w: number; h: number; sill: number; left: number; x: number; y: number; ok: boolean; outer: V3[]; inner: V3[] }
-export interface ModelJSON { v: number[][]; e: number[][]; f: { id: number; l: number[]; h?: number[][]; c?: string; g?: number }[]; n: number; o?: Opening[] }
+export interface ModelJSON { v: number[][]; e: number[][]; f: { id: number; l: number[]; h?: number[][]; c?: string; g?: number }[]; n: number; o?: Opening[]; i?: Item[] }
 
 const TOL = 1e-4; // 0,1 mm
 // fenêtres et portes (mètres) : largeur et relief de l'encadrement, retrait du cadre dans le mur, seuil de porte ; couleurs
 const SURROUND = 0.1, RELIEF = 0.04, RETRAIT = 0.12, SEUIL = 0.02;
-const C_SUR = "#fdfcfa", C_FRAME = "#3a3d42", C_GLASS = "#8fb4cc", C_DOOR = "#7a4a2b", C_PANEL = "#8f5a36", C_HANDLE = "#d9d4cb";
+const C_SUR = "#fdfcfa", C_FRAME = "#3a3d42", C_GLASS = "#8fb4cc", C_DOOR = "#7a4a2b", C_PANEL = "#8f5a36", C_HANDLE = "#d9d4cb", C_POST = "#dcd7cc";
+// garde-corps : décalage depuis le bord (m) ; PANE = verre transparent (voir view.ts)
+const INSET = 0.06;
+export const PANE = "#a9cfe3";
 const cyc = <T>(r: T[], i: number) => r[(i + r.length) % r.length];
 
 export class Model {
@@ -20,6 +27,9 @@ export class Model {
   edges = new Map<number, [number, number]>();
   faces = new Map<number, Face>();
   openings = new Map<number, Opening>();
+  items = new Map<number, Item>();
+  /** Sommets des poteaux et garde-corps : jamais soudés au reste du dessin. */
+  private solo = new Set<number>();
   private adj = new Map<number, Set<number>>();
   private grid = new Map<string, number>();
   nextId = 1;
@@ -38,7 +48,7 @@ export class Model {
   }
   moveVertex(id: number, p: V3) {
     const old = this.verts.get(id)!; if (this.grid.get(this.key(old)) === id) this.grid.delete(this.key(old));
-    this.verts.set(id, [p[0], p[1], p[2]]); this.grid.set(this.key(p), id);
+    this.verts.set(id, [p[0], p[1], p[2]]); if (!this.solo.has(id)) this.grid.set(this.key(p), id);
   }
   edgeBetween(a: number, b: number): number | undefined {
     for (const e of this.adj.get(a) || []) { const [x, y] = this.edges.get(e)!; if ((x === a && y === b) || (x === b && y === a)) return e; }
@@ -57,7 +67,7 @@ export class Model {
   degree(v: number) { return this.adj.get(v)?.size || 0; }
   private usedByFace(v: number) { for (const f of this.faces.values()) for (const r of this.rings(f)) if (r.includes(v)) return true; return false; }
   private dropVertexIfOrphan(v: number) {
-    if (this.degree(v) === 0 && !this.usedByFace(v)) { const p = this.verts.get(v); if (p && this.grid.get(this.key(p)) === v) this.grid.delete(this.key(p)); this.verts.delete(v); this.adj.delete(v); }
+    if (this.degree(v) === 0 && !this.usedByFace(v)) { const p = this.verts.get(v); if (p && this.grid.get(this.key(p)) === v) this.grid.delete(this.key(p)); this.verts.delete(v); this.adj.delete(v); this.solo.delete(v); }
   }
 
   // ---------- faces ----------
@@ -87,6 +97,7 @@ export class Model {
   insertPoint(p: V3): number {
     const ex = this.findVertex(p); if (ex !== undefined) return ex;
     for (const [e, [a, b]] of this.edges) {
+      if (this.solo.has(a)) continue;
       const A = this.p(a), B = this.p(b), r = sub(B, A), L2 = dot(r, r); if (L2 < 1e-12) continue;
       const t = dot(sub(p, A), r) / L2; if (t <= 1e-6 || t >= 1 - 1e-6) continue;
       if (dist(add(A, mul(r, t)), p) < TOL) return this.splitEdge(e, p);
@@ -108,11 +119,11 @@ export class Model {
     const A = this.p(va), B = this.p(vb), r = sub(B, A), L2 = dot(r, r);
     const hits: { t: number; v?: number; e?: number; p?: V3 }[] = [];
     for (const [id, P] of this.verts) {
-      if (id === va || id === vb) continue; const t = dot(sub(P, A), r) / L2;
+      if (id === va || id === vb || this.solo.has(id)) continue; const t = dot(sub(P, A), r) / L2;
       if (t > 1e-6 && t < 1 - 1e-6 && dist(add(A, mul(r, t)), P) < TOL) hits.push({ t, v: id });
     }
     for (const [e, [a, b]] of this.edges) {
-      if (a === va || a === vb || b === va || b === vb) continue;
+      if (a === va || a === vb || b === va || b === vb || this.solo.has(a)) continue;
       const Q = this.p(a), s = sub(this.p(b), Q), [t, u] = closestSegSeg(A, r, Q, s);
       if (!(t > 1e-6 && t < 1 - 1e-6 && u > 1e-6 && u < 1 - 1e-6)) continue;
       const P1 = add(A, mul(r, t)), P2 = add(Q, mul(s, u)); if (dist(P1, P2) < TOL) hits.push({ t, e, p: P1 });
@@ -189,13 +200,13 @@ export class Model {
     return true;
   }
   private centroid(skip?: Set<number>): V3 | null {
-    let s: V3 = [0, 0, 0], k = 0; for (const [id, p] of this.verts) { if (skip?.has(id)) continue; s = add(s, p); k++; } return k ? mul(s, 1 / k) : null;
+    let s: V3 = [0, 0, 0], k = 0; for (const [id, p] of this.verts) { if (skip?.has(id) || this.solo.has(id)) continue; s = add(s, p); k++; } return k ? mul(s, 1 / k) : null;
   }
   private newFace(loop: number[]) {
     const pts = loop.map(v => this.p(v)); let n = norm(newell(pts));
     const f = this.addFace(loop);
     // trou dans une face plus grande (fenêtre dessinée sur un mur), ou faces plus petites qui deviennent des trous de celle-ci
-    const host = [...this.faces.values()].filter(g => g !== f && this.coplanar(f, g) && !g.loop.some(v => loop.includes(v)) && loop.every(v => this.insideFace(g, this.p(v))))
+    const host = [...this.faces.values()].filter(g => g !== f && !this.items.has(g.g!) && this.coplanar(f, g) && !g.loop.some(v => loop.includes(v)) && loop.every(v => this.insideFace(g, this.p(v))))
       .sort((x, y) => this.area(x) - this.area(y))[0];
     let want: V3;
     if (host) want = this.normal(host);
@@ -204,7 +215,7 @@ export class Model {
     if (dot(n, want) < 0) { f.loop.reverse(); n = mul(n, -1); }
     if (host) host.holes.push([...f.loop].reverse());
     for (const g of [...this.faces.values()]) {
-      if (g === f || !this.coplanar(f, g) || g.loop.some(v => loop.includes(v))) continue;
+      if (g === f || this.items.has(g.g!) || !this.coplanar(f, g) || g.loop.some(v => loop.includes(v))) continue;
       if (!g.loop.every(v => this.insideFace(f, this.p(v)))) continue;
       const r = this.normal(g); f.holes.push(dot(r, n) > 0 ? [...g.loop].reverse() : [...g.loop]);
     }
@@ -253,6 +264,18 @@ export class Model {
   // ---------- pousser / tirer ----------
   /** Extrude une face d'une distance d le long de sa normale. Renvoie false si l'opération est impossible. */
   pushPull(id: number, d: number): boolean {
+    const f = this.faces.get(id); if (!f) return false; const n = this.normal(f), v0 = f.loop[0], o: V3 = [...this.p(v0)], L = f.loop.map(v => this.p(v));
+    // ce qui est posé sur une dalle monte avec elle ; un garde-corps suit le mur dont il borde le haut
+    const stand = n[2] > 0.99 ? [...this.items.values()].filter(q => this.insideFace(f, lerp(q.p[0], q.p[q.p.length - 1], 0.5))) : [], edge: [Item, number][] = [];
+    if (Math.abs(n[2]) < 0.01) { const u = planeBasis(n)[0], us = L.map(p => dot(p, u)), u0 = Math.min(...us) - 0.1, u1 = Math.max(...us) + 0.1;
+      for (const q of this.items.values()) if (q.k === "rail") q.p.forEach((p, i) => { const t = dot(sub(p, o), n); if (t > -0.2 && t < 0.02 && dot(p, u) > u0 && dot(p, u) < u1 && L.some(w => Math.abs(w[2] - p[2]) < 1e-3)) edge.push([q, i]); }); }
+    if (!this.push(id, d)) return false;
+    const go = new Set<Item>(stand); for (const q of stand) q.p = q.p.map(p => add(p, mul(n, d)));
+    if (this.verts.has(v0) && Math.abs(dot(sub(this.p(v0), o), n) - d) < 1e-6) for (const [q, i] of edge) { q.p[i] = add(q.p[i], mul(n, d)); go.add(q); }
+    for (const q of go) if (q.k === "rail" && dist(q.p[0], q.p[1]) < 0.2) this.removeItem(q.id); else this.build(q);
+    return true;
+  }
+  private push(id: number, d: number): boolean {
     const f = this.faces.get(id); if (!f || f.g || Math.abs(d) < 1e-6) return false;
     const n = this.normal(f), rings = this.rings(f), o = this.p(f.loop[0]);
     const edgeList: [number, number][] = []; rings.forEach(r => r.forEach((v, i) => edgeList.push([v, cyc(r, i + 1)])));
@@ -299,7 +322,7 @@ export class Model {
 
   /** Déplace des sommets (outil Déplacer, étape suivante). */
   translate(vs: Iterable<number>, delta: V3) { for (const v of new Set(vs)) this.moveVertex(v, add(this.p(v), delta)); this.version++; }
-  setColor(id: number, c: string | undefined) { const f = this.faces.get(id); if (f) { f.color = c; this.version++; } }
+  setColor(id: number, c: string | undefined) { const f = this.faces.get(id), it = f && this.items.get(f.g!); if (it) { it.c = c; this.build(it); this.version++; } else if (f) { f.color = c; this.version++; } }
 
   // ---------- fenêtres et portes ----------
   openingFaces(id: number) { return [...this.faces.values()].filter(f => f.g === id); }
@@ -363,6 +386,7 @@ export class Model {
   }
   /** Retire l'élément et referme le mur. */
   removeOpening(id: number) {
+    if (this.items.has(id)) { this.removeItem(id); return; }
     const op = this.openings.get(id); if (!op) return; const r = op.ring, host = this.openingHost(id), vs = new Set<number>(r);
     const turn = (L: number[]) => { const i = L.indexOf(r[0]), R = [...L.slice(i), ...L.slice(0, i)]; return { R, j: R.indexOf(r[1]) }; };
     const bas = this.openingFaces(id).find(g => g.loop.includes(r[0]) && g.loop.includes(r[1])), tb = bas && turn(bas.loop), seuil = tb ? tb.R.slice(1, tb.j) : [];
@@ -375,18 +399,75 @@ export class Model {
     this.version++;
   }
 
+  // ---------- poteaux et garde-corps ----------
+  /** Poteau au point p (posé sur le sol ou une dalle). h = null : jusqu'à la dalle au-dessus, sinon 2,80 m. */
+  fitPost(p: V3, w: number, h: number | null): Item | string {
+    const r = (x: number) => Math.round(x / 0.05) * 0.05; let x = r(p[0]), y = r(p[1]); const posts = [...this.items.values()].filter(q => q.k === "post");
+    for (const i of [0, 1]) { const c = posts.map(q => q.p[0][i]).filter(t => Math.abs(t - p[i]) < 0.2).sort((a, b) => Math.abs(a - p[i]) - Math.abs(b - p[i]))[0]; if (c !== undefined) i ? (y = c) : (x = c); }
+    let top = Infinity; for (const f of this.faces.values()) { if (f.g || Math.abs(this.normal(f)[2]) < 0.99) continue; const z = this.p(f.loop[0])[2]; if (z > p[2] + 0.2 && z < top && this.insideFace(f, [x, y, z])) top = z; }
+    const H = Math.min(top - p[2], h ?? (top < Infinity ? 12 : 2.8));
+    if (posts.some(q => Math.abs(q.p[0][0] - x) < (q.w + w) / 2 - 1e-6 && Math.abs(q.p[0][1] - y) < (q.w + w) / 2 - 1e-6 && q.p[0][2] < p[2] + H - 1e-6 && q.p[0][2] + q.h > p[2] + 1e-6)) return "Il y a déjà un poteau ici.";
+    return { id: 0, k: "post", p: [[x, y, p[2]]], w, h: H };
+  }
+  /** Bord d'une face horizontale le plus proche de p : ligne du garde-corps, coins raccordés. Texte = raison du refus. */
+  railEdge(faceId: number, p: V3): RailEdge | string {
+    const f = this.faces.get(faceId); if (!f || this.normal(f)[2] < 0.99) return "Touchez le bord d'un toit ou d'une dalle.";
+    let bd = Infinity, R: V3[] = [], i = 0;
+    for (const r of this.rings(f)) { const P = r.map(v => this.p(v)); P.forEach((a, j) => { const s = sub(cyc(P, j + 1), a), t = Math.max(0, Math.min(1, dot(sub(p, a), s) / dot(s, s))), q = dist(p, add(a, mul(s, t))); if (q < bd) { bd = q; R = P; i = j; } }); }
+    const N = R.length, dir = (j: number) => norm(sub(cyc(R, j + 1), cyc(R, j))), d = dir(i), same = (j: number) => dot(dir(j), d) > 1 - 1e-6;
+    let i0 = i, i1 = i; for (let k = 0; k < N && same(i0 - 1 + N); k++) i0 = (i0 - 1 + N) % N; for (let k = 0; k < N && same((i1 + 1) % N); k++) i1 = (i1 + 1) % N;
+    const wall = (j: number) => [0.25, 0.5, 0.75].some(t => { const q = add(lerp(cyc(R, j), cyc(R, j + 1), t), [0, 0, 0.3]); return [...this.faces.values()].some(g => !this.items.has(g.g!) && Math.abs(this.normal(g)[2]) < 0.01 && this.insideFace(g, q)); });
+    if (wall(i)) return "Il y a déjà un mur le long de ce bord.";
+    const pv = (i0 - 1 + N) % N, nx = (i1 + 1) % N, turn = (a: V3, b: V3) => Math.atan2(a[0] * b[1] - a[1] * b[0], dot(a, b));
+    const trim = (j: number, t: number) => (wall(j) ? 0.03 : Math.max(-0.5, Math.min(0.5, INSET * Math.tan(t / 2)))), inw = mul(cross([0, 0, 1], d), INSET);
+    return { a: add(add(R[i0], inw), mul(d, trim(pv, turn(dir(pv), d)))), b: add(add(cyc(R, i1 + 1), inw), mul(d, -trim(nx, turn(d, dir(nx))))) };
+  }
+  fitRail(a: V3, b: V3, h: number): Item | string {
+    const L = dist(a, b); if (L < 0.3) return "Trop court : au moins 0,30 m."; const u = mul(sub(b, a), 1 / L);
+    for (const q of this.items.values()) { if (q.k !== "rail") continue; const s = q.p.map(p => { const d = sub(p, a), t = dot(d, u); return { t, e: len(sub(d, mul(u, t))) }; }); if (s.every(k => k.e < 0.05) && Math.min(L, Math.max(s[0].t, s[1].t)) - Math.max(0, Math.min(s[0].t, s[1].t)) > 0.1) return "Il y a déjà un garde-corps ici."; }
+    return { id: 0, k: "rail", p: [a, b], w: 0.04, h };
+  }
+  /** Volumes simples d'un élément : 4 coins du bas puis 4 coins du haut. */
+  itemBoxes(q: Item): { p: V3[]; c: string }[] {
+    const out: { p: V3[]; c: string }[] = [], a = q.p[0];
+    const box = (o: V3, u: V3, l0: number, l1: number, w: number, z0: number, z1: number, c: string) => { const v = cross([0, 0, 1], u), P = (z: number) => ([[l0, -w / 2], [l1, -w / 2], [l1, w / 2], [l0, w / 2]] as const).map(([s, t]) => add(add(o, [0, 0, z]), add(mul(u, s), mul(v, t)))); out.push({ p: [...P(z0), ...P(z1)], c }); };
+    if (q.k === "post") { box(a, [1, 0, 0], -q.w / 2, q.w / 2, q.w, 0, q.h, q.c || C_POST); return out; }
+    const L = dist(a, q.p[1]), u = mul(sub(q.p[1], a), 1 / L), n = Math.max(1, Math.ceil(L / 1.3)), s = q.w / 2, m = q.c || C_FRAME, x = (i: number) => (L * i) / n;
+    for (let i = 0; i <= n; i++) box(a, u, x(i) - s, x(i) + s, q.w, 0, q.h - 0.04, m);
+    box(a, u, -0.025, L + 0.025, 0.05, q.h - 0.04, q.h, m);
+    for (let i = 0; i < n; i++) if (x(i + 1) - x(i) > 0.15) box(a, u, x(i) + s + 0.02, x(i + 1) - s - 0.02, 0.012, 0.08, q.h - 0.08, PANE);
+    return out;
+  }
+  placeItem(t: Item): boolean { const q: Item = { ...t, p: t.p.map(p => [...p] as V3), id: this.nextId++ }; this.items.set(q.id, q); this.build(q); this.version++; return true; }
+  /** (Re)construit les faces d'un élément à partir de ses points. */
+  private build(q: Item) {
+    this.clearItem(q.id);
+    for (const b of this.itemBoxes(q)) {
+      const v = b.p.map(p => { const id = this.nextId++; this.verts.set(id, [...p]); this.adj.set(id, new Set()); this.solo.add(id); return id; });
+      for (const l of [[3, 2, 1, 0], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]) this.addFace(l.map(i => v[i]), [], b.c).g = q.id;
+    }
+  }
+  private clearItem(id: number) {
+    const vs = new Set<number>(); for (const g of this.openingFaces(id)) { g.loop.forEach(v => vs.add(v)); this.faces.delete(g.id); }
+    for (const v of vs) for (const e of [...(this.adj.get(v) || [])]) this.dropEdge(e);
+    for (const v of vs) this.dropVertexIfOrphan(v);
+  }
+  removeItem(id: number) { this.clearItem(id); this.items.delete(id); this.version++; }
+
   bounds(): { min: V3; max: V3 } | null {
     if (!this.verts.size) return null; const min: V3 = [Infinity, Infinity, Infinity], max: V3 = [-Infinity, -Infinity, -Infinity];
     for (const p of this.verts.values()) for (let i = 0; i < 3; i++) { min[i] = Math.min(min[i], p[i]); max[i] = Math.max(max[i], p[i]); }
     return { min, max };
   }
   toJSON(): ModelJSON {
-    return { ...(this.openings.size ? { o: [...this.openings.values()].map(o => ({ ...o, ring: [...o.ring] })) } : {}), n: this.nextId, v: [...this.verts].map(([id, p]) => [id, ...p]), e: [...this.edges].map(([id, [a, b]]) => [id, a, b]),
+    return { ...(this.items.size ? { i: [...this.items.values()].map(q => ({ ...q, p: q.p.map(p => [...p] as V3) })) } : {}), ...(this.openings.size ? { o: [...this.openings.values()].map(o => ({ ...o, ring: [...o.ring] })) } : {}), n: this.nextId, v: [...this.verts].map(([id, p]) => [id, ...p]), e: [...this.edges].map(([id, [a, b]]) => [id, a, b]),
       f: [...this.faces.values()].map(f => ({ id: f.id, l: [...f.loop], ...(f.holes.length ? { h: f.holes.map(h => [...h]) } : {}), ...(f.color ? { c: f.color } : {}), ...(f.g ? { g: f.g } : {}) })) };
   }
   load(j: ModelJSON) {
-    this.verts.clear(); this.edges.clear(); this.faces.clear(); this.adj.clear(); this.grid.clear(); this.openings.clear();
-    for (const [id, x, y, z] of j.v) { this.verts.set(id, [x, y, z]); this.grid.set(this.key([x, y, z]), id); this.adj.set(id, new Set()); }
+    this.verts.clear(); this.edges.clear(); this.faces.clear(); this.adj.clear(); this.grid.clear(); this.openings.clear(); this.items.clear(); this.solo.clear();
+    for (const q of j.i || []) this.items.set(q.id, { ...q, p: q.p.map(p => [...p] as V3) });
+    for (const f of j.f) if (f.g && this.items.has(f.g)) f.l.forEach(v => this.solo.add(v));
+    for (const [id, x, y, z] of j.v) { this.verts.set(id, [x, y, z]); if (!this.solo.has(id)) this.grid.set(this.key([x, y, z]), id); this.adj.set(id, new Set()); }
     for (const [id, a, b] of j.e) { this.edges.set(id, [a, b]); this.adj.get(a)!.add(id); this.adj.get(b)!.add(id); }
     for (const f of j.f) this.faces.set(f.id, { id: f.id, loop: [...f.l], holes: (f.h || []).map(h => [...h]), color: f.c, ...(f.g ? { g: f.g } : {}) });
     for (const o of j.o || []) this.openings.set(o.id, { ...o, ring: [...o.ring] });

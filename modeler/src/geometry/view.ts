@@ -1,7 +1,7 @@
 // Affichage du modèle : toutes les faces dans un seul maillage (rapide même avec des milliers de faces),
 // toutes les arêtes dans un seul tracé ; correspondance triangle → face pour la sélection à la souris.
 import * as THREE from "three";
-import { Model, Face } from "./model";
+import { Model, Face, PANE } from "./model";
 import { V3, newell, norm, planeBasis, to2, dot, cross, sub } from "./vec";
 
 export const FRONT = "#f2efe9", BACK = "#9fb0c8", SEL = "#2f6fdf";
@@ -15,7 +15,9 @@ export class ModelView {
   constructor(public model: Model) {
     const fm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0, side: THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
     const bm = new THREE.MeshStandardMaterial({ color: BACK, roughness: 0.9, side: THREE.BackSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-    this.front = new THREE.Mesh(new THREE.BufferGeometry(), fm); this.back = new THREE.Mesh(this.front.geometry, bm);
+    // verre des garde-corps : second groupe de triangles, transparent
+    const gm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.2, metalness: 0, transparent: true, opacity: 0.4, depthWrite: false }), nm = new THREE.MeshBasicMaterial({ visible: false });
+    this.front = new THREE.Mesh(new THREE.BufferGeometry(), [fm, gm]); this.back = new THREE.Mesh(this.front.geometry, [bm, nm]);
     this.front.castShadow = this.front.receiveShadow = true; this.back.castShadow = true; this.back.receiveShadow = true;
     this.lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x1d1f22 }));
     this.selFaces = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SEL, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
@@ -35,12 +37,15 @@ export class ModelView {
   sync(force = false) {
     const m = this.model; if (!force && m.version === this.builtVersion) return false; this.builtVersion = m.version;
     const pos: number[] = [], nor: number[] = [], col: number[] = [], tf: number[] = [], c = new THREE.Color();
-    for (const f of m.faces.values()) {
+    const glass = (f: Face) => f.color === PANE && m.items.has(f.g!), all = [...m.faces.values()], panes = all.filter(glass); let solid = 0;
+    for (const f of panes.length ? [...all.filter(f => !glass(f)), ...panes] : all) {
+      if (f === panes[0]) solid = pos.length / 3;
       let tris: V3[]; try { tris = this.triangulate(f); } catch { continue; }
       const n = norm(newell(f.loop.map(v => m.p(v)))); c.set(f.color || FRONT);
       for (let i = 0; i < tris.length; i++) { pos.push(...tris[i]); nor.push(...n); col.push(c.r, c.g, c.b); if (i % 3 === 0) tf.push(f.id); }
     }
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    if (!panes.length) solid = pos.length / 3; g.addGroup(0, solid, 0); if (pos.length / 3 > solid) g.addGroup(solid, pos.length / 3 - solid, 1);
     g.computeBoundingSphere(); g.computeBoundingBox();
     this.front.geometry.dispose(); this.front.geometry = g; this.back.geometry = g; this.triFace = tf;
     const lp: number[] = [], ids: number[] = [];

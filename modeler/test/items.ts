@@ -1,0 +1,26 @@
+import { Model, Item } from "../src/geometry/model";
+import { V3, dist } from "../src/geometry/vec";
+const ok = (c: boolean, t: string) => { console.log((c ? "OK   " : "ÉCHEC") + " " + t); if (!c) process.exitCode = 1; };
+const poly = (m: Model, r: V3[]) => r.forEach((p, i) => m.drawSegment(p, r[(i + 1) % r.length]));
+const box = (r: V3[] = [[0,0,0],[8,0,0],[8,6,0],[0,6,0]], H = 3) => { const m = new Model(); poly(m, r); m.pushPull([...m.faces.keys()][0], H); return m; };
+const top = (m: Model) => [...m.faces.values()].filter(f => !f.g && m.normal(f)[2] > 0.99).sort((a, b) => m.p(b.loop[0])[2] - m.p(a.loop[0])[2])[0];
+const wall = (m: Model, n: V3) => [...m.faces.values()].find(f => !f.g && dist(m.normal(f), n) < 1e-3)!;
+const place = (m: Model, r: Item | string) => typeof r !== "string" && m.placeItem(r);
+const edge = (m: Model, p: V3, h = 1) => { const e = m.railEdge(top(m).id, p); return typeof e === "string" ? e : m.fitRail(e.a, e.b, h); };
+const closed = (m: Model) => { const c = new Map<number, number>(), s = new Map<number, number>(); for (const f of m.faces.values()) for (const r of m.rings(f)) r.forEach((v, i) => { const e = m.edgeBetween(v, r[(i + 1) % r.length])!; c.set(e, (c.get(e) || 0) + 1); s.set(e, (s.get(e) || 0) + (m.edges.get(e)![0] === v ? 1 : -1)); }); return [...m.edges.keys()].filter(e => c.get(e) !== 2 || s.get(e)).length; };
+const sig = (m: Model) => [m.verts.size, m.edges.size, m.faces.size].join("/"), its = (m: Model) => [...m.items.values()];
+const R = (x: number) => Math.round(x * 1e4) / 1e4, pt = (p: V3) => p.map(R).join(",");
+{ const m = box(), s0 = sig(m); for (const p of [[4,0,3],[8,3,3],[4,6,3],[0,3,3]] as V3[]) ok(place(m, edge(m, p)), "garde-corps sur le bord " + p); ok(closed(m) === 0, "volumes fermés, faces bien orientées");
+  const c = new Map<string, number>(); its(m).forEach(q => q.p.forEach(p => c.set(pt(p), (c.get(pt(p)) || 0) + 1))); ok(c.size === 4 && [...c.values()].every(n => n === 2) && c.has("0.06,0.06,3"), "les 4 garde-corps se rejoignent aux 4 coins");
+  ok(typeof edge(m, [4,0,3]) === "string", "refus : deux fois au même endroit"); const j = JSON.stringify(m.toJSON()), m2 = new Model(); m2.load(JSON.parse(j)); ok(JSON.stringify(m2.toJSON()) === j && m2.items.size === 4, "enregistrer puis rouvrir : identique");
+  ok(m2.pushPull(top(m2).id, 0.5) && its(m2).every(q => q.p.every(p => R(p[2]) === 3.5)) && closed(m2) === 0, "monter le toit : les garde-corps montent");
+  ok(m2.pushPull(wall(m2, [1,0,0]).id, 1) && Math.max(...its(m2).flatMap(q => q.p.map(p => p[0]))).toFixed(2) === "8.94" && its(m2).filter(q => Math.abs(dist(q.p[0], q.p[1]) - 8.88) < 1e-6).length === 2, "tirer un mur de 1 m : garde-corps déplacé ou allongé");
+  const g = [...m.faces.values()].find(f => f.g)!; m.deleteFace(g.id); ok(m.items.size === 3 && closed(m) === 0, "gomme : un seul retiré"); its(m).forEach(q => m.removeItem(q.id)); ok(sig(m) === s0, "tout retiré : comme avant"); }
+{ const m = box([[0,0,0],[8,0,0],[8,3,0],[4,3,0],[4,6,0],[0,6,0]]); const P: V3[] = [[6,0,3],[8,1,3],[6,3,3],[4,5,3],[2,6,3],[0,3,3]]; ok(P.every(p => place(m, edge(m, p))), "toit en L : 6 bords"); const s = new Set(its(m).flatMap(q => q.p.map(pt))); ok(s.size === 6 && s.has("3.94,2.94,3"), "coin rentrant bien raccordé"); }
+{ const m = box(); m.drawSegment([4,0,3],[4,6,3]); const h = [...m.faces.values()].find(f => m.normal(f)[2] > 0.99 && f.loop.every(v => m.p(v)[0] >= 4 - 1e-6))!; m.pushPull(h.id, 3); const low = [...m.faces.values()].find(f => m.normal(f)[2] > 0.99 && R(m.p(f.loop[0])[2]) === 3)!;
+  ok(typeof m.railEdge(low.id, [4,3,3]) === "string", "refus : bord contre le mur de l'étage"); const e = m.railEdge(low.id, [2,0,3]); ok(typeof e !== "string" && R(Math.max(e.a[0], e.b[0])) === 3.97, "le garde-corps s'arrête contre le mur"); }
+{ const m = box(); poly(m, [[2,0,2.6],[5,0,2.6],[5,0,2.8],[2,0,2.8]]); const f = [...m.faces.values()].find(f => Math.abs(m.area(f) - 0.6) < 1e-6)!; ok(m.pushPull(f.id, 1.5), "auvent"); const n = m.faces.size;
+  const a = m.fitPost([2.21,-1.29,0], 0.2, null); ok(typeof a !== "string" && R(a.h) === 2.6 && place(m, a), "poteau : monte jusqu'à l'auvent (2,60 m)"); const b = m.fitPost([4.8,-1.18,0], 0.2, null); ok(typeof b !== "string" && R(b.p[0][1]) === -1.3 && place(m, b), "second poteau aligné sur le premier");
+  ok(typeof m.fitPost([2.25,-1.3,0], 0.2, null) === "string", "refus : poteau sur un poteau"); const c = m.fitPost([12,-3,0], 0.3, null), d = m.fitPost([2.2,-0.5,0], 0.2, 9); ok(typeof c !== "string" && c.h === 2.8 && typeof d !== "string" && R(d.h) === 2.6, "hauteur : 2,80 m à l'air libre, jamais à travers la dalle");
+  ok(m.faces.size === n + 12 && closed(m) === 0, "volumes fermés"); m.setColor([...m.faces.values()].find(f => f.g)!.id, "#ff0000"); ok([...m.faces.values()].filter(f => f.color === "#ff0000").length === 6 && closed(m) === 0, "peinture : tout le poteau");
+  poly(m, [[1,-3,0],[6,-3,0],[6,-0.2,0],[1,-0.2,0]]); const s = [...m.faces.values()].find(f => Math.abs(m.area(f) - 14) < 1e-6); ok(!!s && s.holes.length === 0, "rectangle au sol autour des poteaux : pas de trou"); m.drawSegment([0,-1.3,0],[9,-1.3,0]); ok(its(m).every(q => m.openingFaces(q.id).length === 6 && m.openingFaces(q.id).every(f => f.loop.length === 4)), "ligne tracée à travers un poteau : poteau intact"); }

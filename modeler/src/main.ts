@@ -11,13 +11,14 @@ import { SelectTool } from "./tools/select";
 import { LineTool, RectTool, CircleTool } from "./tools/draw";
 import { PushPullTool } from "./tools/pushpull";
 import { WindowTool, DoorTool } from "./tools/opening";
+import { PostTool, RailTool } from "./tools/items";
 import { EraserTool, TapeTool, PaintTool, OrbitTool, PanTool, MoveTool, RotateTool, ScaleTool } from "./tools/misc";
 import { UI, fmtArea } from "./ui/ui";
 import { toFile, fromFile, download, pickFile, toOBJ, saveDraft, loadDraft, clearDraft } from "./io/io";
 import { fmt, Units } from "./units";
 import { V3, sub, dot } from "./geometry/vec";
 
-export const VERSION = "0.3.0 (étapes 1 à 4 et 6, fenêtres et portes prêtes à poser)";
+export const VERSION = "0.4.0 (étapes 1 à 4 et 6 ; fenêtres, portes, poteaux et garde-corps prêts à poser)";
 
 /** Petite maison de démonstration, construite avec les vrais outils du modeleur. */
 function demo(m: Model) {
@@ -28,6 +29,11 @@ function demo(m: Model) {
   const top = [...m.faces.values()].find(f => m.normal(f)[2] > 0.99 && f.loop.every(v => m.p(v)[0] >= 7 - 1e-6)); if (top) m.pushPull(top.id, 2.8);
   const put = (k: "window" | "door", x: number, z: number, w: number, h: number) => { const f = [...m.faces.values()].filter(q => !q.g && m.normal(q)[1] < -0.99).sort((a, b) => m.area(b) - m.area(a))[0], t = m.fitOpening(f.id, [x, 0, z], k, w, h); if (typeof t !== "string") m.placeOpening(t); };
   put("window", 2.2, 1.6, 2, 1.2); put("window", 5, 1.6, 1.2, 1.2); put("door", 8.6, 1, 0.9, 2.15); put("window", 10.6, 1.6, 1.2, 1.2); put("window", 9.5, 4.5, 2.4, 1.2);
+  // auvent sur deux poteaux devant la porte, garde-corps autour du toit-terrasse
+  rect([[7.4, 0, 2.6], [9.8, 0, 2.6], [9.8, 0, 2.8], [7.4, 0, 2.8]]); const au = [...m.faces.values()].find(f => m.normal(f)[1] < -0.99 && Math.abs(m.area(f) - 0.48) < 1e-6); if (au) m.pushPull(au.id, 1.5);
+  for (const x of [7.6, 9.6]) { const t = m.fitPost([x, -1.3, 0], 0.2, null); if (typeof t !== "string") m.placeItem(t); }
+  const low = [...m.faces.values()].find(f => m.normal(f)[2] > 0.99 && f.loop.every(v => Math.abs(m.p(v)[2] - 3) < 1e-6));
+  if (low) for (const p of [[3, 0, 3], [0, 4, 3], [3, 8, 3]] as V3[]) { const e = m.railEdge(low.id, p); if (typeof e === "string") continue; const t = m.fitRail(e.a, e.b, 1); if (typeof t !== "string") m.placeItem(t); }
   m.version++;
 }
 
@@ -60,7 +66,7 @@ export function mountModeler(host: HTMLElement, opts: MountOptions = {}) {
       return best; },
     fmt: (m) => fmt(m, store.getState().units),
   };
-  const tools: Tool[] = [new SelectTool(), new LineTool(), new RectTool(), new CircleTool(), new WindowTool(), new DoorTool(), new PushPullTool(), new MoveTool(), new RotateTool(), new ScaleTool(), new TapeTool(), new EraserTool(), new PaintTool(), new OrbitTool(), new PanTool()];
+  const tools: Tool[] = [new SelectTool(), new LineTool(), new RectTool(), new CircleTool(), new WindowTool(), new DoorTool(), new PostTool(), new RailTool(), new PushPullTool(), new MoveTool(), new RotateTool(), new ScaleTool(), new TapeTool(), new EraserTool(), new PaintTool(), new OrbitTool(), new PanTool()];
   let active: Tool = tools[0];
   const activate = (id: string) => { const t = tools.find(x => x.id === id); if (!t || t.disabled) { if (t?.disabled) ui.toast(t.label + " : " + t.disabled.toLowerCase() + "."); return; }
     active.deactivate(); active = t; vp.leftNav = t.nav || null; vp.touchOrbitAllowed = () => !!t.nav || t.id === "select"; t.activate(ctx); store.getState().set({ activeTool: id }); root.focus({ preventScroll: true }); };
@@ -78,6 +84,8 @@ export function mountModeler(host: HTMLElement, opts: MountOptions = {}) {
   }, (s) => {
     const f = s.selection.faces, e = s.selection.edges; if (!f.length && !e.length) return `<b>${s.stats.faces}</b> faces · <b>${s.stats.edges}</b> arêtes`;
     const g = f.length && !e.length ? model.faces.get(f[0])?.g : undefined, op = g && f.every(i => model.faces.get(i)?.g === g) ? model.openings.get(g) : undefined;
+    const it = g && f.every(i => model.faces.get(i)?.g === g) ? model.items.get(g) : undefined;
+    if (it) return it.k === "post" ? `<b>Poteau</b><br>${fmt(it.w, s.units)} × ${fmt(it.w, s.units)}<br>Hauteur ${fmt(it.h, s.units)}` : `<b>Garde-corps</b><br>Longueur ${fmt(Math.hypot(...sub(it.p[1], it.p[0])), s.units)}<br>Hauteur ${fmt(it.h, s.units)}`;
     if (op) return `<b>${op.k === "door" ? "Porte" : "Fenêtre"}</b><br>${fmt(op.w, s.units)} × ${fmt(op.h, s.units)}` + (op.k === "window" ? `<br>Allège ${fmt(op.sill, s.units)}` : "");
     const area = f.reduce((t, id) => t + (model.faces.has(id) ? model.area(model.faces.get(id)!) : 0), 0);
     const L = e.reduce((t, id) => { const ab = model.edges.get(id); return t + (ab ? Math.hypot(...sub(model.p(ab[0]), model.p(ab[1]))) : 0); }, 0);
@@ -93,7 +101,7 @@ export function mountModeler(host: HTMLElement, opts: MountOptions = {}) {
   window.addEventListener("pointerup", onUp); function onUp(e: PointerEvent) { if (!leftDown || e.button !== 0) return; leftDown = false; active.onPointerUp(evt(e)); }
   canvas.addEventListener("dblclick", e => active.onDoubleClick?.(evt(e)));
   canvas.addEventListener("pointerleave", () => { ov.showSnap(null); store.getState().set({ cursor: null }); });
-  const SHORT: Record<string, string> = { " ": "select", l: "line", r: "rect", c: "circle", f: "window", d: "door", p: "pushpull", m: "move", q: "rotate", s: "scale", t: "tape", e: "eraser", b: "paint", o: "orbit", h: "pan" };
+  const SHORT: Record<string, string> = { " ": "select", l: "line", r: "rect", c: "circle", f: "window", d: "door", k: "post", g: "rail", p: "pushpull", m: "move", q: "rotate", s: "scale", t: "tape", e: "eraser", b: "paint", o: "orbit", h: "pan" };
   root.addEventListener("keydown", e => {
     const st = store.getState(), k = e.key, ctrl = e.ctrlKey || e.metaKey;
     if (ctrl && k.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? history.redo() : history.undo(); return; }

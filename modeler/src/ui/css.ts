@@ -48,16 +48,16 @@ export const CSS = `
 .amod .amod-box{position:absolute;border:1.5px solid #2f6fdf;background:rgba(47,111,223,.08)}.amod-box.cross{border-style:dashed;border-color:#2f9e44;background:rgba(47,158,68,.08)}
 .amod .amod-mark[hidden],.amod .amod-tip[hidden],.amod .amod-dim[hidden],.amod .amod-box[hidden]{display:none}
 .amod .amod-toast{position:absolute;left:50%;top:58px;transform:translateX(-50%);background:rgba(17,17,17,.9);color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;z-index:5;pointer-events:none}
-@container (min-width:1180px){.amod .amod-file span{display:inline}}
+@container (min-width:1260px){.amod .amod-file span{display:inline}}
 @container (max-width:900px){.amod .amod-file{top:58px;left:78px;right:auto}.amod .amod-help{display:none}}
-@container (max-height:860px){.amod .amod-tools button:disabled{display:none}}
-@container (max-height:760px){.amod .amod-tools button{height:33px}.amod .amod-tools .sep{margin:2px 4px}}
-@container (max-height:560px) and (min-width:601px){
-/* téléphone en paysage : outils sur deux colonnes, tous visibles */
+@container (max-height:960px){.amod .amod-tools button:disabled{display:none}}
+@container (max-height:860px) and (min-width:601px){
+/* ordinateur, tablette et téléphone en paysage : outils sur deux colonnes, tous visibles */
 .amod .amod-tools{display:grid;grid-template-columns:38px 38px}.amod .amod-tools .sep,.amod .amod-tools button:disabled{display:none}
 .amod .amod-tools button{height:38px}.amod .amod-sw{grid-column:1/-1;grid-template-columns:repeat(4,1fr);padding:4px 2px}.amod .amod-sw button{width:auto!important}
-.amod .amod-views,.amod .amod-file{left:106px}.amod .amod-views{max-width:calc(100% - 116px)}
+.amod .amod-views{left:106px;max-width:calc(100% - 116px)}.amod .amod-help{left:106px}
 }
+@container (max-height:860px) and (min-width:601px) and (max-width:1040px){.amod .amod-file{top:58px;left:106px;right:auto}.amod .amod-help{display:none}}
 .amod .amod-file button:last-child span{display:inline}
 @media (pointer:coarse){.amod .amod-views button,.amod .amod-file button{min-height:36px;min-width:36px;justify-content:center}}
 @container (max-width:600px){
@@ -66,7 +66,7 @@ export const CSS = `
 .amod .amod-file button{flex:1 1 0;height:38px;padding:0;justify-content:center}.amod .amod-file button:last-child svg{display:none}
 .amod .amod-views{top:60px;left:8px;right:8px;max-width:none;padding:3px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),rgba(0,0,0,.25));mask-image:linear-gradient(90deg,#000 calc(100% - 28px),rgba(0,0,0,.25))}
 .amod .amod-views button{height:36px;padding:0 11px}.amod .amod-views button:last-child{margin-right:24px}
-.amod .amod-tools{top:auto;left:8px;right:8px;bottom:62px;max-height:none;padding:4px;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;overflow:visible}
+.amod .amod-tools{top:auto;left:8px;right:8px;bottom:62px;max-height:none;padding:4px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;overflow:visible}
 .amod .amod-tools button{width:auto;height:40px}.amod .amod-tools button i,.amod .amod-tools .sep,.amod .amod-tools button:disabled{display:none}
 .amod .amod-sw{display:none;grid-column:1/-1;grid-row:3;grid-template-columns:repeat(8,1fr);gap:5px;padding:5px 3px 3px}
 .amod[data-tool=paint] .amod-sw{display:grid}.amod .amod-sw button{width:auto!important;height:30px!important;border-radius:8px}
