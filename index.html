@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-NlkiZtAP4X8etfcvo1I0Ol6HC776x+PDlf53ozxn754=' 'sha256-tEoUS69gRHTaUaxdknL1S2h0A0aPbv0cA8URhFoFoP4=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-7zS+nc9/a8Hvvp6EX+Y5bYwswpw69JD8zKFpLtEqXXs=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-em+1sXdg46v0B6evr8FXd3oV2FXM8FSQET4A1dtlLuU=' 'sha256-tEoUS69gRHTaUaxdknL1S2h0A0aPbv0cA8URhFoFoP4=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-ybTHXeLSwZUhB7hNCIkuicftugTLPkSnUjRneV3DZW4=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architmind CI · Plans de maison, coût des travaux et 3D</title>
@@ -319,6 +319,29 @@ td.n{font-family:var(--mono);font-size:12.5px}
 .fourch b{display:block;font-family:var(--fd);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .fourch i{font-style:normal;display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:3px}
 .fourch span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.drw{padding:18px;display:grid;gap:14px}.drw[hidden]{display:none}
+.dr-terr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.dr-terr[hidden]{display:none}
+.dr-st{display:flex;flex-wrap:wrap;gap:10px}.dr-st button{display:grid;gap:2px;text-align:left;padding:12px 18px;min-height:58px}.dr-st button span{font-size:12.5px;font-weight:400;opacity:.75}
+.dr-pr{display:flex;align-items:center;gap:10px}.dr-pr label{display:grid;font-size:12px;color:var(--muted);gap:2px}.dr-pr select{min-height:38px;width:68px}
+.dr-h{margin:0}
+.dr-board{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:16px;align-items:start;scroll-margin-top:90px}
+.dr-left{min-width:0}.dr-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px}.dr-act{display:flex;gap:6px;margin-left:auto}.dr-act button{min-height:40px;padding:6px 14px;font-size:13px}
+.dr-svg{display:block;width:100%;height:auto;max-height:78vh;background:var(--card);color:var(--ink);border:1px solid var(--hair);border-radius:var(--r-m);user-select:none;-webkit-user-select:none}
+.drr,.drh,.drc{touch-action:none;cursor:grab;outline:none}.drr:focus-visible rect{stroke:var(--accent)}.drh{cursor:nwse-resize}.drr text{pointer-events:none}
+.dr-info{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;margin-top:8px;min-height:20px}.dr-info .w{color:var(--err)}
+.drw{grid-template-columns:minmax(0,1fr)}.dr-right{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}.dr-right>*{min-width:0}.drw textarea{font:inherit;font-size:15px}.dn-b .ghost{box-shadow:none}.dr-cal{display:grid;gap:10px;padding:14px;border:1px solid var(--accent);border-radius:var(--r-m)}.dr-cal[hidden]{display:none}.dr-cal h3,.dr-cal p{margin:0}.dr-cal p{font-size:14px;color:var(--muted)}
+.dr-imgbar{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13.5px;margin-bottom:10px}.dr-imgbar[hidden]{display:none}.dr-imgbar span{flex:1 1 100%}
+.dr-sel{display:grid;gap:10px;padding:12px;border-radius:var(--r-m);background:color-mix(in srgb,var(--ink) 5%,transparent);margin-bottom:12px}.dr-sel[hidden]{display:none}.dr-sel .dr-act{margin:0}
+.dr-wh{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}.dr-wh b{padding-bottom:12px;font-size:14px;white-space:nowrap}
+.dr-pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.dr-pal button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 13px;font-size:13.5px;font-weight:500;background:var(--card);color:var(--ink);border:1px solid var(--hair);box-shadow:none}.dr-pal i{width:12px;height:12px;border-radius:4px}
+.drnote{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr);gap:20px;padding:18px;border:1px solid var(--hair);border-radius:var(--r-m);background:var(--card);margin-bottom:14px}.drnote[hidden]{display:none}
+.dn-s>div{display:grid;gap:8px;margin-top:8px}.dn-s svg{width:100%;height:auto;max-height:190px}.dn-t h3{margin:0 0 8px}.dn-t ul{margin:4px 0 12px;padding-left:18px;font-size:14px;line-height:1.5}.dn-t>b,.dn-s>b{font-size:13px}.dn-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.hqf-alt{grid-column:1/-1;text-align:center;font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+@media (max-width:820px){.dr-board{grid-template-columns:minmax(0,1fr)}.drw{padding:14px}.drnote{grid-template-columns:minmax(0,1fr)}.dn-s>div{grid-auto-flow:column;justify-content:start}.dn-s svg{max-width:170px;max-height:130px}.dr-pal button{padding:6px 11px;font-size:13px}.dr-st>*{flex:1 1 100%}.dr-pr button{flex:1}.dr-terr{grid-template-columns:1fr 1fr}}
+.etapes{margin:14px 0;padding:14px;border:1px solid var(--hair);border-radius:var(--r-m);background:var(--card)}
+.etapes h4{margin:0 0 4px;font-family:var(--fd);font-size:16px}.etapes>p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.etapes ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}.etapes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px}.etapes li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.etapes li i{grid-column:1/-1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}.etapes li i::before{content:"";display:block;height:100%;width:var(--w);border-radius:9px;background:var(--ink)}
 .fourch .mid{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .lot{margin-top:16px}
 .loth{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px}
@@ -776,8 +799,6 @@ details.advbox[open]>fieldset{margin-top:10px}
 .hero .start{width:auto;height:52px;border-radius:14px;flex-direction:row;justify-content:center;gap:10px;margin-top:12px;font-size:16px;background:var(--ink);box-shadow:none}
 .hero .start svg{width:19px;height:19px}
 .hero .start::before,.hero .start::after{display:none}
-.hero .hlink{margin-top:10px;align-self:center}
-.hero .installbtn{margin-top:8px;justify-content:center}
 @container (max-width:860px){.hero .hstat{display:none}}
 @container (max-width:660px){
   .hero .htop{position:relative;order:0}
@@ -913,7 +934,7 @@ details.advbox[open]>fieldset{margin-top:10px}
 /* Création : champ obligatoire et souhaits */
 .req,.opt{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.02em;vertical-align:middle}
 .req{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--ink)}.opt{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--muted)}
-#wish{width:100%;min-height:92px;resize:vertical;padding:12px 14px;border-radius:var(--r-m);border:1px solid var(--hair);background:var(--card);color:var(--ink);font:inherit;font-weight:400;line-height:1.45}
+#wish,#dr-wish{width:100%;min-height:92px;resize:vertical;padding:12px 14px;border-radius:var(--r-m);border:1px solid var(--hair);background:var(--card);color:var(--ink);font:inherit;font-weight:400;line-height:1.45}
 #wish:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wishfoot{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;color:var(--muted);margin-top:-4px}#wishcount{white-space:nowrap;font-variant-numeric:tabular-nums}
 .linkbtn{all:unset;cursor:pointer;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0}.linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -970,6 +991,31 @@ details.advbox[open]>fieldset{margin-top:10px}
 .pb:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (max-width:760px){.pbgrid{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}.pb{aspect-ratio:4/3}.pb-l{grid-row:auto;grid-column:1 / -1;aspect-ratio:16/11}.pb span{left:10px;bottom:10px;font-size:13px;padding:7px 11px}}
 .photoband.nophoto{display:none}
+/* carte « Votre premier plan » : les quatre questions */
+.hero .hcard{width:min(330px,100%)}
+.hqf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.hqf label{display:block;min-width:0;padding:8px 12px 6px;border-radius:12px;background:var(--soft);font-size:13px;line-height:1.3;color:var(--muted);cursor:pointer;transition:box-shadow .2s}
+.hqf label:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.hqf .unit{display:block}
+.hqf .unit::after{right:0;font-size:13px}
+.hqf input,.hqf select{display:block;width:100%;min-height:28px;height:28px;padding:0;border:0;border-radius:0;background-color:transparent;color:var(--ink);font-size:16px;font-weight:600;box-shadow:none;outline:0;text-overflow:ellipsis}
+.hqf .unit input{padding-right:26px}
+.hqf input::placeholder{color:var(--muted);font-weight:500;opacity:.8}
+.hqf select option,.hqf select optgroup{color:var(--ink);background:var(--card);font-weight:500}
+.hqf select{width:calc(100% + 4px);margin-left:-4px}
+.hero .hqf .start{grid-column:1/-1;margin:2px 0 0;width:100%;animation:none}
+@media (max-width:360px){.hqf label{padding:8px 10px 6px}.hqf input,.hqf select{font-size:15px}.hqf .unit input{padding-right:17px}.hqf input::placeholder{font-size:14px;letter-spacing:-.02em}}
+@media (min-width:701px){@container (max-width:660px){.hero .htop{position:absolute}}}
+/* « Votre plan devient une maison » */
+.vplan{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;height:clamp(420px,46vw,600px)}
+.vplan figure{position:relative;margin:0;overflow:hidden;border-radius:var(--r-l);color:#0F1211}
+.vplan figcaption{position:absolute;left:20px;top:16px;z-index:1;font:600 20px/1.2 var(--fd);letter-spacing:-.02em}
+.vplan img{position:absolute;display:block;max-width:none;height:auto}
+.vp-o{grid-row:1/3;background:#E8B562}.vp-o img{width:100%;left:0;bottom:-2%}
+.vp-p{background:#FCFDF9}.vp-p img{width:88%;left:6%;top:46px}
+.vp-n{background:#0F1211}.vplan .vp-n{color:#fff;border:1px solid var(--hair)}.vp-n img{width:88%;right:-3%;bottom:-14%}
+.vp-en,html[lang="en"] .vp-fr{display:none!important}html[lang="en"] .vp-en{display:block!important}
+@media (max-width:760px){.vplan{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto;gap:12px}.vp-o{grid-row:auto;aspect-ratio:1/1}.vp-o img{width:112%;left:-5%}.vp-p,.vp-n{aspect-ratio:3/2}.vp-p img{width:100%;left:0}}
 .ctaband.has-photo{background:linear-gradient(90deg,rgba(15,12,10,.9),rgba(15,12,10,.62)),var(--cta-photo) center/cover no-repeat;color:#fff}
 .ctaband.has-photo::before{display:none}
 .ctaband.has-photo h2{color:#fff}
@@ -1274,9 +1320,14 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
         <div class="hcard reveal d3">
           <b>Votre premier plan</b>
           <span id="hcsub">Gratuit et sans compte, en 1 minute</span>
-          <a class="btn start" href="#creation">Créer mon plan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="hlink reveal d5" href="#faq">Comment ça marche ?</a>
-        <button type="button" class="ghost installbtn reveal d5" data-install hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg>Installer l'application</button>
+          <form class="hqf" id="hqf" novalidate autocomplete="off">
+            <label for="ha-area">Terrain<span class="unit" data-u="m²"><input id="ha-area" type="number" inputmode="numeric" enterkeyhint="done" min="100" max="20000" step="10" placeholder="ex. 500"></span></label>
+            <label for="ha-city">Ville<select id="ha-city"><option value="">Choisir</option></select></label>
+            <label for="ha-type">Étages<select id="ha-type"><option value="">Choisir</option><option value="pp">Sans étage</option><option value="r1">1 étage</option><option value="r2">2 étages</option></select></label>
+            <label for="ha-n">Chambres<select id="ha-n"><option value="">Choisir</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+            <button type="submit" class="btn start">Créer mon plan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <a class="hqf-alt" href="#creation" data-ctab="dessin">J'ai déjà un plan : le dessiner ou l'importer</a>
+          </form>
         </div>
       </div>
     </div>
@@ -1287,6 +1338,15 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
       <div class="fact reveal d2"><b>R+10</b><span>de la villa plain-pied à l'immeuble</span></div>
       <div class="fact reveal d3"><b id="fact-zones">4</b><span>zones climatiques prises en compte</span></div>
     </div>
+
+    <section class="block">
+      <div class="bhead"><div class="eyebrow">Fait avec Architmind</div><h2>Votre plan devient une maison</h2><p>Duplex de 4 chambres, 294 m² construits, sur un terrain de 500 m² à Abidjan.</p></div>
+      <div class="vplan">
+        <figure class="vp-o"><figcaption>Chaque pièce, à sa place</figcaption><img loading="lazy" decoding="async" width="1200" height="864" src="accueil/maison-ouverte.webp" alt="Maquette 3D ouverte : on voit les chambres, les salles de bain et le balcon"></figure>
+        <figure class="vp-p"><figcaption>Le plan coté</figcaption><img class="vp-fr" loading="lazy" decoding="async" width="1200" height="984" src="accueil/plan.webp" alt="Plan coté du rez-de-chaussée"><img class="vp-en" loading="lazy" decoding="async" width="1200" height="984" src="accueil/plan-en.webp" alt="Plan coté du rez-de-chaussée"></figure>
+        <figure class="vp-n"><figcaption>La maquette 3D</figcaption><img loading="lazy" decoding="async" width="1000" height="622" src="accueil/maison-nuit.webp" alt="Maquette 3D de la maison, éclairée la nuit"></figure>
+      </div>
+    </section>
 
     <section class="block photoband" id="photoband">
       <div class="bhead"><div class="eyebrow">Inspiration</div><h2>Des maisons pensées pour le climat d'ici</h2><p>Toiture, ouvertures et orientation ne sont pas les mêmes sur la côte et au Sahel : chaque plan tient compte de la zone climatique de votre ville.</p></div>
@@ -1340,6 +1400,58 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
       <button type="button" role="tab" data-ct="express" hidden style="display:none" aria-selected="false" aria-controls="xp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg>4 questions</button>
       <button type="button" role="tab" data-ct="modeles" aria-selected="false" aria-controls="mods" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 15.5l5-4.5 4 3.5 3-2.5 5 4"/><circle cx="15.5" cy="9" r="1.6"/></svg>Modèles</button>
       <button type="button" role="tab" data-ct="detail" aria-selected="false" aria-controls="f" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="ctl">Tous les réglages</span><span class="cts">Réglages</span></button>
+      <button type="button" role="tab" data-ct="dessin" aria-selected="false" aria-controls="drw" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Dessiner ou importer</button>
+    </div>
+    <div class="soft drw" id="drw" role="tabpanel" aria-label="Dessiner ou importer mon plan" hidden>
+      <div class="dr-terr">
+        <label class="f" for="dr-type">Étages<select id="dr-type"><option value="pp">Sans étage</option><option value="r1">1 étage</option><option value="r2">2 étages</option></select></label>
+        <label class="f" for="dr-city">Ville du terrain<select id="dr-city"></select></label>
+        <label class="f" for="dr-area">Surface du terrain<span class="unit" data-u="m²"><input id="dr-area" type="number" inputmode="numeric" min="100" max="20000" step="10" placeholder="ex. 500"></span></label>
+        <label class="f" for="dr-fw">Largeur côté rue<span class="unit" data-u="m"><input id="dr-fw" type="number" inputmode="decimal" min="6" max="200" step="0.5" placeholder="facultatif"></span></label>
+        <label class="f" for="dr-std">Finition<select id="dr-std"><option value="eco">Économique</option><option value="std" selected>Standard</option><option value="haut">Haut de gamme</option><option value="luxe">Luxe</option></select></label>
+      </div>
+      <div class="dr-terr" id="dr-monde" hidden>
+        <label class="f" for="dr-lieu">Pays et ville<input id="dr-lieu" type="text" maxlength="60" autocomplete="off"></label>
+        <label class="f" for="dr-dev">Monnaie<select id="dr-dev"></select></label>
+        <label class="f" for="dr-pm">Prix moyen au m² chez vous<input id="dr-pm" type="number" inputmode="decimal" min="0" placeholder="facultatif"></label>
+      </div>
+      <div class="dr-st">
+        <button type="button" id="dr-imp"><b>Importer mon plan</b><span>Photo, image ou PDF</span></button>
+        <div class="dr-pr"><button type="button" id="dr-from" class="ghost"><b>Partir d'un plan proposé</b><span>puis le modifier</span></button><label for="dr-n">Chambres<select id="dr-n"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+        <input type="file" id="dr-file" accept="image/*,application/pdf,.pdf" hidden>
+      </div>
+      <p class="sub dr-h">Ou touchez une pièce ci-dessous pour la poser, puis glissez-la à sa place. L'image de votre plan reste sur votre appareil.</p>
+      <p class="note" id="dr-load" role="status" hidden>Ouverture de votre plan…</p>
+      <div class="dr-board" id="dr-board">
+        <div class="dr-left">
+          <div class="dr-top"><div class="tabs" id="dr-tabs" role="group" aria-label="Niveau dessiné" hidden></div><div class="dr-act"><button type="button" class="ghost" id="dr-undo">Annuler</button><button type="button" class="ghost" id="dr-clear">Tout effacer</button></div></div>
+          <svg id="dr-svg" class="dr-svg" role="group" aria-label="Feuille de dessin : la rue est en bas"></svg>
+          <div class="dr-info" id="dr-info" role="status"></div>
+        </div>
+        <div class="dr-right">
+          <div class="dr-cal" id="dr-calbox" hidden>
+            <h3>Mettez votre plan à l'échelle</h3>
+            <p>Glissez les deux points rouges sur une longueur que vous connaissez, par exemple la façade. La rue doit être en bas.</p>
+            <label class="f" for="dr-dist">Longueur du trait rouge<span class="unit" data-u="m"><input id="dr-dist" type="text" inputmode="decimal" placeholder="ex. 12,50"></span></label>
+            <p class="note warn" id="dr-calerr" role="alert" hidden>Écrivez une longueur entre 0,5 et 80 m.</p>
+            <label class="f" id="dr-pages" for="dr-page" hidden>Page du PDF<select id="dr-page"></select></label>
+            <div class="actions"><button type="button" id="dr-calok">Valider l'échelle</button><button type="button" class="ghost" id="dr-rot">Tourner l'image</button><button type="button" class="ghost" id="dr-calno">Enlever l'image</button></div>
+          </div>
+          <div id="dr-tools">
+            <div class="dr-imgbar" id="dr-imgbar" hidden><span>Posez chaque pièce par-dessus votre plan.</span><button type="button" class="linkbtn" id="dr-recal">Refaire l'échelle</button><button type="button" class="linkbtn" id="dr-rot2">Tourner l'image</button><button type="button" class="linkbtn" id="dr-imgdel">Enlever l'image</button></div>
+            <div class="dr-sel" id="dr-sel" hidden>
+              <label class="f" for="dr-k">Pièce choisie<select id="dr-k"></select></label>
+              <div class="dr-wh"><label class="f" for="dr-w">Largeur (m)<input id="dr-w" type="number" inputmode="decimal" step="0.05" min="0.8" max="25"></label><label class="f" for="dr-h">Profondeur (m)<input id="dr-h" type="number" inputmode="decimal" step="0.05" min="0.8" max="25"></label><b id="dr-a"></b></div>
+              <div class="dr-act"><button type="button" class="ghost" id="dr-dup">Copier</button><button type="button" class="ghost" id="dr-del">Enlever</button></div>
+            </div>
+            <div class="flabel">Ajouter une pièce</div>
+            <div class="dr-pal" id="dr-pal"></div>
+          </div>
+        </div>
+      </div>
+      <label class="f" for="dr-wish">Vos souhaits et vos consignes<textarea id="dr-wish" rows="3" maxlength="300" placeholder="Exemple : une cuisine plus grande, ajouter un WC pour les visiteurs, une piscine."></textarea></label>
+      <p class="note warn" id="dr-err" role="alert" hidden></p>
+      <div class="actions"><button type="button" id="dr-go" style="flex:1 1 100%">Mettre mon plan au propre</button></div>
     </div>
     <div class="mods" id="mods" role="tabpanel" aria-label="Modèles de maisons" hidden>
       <div class="mpick soft" id="mpick" hidden>
@@ -1712,6 +1824,7 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
       <div class="ebtns"><a class="btn" href="#connexion" data-signup>Créer mon compte gratuit</a><a class="btn ghostbtn" href="#connexion" data-login>J'ai déjà un compte</a></div></div>
     <p class="note" id="xpnote" hidden></p>
     <p class="note" id="wishnote" hidden></p>
+    <div class="drnote" id="drnote" hidden></div>
     <div class="resacts reveal d1">
       <a class="btn ghostbtn" href="#creation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.500 6.500l4 4"/></svg>Changer les réglages</a>
       <button type="button" class="ghost" id="editrooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="2"/><path d="M12 3.500v17M9 9l-2.500 3L9 15M15 9l2.500 3L15 15"/></svg>Modifier les pièces</button>
@@ -1762,6 +1875,7 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
         <div class="total"><strong id="tot">—</strong><span id="range">—</span></div>
         <div class="fourch" id="fourch"></div>
         <p class="sub" id="m2line"></p>
+        <div class="etapes" id="etapes" hidden></div>
         <details class="adv devis" open><summary>Devis estimatif par lot</summary><div id="devis"></div></details>
         <details class="adv"><summary>Répartition et quantités de matériaux</summary>
         <div class="inner"><table><thead><tr><th>Lot</th><th class="n">Part</th><th class="n">Montant</th></tr></thead><tbody id="lots"></tbody></table></div>
@@ -1862,7 +1976,7 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
     <nav class="fcol" aria-label="Découvrir"><h4>Découvrir</h4><a href="#accueil" data-en="Home">Accueil</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions fréquentes</a></nav>
     <div class="fcol"><h4>Couverture</h4><span><b class="nvilles">66</b> villes et communes</span><span>Côte d'Ivoire et Afrique de l'Ouest</span><span>De la villa à l'immeuble R+10</span></div>
     <div class="fbottom">
-      <span>© 2026 Architmind CI · v74 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
+      <span>© 2026 Architmind CI · v85 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
       <nav class="flegal" aria-label="Informations légales"><a href="conditions.html">Conditions d'utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="remboursement.html">Remboursement</a><a href="mentions-legales.html">Mentions légales</a></nav>
       <span class="pcredit">Photos d'illustration : Unsplash</span>
     </div>
@@ -2114,7 +2228,7 @@ const dec=(n,k=2)=>n.toFixed(k).replace('.',',');
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 const ZONES={
-  cote:{nom:"zone côtière humide",k:1.06,wall:0xF1EFE9,roof:0x4A4F53,plinth:0x8E9496,
+  cote:{nom:"zone côtière humide",k:1,wall:0xF1EFE9,roof:0x4A4F53,plinth:0x8E9496,
     facade:"Enduit hydrofuge et toiture en bac alu cachée derrière un acrotère. Le rez-de-chaussée est surélevé sur un socle de 50 cm.",
     mats:[["Fondations","Semelles filantes en béton armé sur hérisson","Enrobage des aciers porté à 4 cm et ciment résistant aux sulfates : l'air salin et la nappe haute corrodent vite le fer."],
       ["Murs","Agglos creux de 15 et 20 cm, enduit hydrofuge","Un enduit hydrofuge et une peinture anti-moisissure tiennent l'humidité constante de la côte."],
@@ -2162,11 +2276,12 @@ const SHAPES={large:0.7,carre:1,rect:1.25,long:2,tlong:3};
 // ailleurs dans le monde : le client choisit son climat et écrit son pays et sa ville (p.lieuT) ; prix local = son propre coût au m²
 const MONDE={"w-cote":["cote","Chaud et humide (bord de mer, tropiques)"],"w-foret":["foret","Tropical pluvieux"],"w-savane":["savane","Chaud avec une saison sèche"],"w-sahel":["sahel","Désert, très chaud et sec"],"w-tempere":["tempere","Tempéré (quatre saisons)"],"w-froid":["froid","Froid (neige en hiver)"]};
 const horsZone=p=>!!(p&&MONDE[p.city]);
+// k : écart de prix de la ville. Les prix au m² publiés (2026) sont déjà ceux d'Abidjan : 5 % de plus au maximum pour ses quartiers chers, sans autre supplément.
 const CITIES={
-  "abidjan-plateau":{nom:"Abidjan – Plateau",zone:"cote",k:1.2},
-  "abidjan-cocody":{nom:"Abidjan – Cocody, Riviera",zone:"cote",k:1.15},
-  "abidjan-2plateaux":{nom:"Abidjan – Deux-Plateaux, Angré",zone:"cote",k:1.12},
-  "abidjan-treichville":{nom:"Abidjan – Treichville, Adjamé",zone:"cote",k:1.02},
+  "abidjan-plateau":{nom:"Abidjan – Plateau",zone:"cote",k:1.05},
+  "abidjan-cocody":{nom:"Abidjan – Cocody, Riviera",zone:"cote",k:1.05},
+  "abidjan-2plateaux":{nom:"Abidjan – Deux-Plateaux, Angré",zone:"cote",k:1.04},
+  "abidjan-treichville":{nom:"Abidjan – Treichville, Adjamé",zone:"cote",k:1},
   "abidjan-portbouet":{nom:"Abidjan – Port-Bouët, Vridi",zone:"cote",k:1.0},
   "anyama":{nom:"Anyama",zone:"cote",k:0.92},
   "dabou":{nom:"Dabou",zone:"cote",k:0.92},
@@ -2179,7 +2294,7 @@ const CITIES={
   "accra":{nom:"Accra (Ghana)",zone:"cote",k:1.05},
   "conakry":{nom:"Conakry (Guinée)",zone:"cote",k:1.0},
   "dakar":{nom:"Dakar (Sénégal)",zone:"cote",k:1.08},
-  "abidjan-marcory":{nom:"Abidjan – Marcory, Koumassi",zone:"cote",k:1.05},
+  "abidjan-marcory":{nom:"Abidjan – Marcory, Koumassi",zone:"cote",k:1.02},
   "abidjan-yopougon":{nom:"Abidjan – Yopougon, Abobo",zone:"cote",k:1.0},
   "bingerville":{nom:"Bingerville",zone:"cote",k:0.95},
   "songon":{nom:"Songon",zone:"cote",k:0.93},
@@ -2486,6 +2601,158 @@ function cpLayout(p,o){
   const n=levels.reduce((s,l)=>s+l.filter(r=>r.t==="night"&&/^Ch/.test(r.n)).length,0);
   return {levels,bx,by,bw:BW,bd:BD,foot:q2(BW*BD),n:Math.max(1,n),notes,k}}
 
+/* ---------- Plan dessiné par le client ----------
+   p.dr = {L:[[[sorte, x, y, largeur, profondeur], …], …]} : une liste par niveau, en mètres, la rue en bas.
+   Le moteur garde les pièces là où le client les a mises : il aligne les murs proches, enlève les chevauchements, ferme les vides,
+   pose le même escalier à chaque niveau, ouvre un couloir s'il manque un accès, agrandit les pièces trop petites, puis applique les
+   souhaits écrits (agrandir, réduire, ajouter, enlever, échanger). Chaque changement est dit au client (m.dr.log). */
+const DRK=Object.assign({},CPK,{esc:["Escalier","day",2.4,4.6],deg:["Dégagement","day",4,1.2],ran:["Rangement","day",1.5,1.5]});
+function drClean(d,type){const nl=CP_NL[type];if(!nl||!d||!Array.isArray(d.L)) return null;const v=(q,a,b)=>Math.round(Math.max(a,Math.min(b,+q||0))*20)/20;
+  const L=[];for(let li=0;li<nl;li++) L.push((Array.isArray(d.L[li])?d.L[li]:[]).filter(q=>Array.isArray(q)&&DRK[q[0]]&&!(li&&q[0]==="gar")).slice(0,40).map(q=>({k:q[0],x:v(q[1],-20,90),y:v(q[2],-20,90),w:v(q[3],0.8,25),h:v(q[4],0.8,25)})));
+  return L[0].some(r=>!/^(ter|bal|esc|gar|deg)$/.test(r.k))?L:null}
+const drTouch=(a,b)=>{const s=shared(a,b);return !!s&&s.s1-s.s0>=0.8};
+// noms des pièces : chambres numérotées du bas vers le haut, salle de bain collée à la chambre parentale, le reste numéroté
+function drNames(L){let ch=1,par=0,ami=0,srv=0,sj=0;const nb=L.reduce((s,l)=>s+l.filter(r=>r.k==="sdb").length,0);let sh=0;if(L.some(l=>l.some(r=>r.k==="chp"))) ch=2;
+  return L.map((l,li)=>{const used={},P=l.find(r=>r.k==="chp"),own=P&&!par&&nb>1?l.find(r=>r.k==="sdb"&&drTouch(r,P)):null;
+    return l.map(r=>{const K=DRK[r.k];let n=K[0],t=K[1];
+      if(r.k==="chp"){if(par++) n="Chambre "+ch++}else if(r.k==="cha"){if(ami++) n="Chambre "+ch++}else if(r.k==="chs"){if(srv++) n="Chambre "+ch++}else if(r.k==="ch") n="Chambre "+ch++;
+      else if(r.k==="sdb"){if(r===own) n="SDB parentale";else{const c=nb-(P||par?1:0);n=c>1?"Salle de bain "+"ABCDEFGH"[Math.min(7,sh++)]:"Salle de bain"}}
+      else if(r.k==="sej") n=li&&!used["Séjour étage"]?"Séjour étage":li||sj++?"Salon TV":"Séjour";
+      else if(r.k==="ter"||(r.k==="bal"&&!li)) n=li?"Terrasse haute":"Terrasse";
+      if(used[n]&&!/^(Dégagement|Escalier)$/.test(n)){let j=2;while(used[n+" "+j]) j++;n=n+" "+j}used[n]=1;
+      return Object.assign({},r,{n,t,a:Math.round(r.w*r.h*10)/10})})})}
+const drBox=l=>({x0:Math.min(...l.map(r=>r.x)),y0:Math.min(...l.map(r=>r.y)),x1:Math.max(...l.map(r=>r.x+r.w)),y1:Math.max(...l.map(r=>r.y+r.h))});
+function drTidy(L0,log,tol){const nl=L0.length,q2=v=>Math.round(v*100)/100,EP=0.011;let L=L0.map(l=>l.map(r=>Object.assign({},r)));
+  // l'escalier : un seul, au même endroit à chaque niveau
+  let st=null;L.forEach(l=>l.forEach(r=>{if(r.k==="esc"&&!st) st=Object.assign({},r)}));L=L.map(l=>l.filter(r=>r.k!=="esc"));
+  if(nl>1){if(!st){const B=drBox(L[0]);st={k:"esc",x:B.x1,y:B.y1-4.6,w:2.4,h:4.6};log.push("Un escalier est ajouté sur le côté droit : votre dessin n'en avait pas.")}
+    if(st.w>st.h){const c=[st.x+st.w/2,st.y+st.h/2];st={k:"esc",x:c[0]-1.2,y:c[1]-2.3,w:2.4,h:4.6}}st.w=Math.max(2.4,Math.min(3,st.w));st.h=Math.max(4.6,Math.min(5.6,st.h));L.forEach(l=>l.unshift(Object.assign({},st)))}
+  // murs presque alignés : une seule ligne
+  let moved=0;[["x","w"],["y","h"]].forEach(([a,s])=>{const V=[];L.forEach(l=>l.forEach(r=>{V.push([r[a],r.k==="esc"],[r[a]+r[s],r.k==="esc"])}));V.sort((p,q)=>p[0]-q[0]);
+    const map=[];let g=[];const end=()=>{if(!g.length) return;const f=g.find(v=>v[1]),c={};let m;if(f) m=f[0];else{g.forEach(v=>{const k=q2(v[0]);c[k]=(c[k]||0)+1});const best=Object.entries(c).sort((p,q)=>q[1]-p[1])[0];m=best[1]>1?+best[0]:Math.round(g.reduce((t,v)=>t+v[0],0)/g.length*20)/20}map.push([g[0][0]-1e-6,g[g.length-1][0]+1e-6,q2(m)]);g=[]};
+    V.forEach(v=>{if(g.length&&v[0]-g[0][0]>(tol||0.4)) end();g.push(v)});end();const at=v=>{const m=map.find(q=>v>=q[0]&&v<=q[1]);return m?m[2]:q2(v)};
+    L.forEach(l=>l.forEach(r=>{const p0=at(r[a]),p1=at(r[a]+r[s]);if(Math.abs(p0-r[a])>0.06||Math.abs(p1-r[a]-r[s])>0.06) moved++;r[a]=p0;r[s]=q2(p1-p0)}))});
+  if(moved) log.push("Les murs presque en face sont mis sur la même ligne.");
+  const B=drBox(L.flat()),lost=[],gaps={ter:0,deg:0,haut:0};let over=0,grown=0,wide=0;
+  L=L.map((l,li)=>{const U=a=>[...new Set(a.map(q2))].sort((p,q)=>p-q),xs=U([B.x0,B.x1,...l.flatMap(r=>[r.x,r.x+r.w])]),ys=U([B.y0,B.y1,...l.flatMap(r=>[r.y,r.y+r.h])]),nx=xs.length-1,ny=ys.length-1;
+    const own=Array.from({length:ny},()=>Array(nx).fill(-1)),ix=(a,v)=>a.findIndex(q=>Math.abs(q-v)<EP),R=[];
+    // l'escalier d'abord, puis les petites pièces : posées sur une grande, elles y prennent leur place
+    const ord=l.slice().sort((a,b)=>(b.k==="esc")-(a.k==="esc")||a.w*a.h-b.w*b.h),A=(i0,i1,j0,j1)=>(xs[i1]-xs[i0])*(ys[j1]-ys[j0]);
+    ord.forEach(r=>{const i0=ix(xs,r.x),i1=ix(xs,r.x+r.w),j0=ix(ys,r.y),j1=ix(ys,r.y+r.h);let best=null,free=0;
+      const ok=(a,b,c,d)=>{for(let j=c;j<d;j++) for(let i=a;i<b;i++) if(own[j][i]>=0) return false;return true};
+      for(let a=i0;a<i1;a++) for(let b=a+1;b<=i1;b++) for(let c=j0;c<j1;c++) for(let d=c+1;d<=j1;d++) if(ok(a,b,c,d)){const s=A(a,b,c,d);if(!best||s>best.s) best={s,a,b,c,d}}
+      const full=A(i0,i1,j0,j1);if(!best||best.s<0.7||Math.min(xs[best.b]-xs[best.a],ys[best.d]-ys[best.c])<0.7){lost.push(DRK[r.k][0].toLowerCase());return}
+      if(full-best.s>0.3) over++;const id=R.length;R.push({k:r.k,i0:best.a,i1:best.b,j0:best.c,j1:best.d});for(let j=best.c;j<best.d;j++) for(let i=best.a;i<best.b;i++) own[j][i]=id});
+    const empty=(a,b,c,d)=>{for(let j=c;j<d;j++) for(let i=a;i<b;i++) if(own[j][i]>=0) return false;return true};
+    // un vide étroit est donné à la pièce voisine
+    const reach=(r,s)=>{let n=0;if(s===0) while(r.i0-n>0&&empty(r.i0-n-1,r.i0-n,r.j0,r.j1)) n++;else if(s===1) while(r.i1+n<nx&&empty(r.i1+n,r.i1+n+1,r.j0,r.j1)) n++;else if(s===2) while(r.j0-n>0&&empty(r.i0,r.i1,r.j0-n-1,r.j0-n)) n++;else while(r.j1+n<ny&&empty(r.i0,r.i1,r.j1+n,r.j1+n+1)) n++;
+      return n?{n,d:s===0?xs[r.i0]-xs[r.i0-n]:s===1?xs[r.i1+n]-xs[r.i1]:s===2?ys[r.j0]-ys[r.j0-n]:ys[r.j1+n]-ys[r.j1]}:null};
+    const take=(id,s,n)=>{const r=R[id];if(s===0) r.i0-=n;else if(s===1) r.i1+=n;else if(s===2) r.j0-=n;else r.j1+=n;for(let j=r.j0;j<r.j1;j++) for(let i=r.i0;i<r.i1;i++) own[j][i]=id};
+    const absorb=lim=>{for(let g=0;g<60;g++){let b=null;R.forEach((r,id)=>{if(r.k==="esc") return;for(let s=0;s<4;s++){const e=reach(r,s);if(!e||e.d>lim&&!(e.d<=1.6&&e.d*(s<2?ys[r.j1]-ys[r.j0]:xs[r.i1]-xs[r.i0])<2.6)) continue;const c=e.d+(r.t==="wet"?0.2:0)+(r.k==="gar"?0.3:0);if(!b||c<b.c) b={c,id,s,n:e.n}}});if(!b) return;take(b.id,b.s,b.n);grown++}};
+    absorb(0.95);
+    for(let g=0;g<60;g++){let b=null;for(let a=0;a<nx;a++) for(let c=0;c<ny;c++) if(own[c][a]<0) for(let e=a+1;e<=nx;e++) for(let f=c+1;f<=ny;f++) if(empty(a,e,c,f)){const s=A(a,e,c,f);if(!b||s>b.s) b={s,a,e,c,f}}
+      if(!b) break;const w=xs[b.e]-xs[b.a],h=ys[b.f]-ys[b.c],mn=Math.min(w,h),long=w>=h,side=long?(b.c===0||b.f===ny):(b.a===0||b.e===nx),any=b.a===0||b.e===nx||b.c===0||b.f===ny;
+      const es=R.find(r=>r.k==="esc"),k=mn<1.1&&es&&(es.i0===b.a&&es.i1===b.e&&(es.j0===b.f||es.j1===b.c)||es.j0===b.c&&es.j1===b.f&&(es.i0===b.e||es.i1===b.a))?"deg":!side&&mn<=3.2&&Math.max(w,h)/mn>=1.6||!any?(mn<0.95||w*h<2?"ran":"deg"):(mn<1.1?"ran":"ter"),id=R.length;R.push({k,i0:b.a,i1:b.e,j0:b.c,j1:b.f,g:1});for(let j=b.c;j<b.f;j++) for(let i=b.a;i<b.e;i++) own[j][i]=id;
+      if(k==="deg") gaps.deg++;else if(k==="ter"){if(li) gaps.haut++;else gaps.ter++}absorb(0.5)}
+    return R.map(r=>Object.assign({k:r.k,x:xs[r.i0],y:ys[r.j0],w:q2(xs[r.i1]-xs[r.i0]),h:q2(ys[r.j1]-ys[r.j0])},r.g?{g:1}:{}))});
+  // une fente contre l'escalier, la même à chaque niveau : l'escalier la prend
+  if(nl>1) [["y","h","x","w",-1],["y","h","x","w",1],["x","w","y","h",-1],["x","w","y","h",1]].forEach(([b,t,a,s,d])=>{const E=0.02,F=L.map(l=>{const e=l.find(r=>r.k==="esc");return l.find(g=>g.g&&g[t]<0.5&&Math.abs(g[a]-e[a])<E&&Math.abs(g[s]-e[s])<E&&Math.abs(d<0?g[b]+g[t]-e[b]:g[b]-e[b]-e[t])<E)});
+    if(F.some(g=>!g)||F.some(g=>Math.abs(g[t]-F[0][t])>E)) return;L.forEach((l,i)=>{const e=l.find(r=>r.k==="esc");if(d<0) e[b]=F[i][b];e[t]=q2(e[t]+F[i][t]);l.splice(l.indexOf(F[i]),1)})});
+  // un passage plus large qu'il ne faut : les pièces qui le bordent s'agrandissent, il reste un couloir de 1,30 m
+  L.forEach(l=>l.filter(g=>g.k==="deg"&&g.g).forEach(g=>{const hz=g.w>=g.h,[a,s,b,t]=hz?["x","w","y","h"]:["y","h","x","w"],E=0.02;if(g[t]<=1.6) return;const d=q2(g[t]-1.3);
+    const S=[1,-1].map(dir=>{const N=l.filter(r=>r!==g&&Math.abs((dir>0?r[b]:r[b]+r[t])-(dir>0?g[b]+g[t]:g[b]))<E&&Math.min(r[a]+r[s],g[a]+g[s])-Math.max(r[a],g[a])>0.05);
+      return {dir,N,ok:N.length&&N.every(r=>!/^(esc|gar)$/.test(r.k)&&r[a]>=g[a]-E&&r[a]+r[s]<=g[a]+g[s]+E)&&Math.abs(N.reduce((v,r)=>v+r[s],0)-g[s])<0.05,m:Math.max(...N.map(r=>(r[t]+d)/Math.max(0.5,r[s])))}}).filter(x=>x.ok).sort((p,q)=>p.m-q.m)[0];
+    if(!S) return;S.N.forEach(r=>{if(S.dir>0) r[b]=q2(r[b]-d);r[t]=q2(r[t]+d)});if(S.dir<0) g[b]=q2(g[b]+d);g[t]=1.3;wide++}));
+  if(wide) log.push("Le passage était plus large qu'il ne faut : les pièces voisines gagnent cette place.");
+  if(over) log.push("Des pièces se chevauchaient : chacune a maintenant sa place.");
+  if(lost.length) log.push("Pièce entièrement couverte par une autre, retirée : "+[...new Set(lost)].join(", ")+".");
+  if(grown) log.push("Les petits vides entre les pièces sont fermés.");
+  if(gaps.deg) log.push("Le passage laissé vide entre les pièces devient un couloir.");
+  if(gaps.ter) log.push("Le creux laissé au bord de la maison devient une terrasse.");
+  if(gaps.haut) log.push("La partie sans pièce à l'étage devient une terrasse.");
+  return L}
+// maison d'essai pour les contrôles (portes, accès, lumière, tailles) : plus la note est basse, mieux c'est
+function drModel(L,o){const N=drNames(L),B=drBox(N.flat());return {levels:N,bx:B.x0,by:B.y0,bw:B.x1-B.x0,bd:B.y1-B.y0,p:{pv:9,type:o.type,std:o.std},type:o.type,std:o.std,zone:o.zone,inno:[]}}
+// pièces où l'on n'entre qu'en traversant une chambre ou une salle d'eau
+function drVia(m){const out=[];try{m.levels.forEach((L0,li)=>{const O=openings(m,li),L=O.L,A=accessible(m,li,L,O.pairs,O.ext,O.entry),adj=L.map(()=>[]);O.pairs.forEach(p=>{if(p.kind==="open"||p.kind==="none"||p.open.some(q=>q.k==="door"||q.k==="baie")){adj[p.a].push(p.b);adj[p.b].push(p.a)}});
+  const seen=new Set(A.start),q=[...seen];while(q.length){const i=q.shift();if(!A.start.includes(i)&&(L[i].t==="night"||L[i].t==="wet"&&!/^Cuisine/.test(L[i].n)||L[i].n==="Garage")) continue;adj[i].forEach(j=>{if(!seen.has(j)){seen.add(j);q.push(j)}})}
+  L.forEach((r,i)=>{if(!seen.has(i)&&!/^(SDB|Salle de bain|WC|Dressing|Balcon|Terrasse|Rangement)/.test(r.n)) out.push(r.n)})})}catch(e){}return out}
+function drScore(L,o){const m=drModel(L,o),pb=planCheck(m).filter(x=>!/mal proportionnée|^Rangement.* trop étroite/.test(x)),Q=light8(m),q=planQuality(m,0.05),via=drVia(m);return {s:pb.length*20+Q.no.length*8+Q.by.length*12+via.length*11+q.length*3+L.reduce((t,l)=>t+l.filter(r=>Math.min(r.w,r.h)<0.6).length,0)*15,pb,Q,q,via,m}}
+const drMin=k=>/^ch/.test(k)?2.6:k==="sej"?3:/^(sdb|dos)$/.test(k)?1.4:/^(wc|ran|dre|cel|bua)$/.test(k)?1.1:/^(ter|bal)$/.test(k)?1.2:k==="deg"?1.1:k==="gar"?2.8:2.1;
+const drCopy=L=>L.map(l=>l.map(r=>Object.assign({},r)));
+// un couloir pris sur les pièces qui bordent une ligne de murs, si cela rend une pièce accessible
+function drCorridor(L,o,log){let cur=drScore(L,o),n=0;const q2=v=>Math.round(v*100)/100,E=0.02,T=1.15;
+  for(let it=0;it<3&&(cur.pb.length||cur.Q.by.length||cur.via.length);it++){let best=null;
+    L.forEach((l,li)=>[["x","w","y","h"],["y","h","x","w"]].forEach(([a,s,b,t])=>{const lines=[...new Set(l.flatMap(r=>[q2(r[b]),q2(r[b]+r[t])]))];
+      lines.forEach(Y=>[1,-1].forEach(dir=>{const S=l.filter(r=>r.k!=="esc"&&r.k!=="gar"&&r.k!=="deg"&&Math.abs((dir>0?r[b]:r[b]+r[t])-Y)<E&&r[t]-T>=drMin(r.k)-0.01).sort((p,q)=>p[a]-q[a]);
+        for(let i=0;i<S.length;i++) for(let j=i;j<S.length;j++){if(j>i&&Math.abs(S[j-1][a]+S[j-1][s]-S[j][a])>E) break;const C=drCopy(L),pick=S.slice(i,j+1).map(r=>C[li][l.indexOf(r)]),x0=pick[0][a],x1=pick[pick.length-1][a]+pick[pick.length-1][s];
+          pick.forEach(r=>{if(dir>0) r[b]=q2(r[b]+T);r[t]=q2(r[t]-T)});const d={k:"deg",c:1};d[a]=q2(x0);d[s]=q2(x1-x0);d[b]=q2(dir>0?Y:Y-T);d[t]=T;C[li].push(d);const v=drScore(C,o),c=v.s+(x1-x0)*0.6;if(c<cur.s-7&&(!best||c<best.c)) best={c,C,v}}}))}));
+    if(!best) break;L=best.C;cur=best.v;n++}
+  if(n) log.push(n>1?n+" petits couloirs sont ajoutés pour entrer dans les pièces sans traverser une chambre.":"Un petit couloir est ajouté pour entrer dans les pièces sans traverser une chambre.");return L}
+// déplace les cloisons d'une pièce (éditeur du site) ; L est modifié
+const drMove=(l,r,ax,v)=>typeof window!=="undefined"&&window.roomSize?window.roomSize(l,r,ax,v):r[ax];
+function drNamed(L){const N=drNames(L);N.forEach((l,li)=>l.forEach((r,i)=>{r._i=i}));return N}
+function drBack(N){return N.map(l=>l.map(r=>{const q={k:r.k,x:r.x,y:r.y,w:r.w,h:r.h};if(r.g) q.g=1;if(r.c) q.c=1;return q}))}
+function drSizes(L,o,log){let cur=drScore(L,o),n=[];for(let it=0;it<8;it++){let best=null;cur.m.levels.forEach((l,li)=>l.forEach((r,i)=>{const ru=QRULES.find(x=>x[0].test(r.n));if(!ru||r.k==="esc") return;const mn=Math.min(r.w,r.h);if(mn>=ru[1]-0.03&&r.w*r.h>=ru[3]-0.2) return;
+      ["w","h"].forEach(ax=>[Math.max(ru[1]+0.02,r[ax]),Math.max(ru[1]+0.02,ru[3]/r[ax==="w"?"h":"w"]+0.05)].forEach(v=>{if(v<=r[ax]+0.04) return;const N=drNamed(L);drMove(N[li],N[li][i],ax,v);const C=drBack(N),c=drScore(C,o);if(c.s<cur.s&&(!best||c.s<best.c.s)) best={C,c,n:r.n}}))}));
+    if(!best) break;L=best.C;cur=best.c;n.push(best.n.toLowerCase())}
+  if(n.length) log.push((n.length>1?"Pièces trop petites, agrandies : ":"Pièce trop petite, agrandie : ")+[...new Set(n)].join(", ")+".");return L}
+// souhaits écrits, phrase par phrase
+const drNorm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/\s+/g," ").trim(),DRNUM={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,one:1,two:2,three:3,four:4,five:5,a:1};
+const DRW=[["cua",/cuisine (africaine|exterieure|du dehors)|outdoor kitchen/],["cui",/cuisines?|kitchens?/],["sam",/salles? a manger|coin repas|dining/],["tv",/salon tv|coin tv|tv room|salle de jeux?/],["sej",/sejours?|salons?|living( room)?|lounge/],["chp",/(chambre|suite) (parentale|principale|des parents)|master( bedroom)?|ma chambre|notre chambre/],["cha",/chambres? d'amis?|guest( bed)?room/],["ch",/chambres?|bedrooms?/],
+  ["sdb",/salles? de bains?|sdb|douches?|salles? d'eau|bathrooms?|shower/],["wc",/\bwc\b|toilettes?|toilets?/],["bur",/bureaux?|office|study/],["dre",/dressing|closet|penderie/],["bua",/buanderie|laundry/],["cel",/cellier|pantry|magasin de cuisine/],["gar",/garages?/],["ter",/terrasses?|terrace|veranda/],["bal",/balcons?|balcony/],["deg",/couloirs?|corridor/]];
+function drWish(L,text,o){const ok=[],ko=[],rest=[],q2=v=>Math.round(v*100)/100;const nom=(L2,li,i)=>drNames(L2)[li][i].n.toLowerCase();
+  const bits=drNorm(text).split(/[,;.!?\n]+|\bet\b(?= (?:un|une|des|plus|agrandi|sans|je|ajoute|enleve))|\bpuis\b|\bmais\b|\band\b/).map(s=>s.trim()).filter(Boolean);
+  const find=(k,big)=>{let b=null;L.forEach((l,li)=>l.forEach((r,i)=>{if(r.k!==k&&!(k==="ch"&&/^ch/.test(r.k))) return;const s=r.w*r.h;if(!b||(big?s>b.s:s<b.s)) b={li,i,s}}));return b};
+  bits.forEach(t=>{const K=[];let tt=t;DRW.forEach(([k,re])=>{const m=re.exec(tt);if(m){K.push([k,m.index]);tt=tt.slice(0,m.index)+"#".repeat(m[0].length)+tt.slice(m.index+m[0].length)}});K.sort((a,b)=>a[1]-b[1]);
+    if(!K.length){rest.push(t);return}const base=drScore(L,o),k=K[0][0],nk=DRK[k][0].toLowerCase();
+    if(/invers|echang|permut|swap|a la place/.test(t)&&K.length>1){const a=find(k,true),b=find(K[1][0],true);if(!a||!b||L[a.li][a.i].k==="esc"){ko.push(t);return}const C=drCopy(L),ka=C[a.li][a.i].k;C[a.li][a.i].k=C[b.li][b.i].k;C[b.li][b.i].k=ka;const v=drScore(C,o);if(v.pb.length>base.pb.length){ko.push(t);return}L=C;ok.push(nk+" et "+DRK[K[1][0]][0].toLowerCase()+" échangés");return}
+    const up=/plus (grand|large|vaste|spacieu|long)|agrandi|elargi|grande? |vaste|spacieu|bigger|larger|enlarge|big |large /.test(t),dn=/plus petit|redui|retreci|smaller|reduce/.test(t);
+    K.forEach(([k])=>{const nk=DRK[k][0].toLowerCase(),has=find(k,!up);
+      if(/\b(sans|enlev\w*|supprim\w*|retir\w*|pas de|pas d'|without|remove)\b/.test(t)){if(!has){ok.push("sans "+nk);return}const C=drCopy(L),l=C[has.li],r=l[has.i];l.splice(has.i,1);let b=null;
+        l.forEach((q,i)=>{if(q.k==="esc"||q.k==="gar") return;const E=0.02,v=Math.abs(q.y-r.y)<E&&Math.abs(q.h-r.h)<E&&(Math.abs(q.x+q.w-r.x)<E||Math.abs(r.x+r.w-q.x)<E),h=Math.abs(q.x-r.x)<E&&Math.abs(q.w-r.w)<E&&(Math.abs(q.y+q.h-r.y)<E||Math.abs(r.y+r.h-q.y)<E);if(!v&&!h) return;const D=drCopy(C),z=D[has.li][i];if(v){z.x=Math.min(q.x,r.x);z.w=q2(q.w+r.w)}else{z.y=Math.min(q.y,r.y);z.h=q2(q.h+r.h)}const s=drScore(D,o).s;if(!b||s<b.s) b={s,D}});
+        if(b&&b.s>base.s+12) b=null;if(b) L=b.D;else{l.push(Object.assign(r,{k:r.w*r.h>7?"tv":"ran"}));L=C}ok.push(nk+(b?" enlevé":" remplacé par une autre pièce"));return}
+      if((up||dn)&&has){let b=null;const r=L[has.li][has.i],s0=r.w*r.h;["w","h"].forEach(ax=>[1.35,1.25,1.15].forEach(f=>{const N=drNamed(L),z=N[has.li][has.i];drMove(N[has.li],z,ax,r[ax]*(dn?1/f:f));const g=z.w*z.h/s0;if(dn?g>0.95:g<1.05) return;const C=drBack(N),v=drScore(C,o);if(v.s>base.s+3) return;const c=(dn?1/g:g)-Math.max(0,v.s-base.s)*0.03;if(!b||c>b.c) b={c,C,a:z.w*z.h}}));
+        if(b){const n0=nom(L,has.li,has.i);L=b.C;ok.push(`${n0} : ${dec(s0,1)} → ${dec(b.a,1)} m²`)}else ko.push(t);return}
+      const m=/\b(\d|un|une|deux|trois|quatre|cinq|six|a|one|two|three|four|five|six)\b/.exec(t),want=m?DRNUM[m[1]]||+m[1]:1,count=()=>L.reduce((s,l)=>s+l.filter(r=>k==="ch"?/^ch/.test(r.k):r.k===k).length,0),more=/ajout|en plus|autre|encore|add|extra|another/.test(t);let need=more?want:Math.max(0,want-count());
+      if(!need){ok.push(want>1?want+" "+nk+"s":nk);return}need=Math.min(4,need);let done=0;
+      while(need-->0){const C=drAdd(L,k,o);if(!C) break;L=C;done++}
+      if(done) ok.push((done>1?done+" pièces ajoutées : ":"pièce ajoutée : ")+nk);if(need>=0) ko.push(nk+" (pas assez de place dans votre dessin)")})});
+  return {L,ok,ko,rest}}
+// ajoute une pièce en la prenant sur une grande pièce ou une terrasse, là où le plan reste le meilleur
+function drAdd(L,k,o){const K=DRK[k],q2=v=>Math.round(v*100)/100,th=Math.min(K[2],K[3])*(k==="wc"?1.05:0.9),area=K[2]*K[3]*0.9,base=drScore(L,o);let best=null;
+  L.forEach((l,li)=>{if(k==="gar"&&li||k==="bal"&&!li) return;l.forEach((r,i)=>{if(/^(esc|gar|deg|sdb|wc|dre|bua|cel|dos|ran)$/.test(r.k)) return;[["w","h","x"],["h","w","y"]].forEach(([s,t,x])=>[0,1].forEach(side=>{
+      const len=r[t],d=Math.max(th,Math.min(area/len,K[2])),left=r[s]-d;if(left<drMin(r.k)&&!(r.g&&left<0.1)) return;const full=area/len>=th*0.85;const rl=full?len:Math.min(len,Math.max(th,area/d)),rem=len-rl;if(rem>0.05&&rem<1.1) return;
+      (rem>0.05?[0,1]:[0]).forEach(e=>{const C=drCopy(L),z=C[li][i],nw={k};nw[s]=q2(d);nw[t]=q2(rl);const y=x==="x"?"y":"x";nw[x]=q2(side?r[x]+r[s]-d:r[x]);nw[y]=q2(e?r[y]+rem:r[y]);if(!side) z[x]=q2(z[x]+d);z[s]=q2(left);
+        if(left<0.1) C[li].splice(i,1);C[li].push(nw);if(rem>0.05){const g={k:"ran"};g[s]=q2(d);g[t]=q2(rem);g[x]=nw[x];g[y]=q2(e?r[y]:r[y]+rl);C[li].push(g)}
+        const v=drScore(C,o);if(v.pb.length>base.pb.length) return;const c=v.s+(r.g?-6:0)+d*len/(r.w*r.h)*8+(rem>0.05?2:0)+(li&&!/^ch|sdb|bal|dre|bur/.test(k)?4:0);if(!best||c<best.c) best={c,C,s:v.s}})}))})});
+  if(best&&best.s<=base.s+14) return best.C;
+  // pas de place dedans : la pièce est accolée à la maison, puis le plan est remis au propre
+  best=null;L.forEach((l,li)=>{if(k==="gar"&&li||k==="bal"&&!li) return;const B=drBox(L.flat());[[K[2],K[3]],[K[3],K[2]]].forEach(([w,h])=>[[B.x1,B.y0],[B.x1,B.y1-h],[B.x0-w,B.y0],[B.x0-w,B.y1-h],[B.x0,B.y0-h],[B.x1-w,B.y0-h]].forEach(([x,y])=>{const C=drCopy(L);C[li].push({k,x:q2(x),y:q2(y),w,h});
+    const g=[],T=drTidy(C,g,0.4),v=drScore(T,o),D=drBox(T.flat()),c=v.s+((D.x1-D.x0)*(D.y1-D.y0)-(B.x1-B.x0)*(B.y1-B.y0))*0.35+(li&&!/^ch|sdb|bal|dre|bur/.test(k)?4:0);if(v.pb.length>base.pb.length||g.some(q=>/^Pièce entièrement/.test(q))) return;if(!best||c<best.c) best={c,C:T,s:v.s}}))});
+  return best&&best.s<=base.s+20?best.C:null}
+const _DR=new Map();
+function drPlan(p){const L0=drClean(p.dr,p.type);if(!L0) return null;const key=JSON.stringify([L0,p.type,p.std,p.zone,p.wish||""]);let R=_DR.get(key);
+  if(!R){const log=[],o={type:p.type,std:p.std,zone:p.zone};let L=null,b=null;[0.4,0.6,0.8,1].forEach(t=>{const g=[],T=drTidy(L0,g,t),s=drScore(T,o),c=s.s+t*8+g.filter(x=>/^Pièce entièrement/.test(x)).length*200;if(!b||c<b.c) b={c,T,g}});L=b.T;log.push(...b.g);L=drCorridor(L,o,log);L=drSizes(L,o,log);let W={ok:[],ko:[],rest:[]};
+    if(p.wish){W=drWish(L,p.wish,o);L=W.L;if(W.ok.length) L=drCorridor(L,o,[])}
+    R={L,log,ok:W.ok,ko:W.ko,rest:W.rest};if(_DR.size>60) _DR.delete(_DR.keys().next().value);_DR.set(key,R)}
+  return {L:drCopy(R.L),log:R.log.slice(),ok:R.ok.slice(),ko:R.ko.slice(),rest:R.rest.slice()}}
+function drLayout(p,o){const R=drPlan(p);if(!R) return null;const q2=v=>Math.round(v*100)/100,N=drNames(R.L),B=drBox(N.flat()),bw=B.x1-B.x0,bd=B.y1-B.y0,kx=Math.min(1,o.bwMax/bw),ky=Math.min(1,o.bdMax/bd),BW=q2(bw*kx),BD=q2(bd*ky),bx=q2(o.rl+(o.bwMax-BW)/2),by=q2(o.D-o.ra-BD),notes=[];
+  const X=v=>q2(bx+(v-B.x0)*kx),Y=v=>q2(by+(v-B.y0)*ky);
+  const levels=N.map(l=>l.map(r=>{const x=X(r.x),y=Y(r.y),w=q2(X(r.x+r.w)-x),h=q2(Y(r.y+r.h)-y);return {n:r.n,t:r.t,a:r.k==="esc"?0:q2(w*h),x,y,w,h}}));
+  if(kx<0.995||ky<0.995) notes.push({w:1,t:`Votre dessin fait ${dec(bw,1)} m de large sur ${dec(bd,1)} m de profondeur ; avec les distances aux limites, le terrain permet ${dec(o.bwMax,1)} × ${dec(o.bdMax,1)} m. Les pièces ont été réduites pour tenir dessus.`});
+  const n=levels.reduce((s,l)=>s+l.filter(r=>r.t==="night"&&/^Ch/.test(r.n)).length,0);
+  return {levels,bx,by,bw:BW,bd:BD,foot:q2(BW*BD),n:Math.max(1,n),notes,dr:{log:R.log,ok:R.ok,ko:R.ko,rest:R.rest,w:q2(bw),d:q2(bd)}}}
+// contrôles d'un plan dessiné : on ne change plus rien, on dit ce qui reste à revoir
+function drCheck(m){const low=a=>[...new Set(a)].slice(0,4).join(", ").toLowerCase(),pb=planCheck(m).filter(x=>!/mal proportionnée|^Rangement.* trop étroite/.test(x)),Q=light8(m),q=planQuality(m,0.12);m.guard={essais:0,ok:!pb.length,problemes:pb,qualite:q,lumiere:Q,moinsCh:0};
+  if(pb.length) m.notes.push({w:1,t:"À revoir dans votre dessin : "+low(pb)+"."});
+  if(Q.no.length) m.notes.push({w:1,t:"Sans fenêtre sur l'extérieur : "+low(Q.no)+". Rapprochez cette pièce d'un bord de la maison."});
+  if(Q.by.length) m.notes.push({w:1,t:"On accède à cette pièce par l'extérieur ou en passant par une autre pièce : "+low(Q.by)+". Laissez un passage devant elle dans votre dessin."});
+  {const via=drVia(m).filter(n=>!Q.by.includes(n));if(via.length) m.notes.push({w:1,t:"On traverse une chambre pour entrer dans : "+low(via)+". Laissez un passage entre les pièces dans votre dessin."})}
+  if(Q.nowc.length) m.notes.push({w:1,t:"Un niveau n'a pas de toilettes : ajoutez un WC ou une salle de bain dans votre dessin."});
+  if(q.length) m.notes.push({t:"Quelques pièces sont nettement plus petites, plus étroites ou plus allongées que l'usage courant : "+q.slice(0,3).join(", ")+(q.length>3?"…":"")+"."});
+  return m}
+
 /* ---------- Étape 14 : la maison type de chaque région, et une idée innovante adaptée à son climat ----------
    Style « Selon la région » (choisi par défaut dans Création) : côte, villa à terrasse couverte côté rue ; forêt, maison à grande véranda
    (comme l'embama des cours agni) ; savane, maison à patio (comme les concessions baoulé autour de leur cour) ; Sahel, maison à cour intérieure.
@@ -2547,10 +2814,10 @@ function compute(p){const o=_FP;_FP=p;try{const m=compute0(p);if(p.orA&&m&&Array
 function compute0(p){
   // « Selon la région » : la maison type de la région (le formulaire le règle déjà ; ici pour les autres appels)
   if(p&&p.style==="auto"){const z=p.zone||((CITIES[p.city]||{}).zone)||"cote";p=Object.assign({},p,{style:styleZone(z,p.type,!!p.cp),styleAuto:true})}
-  const V7=p&&p.pv>=7&&/^(pp|r1|r2)$/.test(p.type)&&!p.cp;
+  const DR=!!(p&&p.dr&&CP_NL[p.type]&&drClean(p.dr,p.type)),V7=p&&p.pv>=7&&/^(pp|r1|r2)$/.test(p.type)&&!p.cp&&!DR;
   let m=V7?plan7(p):computeBase(p);
   // contrôle automatique : un plan qui a un défaut grave n'est jamais montré ; parmi les variantes, on garde la mieux proportionnée
-  if(!V7&&p&&p.pv>=5&&/^(pp|r1|r2)$/.test(p.type)) m=guardPlan(p,m);
+  if(DR) drCheck(m);else if(!V7&&p&&p.pv>=5&&/^(pp|r1|r2)$/.test(p.type)) m=guardPlan(p,m);
   try{const I=innoOf(m);m.inno=I;I.forEach(x=>{if(x.c>0){m.extras=(m.extras||[]).concat([{n:x.n,c:x.c}]);m.extraSum=(m.extraSum||0)+x.c;m.total+=x.c}})}catch(e){m.inno=[]}
   return m}
 // qualité d'usage des pièces : taille minimale, proportion et surface raisonnables (valeurs courantes de l'architecture résidentielle)
@@ -2908,9 +3175,9 @@ function computeBase(p){
   if(p._dr){const gone=[];P.day=P.day.filter(i=>{if(gone.length<p._dr&&DROP7.includes(i.n)){gone.push(i.n);return false}return true});if(gone.length) notes.push({t:"Faute de place sur ce terrain, ces pièces ne sont pas placées : "+gone.join(", ").toLowerCase()+"."})}
   const bwMax=Math.max(4,W-2*rl),bdMax=Math.max(4,D-ra-rl),plot=W*D;
   // plan sur mesure (offre Max) : les pièces choisies par le client remplacent le programme ; sinon, le plan proposé
-  const CPL=p.cp&&CP_NL[type]?cpLayout(p,{W,D,ra,rl,bwMax,bdMax}):null,STR=p._st&&!CPL?strip7(p,P,{W,D,ra,rl,bwMax,bdMax}):null;
+  const DRL=p.dr&&CP_NL[type]?drLayout(p,{W,D,ra,rl,bwMax,bdMax}):null,CPL=DRL||(p.cp&&CP_NL[type]?cpLayout(p,{W,D,ra,rl,bwMax,bdMax}):null),STR=p._st&&!CPL?strip7(p,P,{W,D,ra,rl,bwMax,bdMax}):null;
   let foot,bw,bd,bx,by,mirror,levels,VOLS=null;
-  if(CPL||STR){({foot,bw,bd,bx,by,levels}=CPL||STR);(CPL||STR).notes.forEach(x=>notes.push(x));mirror=r()>0.5}else{
+  if(CPL||STR){({foot,bw,bd,bx,by,levels}=CPL||STR);(CPL||STR).notes.forEach(x=>notes.push(x));mirror=!DRL&&r()>0.5}else{
   // répartition par étage (maisons à étage, plans version 3) : choisie par le client ; au moins une chambre reste à l'étage
   const RP=p.pv>=3&&type!=="pp"?(()=>{const par=!!p.parRdc,max=Math.max(0,n-1-(par?1:0));return {amis:opt8(p,"amis"),par,ch:Math.max(0,Math.min(n-1,max,Math.round(+p.chRdc||0))),salon:opt8(p,"salonEt"),balcon:p.balcon!==false,bur:!!p.bureauEt}})():null;
   if(RP&&RP.par&&RP.ch>=n-1) RP.par=false;
@@ -3077,7 +3344,7 @@ function computeBase(p){
   if(p.pv>=9&&type!=="pp") stairSet9(levels,bx);
   const builtArea=levels.reduce((s,L)=>s+L.reduce((t,rm)=>{const a=rm.w*rm.h;return t+(rm.t==="patio"?0:rm.t==="out"?a*0.5:a)},0),0);
   const CITY=CITIES[p.city]||null,kCity=CITY?CITY.k:1,lieu=CITY?lieuP(p):ZONES[zone].nom;
-  const Z=ZONES[zone],kType=type==="r2"?1.16:type==="r1"?1.08:1,kStyle={moderne:1.08,urbain:1.1,bio:1.04,mini:1.02,contemporain:1.05,afro:0.97,colonial:1.06,mediterraneen:1.04}[style]||1;
+  const Z=ZONES[zone],kType=type==="r2"?1.12:type==="r1"?1.08:1,kStyle={moderne:1.03,urbain:1.04,bio:1.01,mini:1,contemporain:1.02,afro:0.97,colonial:1.03,mediterraneen:1.02}[style]||1;
   // équipements extérieurs
   const extras=[];let pool=null;
   if(p.piscine){const pw=Math.min(8,bw*0.7),pd=Math.min(4,by-1.6);if(pd>=2.5){pool={x:bx+(bw-pw)/2,y:by-1.0-pd,w:pw,h:pd};extras.push({n:`Piscine ${dec(pw,1)} × ${dec(pd,1)} m`,c:380000*pw*pd*kCity})}else notes.push({w:1,t:"Pas assez de place derrière la maison pour une piscine : réduisez le recul avant ou agrandissez le terrain."})}
@@ -3086,7 +3353,7 @@ function computeBase(p){
   const extraSum=extras.reduce((t,e)=>t+e.c,0);
   const roofD=roofCost(p,!!modele3d({p,zone,std}).terr,bw*bd,Z.k*kCity);if(roofD) notes.push(roofNote(roofD));
   const total=builtArea*pm*Z.k*kType*kStyle*kCity+roofD+extraSum;
-  return (window.applyEd||(x=>x))({planLevels:levels.map((L,i)=>({li:i,label:lvName(i),short:lvName(i,true)})),isTower:false,p,lieu,kCity,extras,extraSum,pool,W,D,ra,rl,zone,or,type,n:CPL?CPL.n:n,std,style,pm,levels,bx,by,bw,bd,foot,plot,builtArea,total,roofD,notes,Z,kType,cp:!!CPL,_split:SPL});
+  return (window.applyEd||(x=>x))({planLevels:levels.map((L,i)=>({li:i,label:lvName(i),short:lvName(i,true)})),isTower:false,p,lieu,kCity,extras,extraSum,pool,W,D,ra,rl,zone,or,type,n:CPL?CPL.n:n,std,style,pm,levels,bx,by,bw,bd,foot,plot,builtArea,total,roofD,notes,Z,kType,cp:!!CPL,...(DRL?{dr:DRL.dr}:{}),_split:SPL});
 }
 
 
@@ -3286,7 +3553,7 @@ function computeTower(p){
   const isTerr=q=>q.n==="Terrasse sur toit";
   const builtArea=levels.reduce((s,L)=>s+L.reduce((t,q)=>{const a=q.w*q.h;return t+(q.t==="patio"||isTerr(q)?0:q.t==="out"?a*0.5:a)},0),0);
   const CITY=CITIES[p.city]||null,kCity=CITY?CITY.k:1,lieu=CITY?lieuP(p):ZONES[zone].nom,Z=ZONES[zone];
-  const kType=1.16+0.04*(nf-2),kStyle={moderne:1.08,urbain:1.1,bio:1.04,mini:1.02,contemporain:1.05,afro:0.97,colonial:1.06,mediterraneen:1.04}[style]||1;
+  const kType=1.16+0.04*(nf-2),kStyle={moderne:1.03,urbain:1.04,bio:1.01,mini:1,contemporain:1.02,afro:0.97,colonial:1.03,mediterraneen:1.02}[style]||1;
   const stops=levels.length-(roofT?1:0),extras=[];let pool=null;
   if(lift) extras.push({n:`Ascenseur (${stops} niveaux desservis)`,c:(18000000+2000000*stops)*kCity});
   if(p.genset) extras.push({n:"Groupe électrogène",c:(fam?4500000:7500000)*kCity});
@@ -4229,7 +4496,7 @@ function computePro(p){
   if(mirror) levels.forEach(L=>L.forEach(rm=>{rm.x=2*bx+bw-rm.x-rm.w}));
   const builtArea=levels.reduce((s,L)=>s+L.reduce((t,rm)=>{const a=rm.w*rm.h;return t+(rm.t==="out"?a*0.5:a)},0),0);
   const CITY=CITIES[p.city]||null,kCity=CITY?CITY.k:1,lieu=CITY?lieuP(p):ZONES[zone].nom,Z=ZONES[zone];
-  const kType=1+0.08*(NL-1),kStyle={moderne:1.08,urbain:1.1,mini:1.02,contemporain:1.05,afro:0.97,colonial:1.06,mediterraneen:1.04}[p.style]||1;
+  const kType=1+0.08*(NL-1),kStyle={moderne:1.03,urbain:1.04,mini:1,contemporain:1.02,afro:0.97,colonial:1.03,mediterraneen:1.02}[p.style]||1;
   const extras=[];
   if(p.solaire) extras.push({n:"Panneaux solaires (kit 3 kWc)",c:2800000*kCity});
   if(p.citerne) extras.push({n:"Château d'eau et surpresseur",c:1500000*kCity});
@@ -4947,7 +5214,7 @@ function devis(m){
     "Prix des matériaux : le ciment, le fer et la tôle changent souvent de prix. Une estimation reste valable quelques mois, pas un an."];
   if(!plat) incert.push("Charpente et couverture : le prix du bois et de la tôle bouge beaucoup d'un mois à l'autre.");
   if(hi) incert.push("Revêtements : le marbre, le granit et les baies vitrées sont importés ; leur prix dépend du fournisseur et du dollar.");
-  if(m.kCity>1.02) incert.push(`Transport : à ${m.lieu}, les matériaux arrivent de loin et coûtent plus cher qu'à Abidjan.`);
+  if(m.kCity>1.02&&!/^abidjan/.test((m.p||{}).city||"")) incert.push(`Transport : à ${m.lieu}, les matériaux arrivent de loin et coûtent plus cher qu'à Abidjan.`);
   if(NL>2) incert.push("Structure : au-delà de deux niveaux, seul un bureau d'études peut confirmer les sections de béton armé.");
   const conseils=[
     "Gardez un plan compact : chaque mètre de façade en moins, c'est de la fondation, du mur, de l'enduit et de la peinture en moins.",
@@ -8457,6 +8724,10 @@ function costs(m){
     .map(([t,v,,mid,sub])=>`<div class="${mid?"mid":""}"><i>${t}</i><b>${F(v)}</b><span>${sub}</span></div>`).join("");
   const [r0,r1]=d.ref,pos=d.m2<r0?"en dessous de":d.m2>r1?"au-dessus de":"dans";
   $("#m2line").textContent=!prixOk(m.p)?"Indiquez votre coût de construction au m² dans le formulaire pour afficher les montants.":!isF(m.p)?`Soit ${F(d.m2)} le m² de plancher.`:`Soit ${fmt(d.m2)} FCFA le m² de plancher. Pour une finition ${FIN3D[m.std]?FIN3D[m.std].nom:""}, les constructeurs ivoiriens annoncent ${fmt(r0)} à ${fmt(r1)} FCFA le m² : votre projet est ${pos} cette fourchette.`;
+  // payer par étapes : les mêmes lots, regroupés dans l'ordre du chantier (la réserve pour imprévus est répartie)
+  {const e=$("#etapes"),ok=!m.site&&prixOk(m.p)&&d.lots.length===9;e.hidden=!ok;
+    if(ok){const s=(a,b)=>d.lots.slice(a,b).reduce((t,x)=>t+x.t,0),q=d.sousTotal>0?(d.sousTotal+d.imprevus)/d.sousTotal:1,A=[["Maison debout et couverte",s(0,4)*q],["Portes, fenêtres, eau et électricité",s(4,7)*q],["Enduits, carrelage et peinture",s(7,9)*q]];if(d.extraSum>0) A.push(["Équipements et options",d.extraSum]);
+      e.innerHTML=`<h4>Construire par étapes</h4><p>Vous n'avez pas à tout payer d'un coup : voici le budget à réunir avant chaque étape.</p><ol>${A.map(([n,v])=>`<li><span>${n}</span><b>${F(Math.round(v/1e4)*1e4)}</b><i style="--w:${Math.round(v/d.total*100)}%"></i></li>`).join("")}</ol>`}}
   $("#devis").innerHTML=devisHtml(d);
   $("#lots").innerHTML=lotsHtml(m,d);
   $("#qty").innerHTML=d.mat.map(x=>`<tr><td>${x.n}</td><td class="n">${fmt(x.v)}</td></tr>`).join("");
@@ -8946,7 +9217,7 @@ let AM_MOD=null,AM_LOAD=null;
 function openModeler(){const host=$("#modeler-host");if(!host) return;
   if(!(typeof AUTH!=="undefined"&&AUTH.admin)){if(!AM_MOD) host.innerHTML='<p style="padding:24px;color:var(--muted)">Le modeleur n\'est pas encore ouvert au public.</p>';else AM_MOD.setActive(false);return}if(AM_MOD){AM_MOD.setActive(true);return}if(AM_LOAD) return;
   host.innerHTML='<p style="padding:24px;color:var(--muted)">Chargement du modeleur…</p>';
-  AM_LOAD=import("./modeler/modeler.js?v=84").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
+  AM_LOAD=import("./modeler/modeler.js?v=85").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
 function pauseModeler(){if(AM_MOD) AM_MOD.setActive(false)}
 function route(){
   let v=(location.hash||"").replace("#","");
@@ -9154,14 +9425,143 @@ function xpNote(){const el=$("#xpnote");if(!el) return;const x=cur&&cur.xp;if(!x
   el.hidden=false;el.innerHTML=`<b>Création express :</b> <span>Maison ${XPT[x.t]||""} · finition ${XPS[x.std]||""} · style de votre région.</span> <span>${xe(xpWhy(x))}</span> <button type="button" class="linkbtn" data-ctgo="detail">Modifier ces choix</button>`}
 
 /* ---------- onglets de la Création ---------- */
-function ctab(t,save){if(!["modeles","detail"].includes(t)) t="detail";CT.t=t;
+function ctab(t,save){if(!["modeles","detail","dessin"].includes(t)) t="detail";CT.t=t;$("#drw").hidden=t!=="dessin";if(t==="dessin"){drInit();requestAnimationFrame(drDraw)}
   $$("#ctabs [data-ct]").forEach(b=>{const on=b.dataset.ct===t;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1});
   $("#xp").hidden=t!=="express";$("#mods").hidden=t!=="modeles";$("#f").hidden=t!=="detail";const wx=$("#wizex");if(wx) wx.hidden=t!=="detail";
-  const sub=$("#csub");if(sub) sub.textContent=t==="modeles"?"Choisissez une maison, puis indiquez votre ville et la surface de votre terrain.":"Pour une maison, quatre réponses suffisent : surface, ville, étages et chambres.";
+  const sub=$("#csub");if(sub) sub.textContent=t==="dessin"?"Vous avez déjà une idée ou un plan ? Le site le met au propre, puis montre la 3D et le coût.":t==="modeles"?"Choisissez une maison, puis indiquez votre ville et la surface de votre terrain.":"Pour une maison, quatre réponses suffisent : surface, ville, étages et chambres.";
   if(t==="modeles") renderMods();
   if(save) stS("am_ctab",t)}
 // un projet ouvert (Mes plans, exemple, proposition) se règle dans « Tous les réglages »
-{const WF=writeForm;writeForm=function(p){WF(p);if(p&&p.filled&&!XP.writing&&CT.t!=="detail") ctab("detail")}}
+{const WF=writeForm;writeForm=function(p){WF(p);if(p&&p.dr&&CP_NL[p.type]&&!XP.writing){ctab("dessin");drOpen(p)}else if(p&&p.filled&&!XP.writing&&CT.t!=="detail") ctab("detail")}}
+
+
+/* ---------- Dessiner ou importer mon plan ----------
+   Le client pose ses pièces sur une feuille quadrillée (doigt, souris ou clavier), ou les repasse sur l'image de son plan mise à l'échelle.
+   Le dessin est rangé dans p.dr ; drPlan() le remet au propre. L'image reste dans la mémoire de la page : elle n'est ni envoyée ni enregistrée. */
+const DR={L:[[]],li:0,sel:-1,img:[],cal:null,undo:[],drag:null,ready:false,pdf:null},DR_C={day:"#E9C27A",night:"#9DB8D9",wet:"#8FCFC6",out:"#BFD8A6"},
+  DR_ADD=["sej","sam","cui","chp","ch","sdb","wc","bur","ter","gar","deg","cha","dre","bua","cel","bal","ran"],drNl=()=>CP_NL[$("#dr-type").value]||1,drR=v=>Math.round(v*20)/20;
+const drNew=(k,x,y,w,h)=>({k,x:drR(x),y:drR(y),w:drR(w),h:drR(h)});
+function drArea(){const a=Math.round(+$("#dr-area").value||0)||500,f=+$("#dr-fw").value||0,d=dimsFrom(Math.max(100,a),"rect",f),R=reculs(d.W,d.D);return {W:d.W,D:d.D,w:Math.max(4,d.W-2*R.rl),h:Math.max(4,d.D-R.ra-R.rl)}}
+// taille de la feuille : la zone constructible, l'image et les pièces, avec un mètre de marge
+function drSheet(){const Z=drArea(),im=DR.img[DR.li];let W=Math.min(26,Math.max(13,Z.w+2)),H=Math.min(24,Math.max(12,Z.h+2));if(im){W=Math.max(8,im.w*im.s+1);H=Math.max(8,im.h*im.s+1)}
+  DR.L.forEach(l=>l.forEach(r=>{W=Math.max(W,r.x+r.w+1);H=Math.max(H,r.y+r.h+1)}));return {W:Math.round(W*10)/10,H:Math.round(H*10)/10,Z}}
+function drSave(){stS("am_dr",JSON.stringify({L:DR.L.map(l=>l.map(r=>[r.k,r.x,r.y,r.w,r.h])),t:$("#dr-type").value,w:$("#dr-wish").value,c:$("#dr-city").value,a:$("#dr-area").value}))}
+function drPush(){DR.undo.push(JSON.stringify(DR.L));if(DR.undo.length>40) DR.undo.shift()}
+function drLevels(){const n=drNl();while(DR.L.length<n) DR.L.push([]);DR.li=Math.min(DR.li,n-1);
+  // l'escalier est le même à chaque niveau
+  if(n>1){let s=null;DR.L.slice(0,n).forEach(l=>l.forEach(r=>{if(r.k==="esc"&&!s) s=r}));if(!s&&DR.L[0].length){const B=drBox(DR.L[0]);s=drNew("esc",B.x1,Math.max(0,B.y1-4.6),2.4,4.6)}
+    if(s) DR.L.slice(0,n).forEach(l=>{if(!l.some(r=>r.k==="esc")) l.push(Object.assign({},s))})}else DR.L[0]=DR.L[0].filter(r=>r.k!=="esc")}
+const drNm=r=>trL(DRK[r.k][0]);
+function drDraw(){const S=$("#dr-svg");if(!S) return;const {W,H,Z}=drSheet(),l=DR.L[DR.li],im=DR.img[DR.li],px=(S.clientWidth||340)/W,u=1/px;S.setAttribute("viewBox",`0 0 ${W} ${H+0.9}`);
+  let h=`<defs><pattern id="dr-g" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="currentColor" stroke-opacity=".13" stroke-width="${u}"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#dr-g)"/>`;
+  if(im) h+=`<image href="${im.src}" x="0.5" y="0.5" width="${im.w*im.s}" height="${im.h*im.s}" preserveAspectRatio="none" opacity="${DR.cal?1:.6}"/>`;
+  else h+=`<rect x="1" y="1" width="${Z.w}" height="${Z.h}" fill="none" stroke="var(--accent)" stroke-width="${1.6*u}" stroke-dasharray="${7*u} ${5*u}"/>`;
+  if(DR.li) DR.L[0].forEach(r=>{if(r.k!=="esc") h+=`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="${3*u} ${3*u}" stroke-width="${u}"/>`});
+  if(!DR.cal) l.forEach((r,i)=>{const on=i===DR.sel,t=r.k==="esc"?"day":DRK[r.k][1],f=Math.min(13*u,r.w/(drNm(r).length*0.56),r.h/2.6),c=r.k==="esc"||r.k==="deg"||r.k==="ran"?"#C9CCC8":DR_C[t];
+    h+=`<g class="drr" data-i="${i}" tabindex="0" role="button" aria-label="${xe(drNm(r))} ${dec(r.w,2)} × ${dec(r.h,2)} m"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${c}" fill-opacity="${im?.55:.85}" stroke="${on?"var(--ink)":"#4B5350"}" stroke-width="${(on?3:1.4)*u}"/>`+
+      `<text x="${r.x+r.w/2}" y="${r.y+r.h/2}" font-size="${f}" text-anchor="middle" fill="#0F1211" font-weight="600">${xe(drNm(r))}</text><text x="${r.x+r.w/2}" y="${r.y+r.h/2+f*1.15}" font-size="${f*0.82}" text-anchor="middle" fill="#0F1211">${dec(r.w,1)} × ${dec(r.h,1)}</text></g>`});
+  const q=l[DR.sel];if(q&&!DR.cal&&q.k!=="esc") [[0,0],[1,0],[0,1],[1,1]].forEach(([a,b],i)=>{const x=q.x+a*q.w,y=q.y+b*q.h;h+=`<g class="drh" data-h="${i}"><circle cx="${x}" cy="${y}" r="${18*u}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${7*u}" fill="var(--card)" stroke="var(--ink)" stroke-width="${2.4*u}"/></g>`});
+  if(DR.cal){const {a,b}=DR.cal;h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#D3341F" stroke-width="${2.6*u}"/>`+[a,b].map((p,i)=>`<g class="drc" data-c="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="${22*u}" fill="#D3341F" fill-opacity=".14"/><circle cx="${p[0]}" cy="${p[1]}" r="${5*u}" fill="#D3341F"/></g>`).join("")}
+  h+=`<rect y="${H}" width="${W}" height="0.9" fill="currentColor" fill-opacity=".08"/><text x="${W/2}" y="${H+0.6}" font-size="${Math.min(0.5,13*u)}" text-anchor="middle" fill="currentColor">${xe(trL("RUE"))}</text>`;
+  S.innerHTML=h}
+function drPanel(){const l=DR.L[DR.li],r=l[DR.sel],p=$("#dr-sel"),n=drNl();$("#dr-tabs").hidden=n<2;$("#dr-tabs").innerHTML=Array.from({length:n},(_,i)=>`<button type="button" data-dl="${i}" aria-pressed="${i===DR.li}">${lvName(i)}</button>`).join("");
+  $("#dr-undo").disabled=!DR.undo.length;$("#dr-tools").hidden=!!DR.cal;$("#dr-calbox").hidden=!DR.cal;$("#dr-imgbar").hidden=!DR.img[DR.li]||!!DR.cal;p.hidden=!r||!!DR.cal;
+  if(r&&!DR.cal){const e=r.k==="esc";$("#dr-k").innerHTML=(e?["esc"]:DR_ADD.filter(k=>!(DR.li&&k==="gar"))).map(k=>`<option value="${k}"${k===r.k?" selected":""}>${DRK[k][0]}</option>`).join("");$("#dr-k").disabled=e;$("#dr-w").value=r.w;$("#dr-h").value=r.h;$("#dr-w").disabled=$("#dr-h").disabled=$("#dr-dup").disabled=e;$("#dr-del").disabled=e;$("#dr-a").textContent=dec(r.w*r.h,1)+" m²"}
+  const I=[],A=DR.L[0].filter(q=>q.k!=="esc");
+  if(!DR.cal&&A.length){const B=drBox(DR.L.slice(0,n).flat()),w=B.x1-B.x0,d=B.y1-B.y0,Z=drArea(),has=k=>DR.L.slice(0,n).some(x=>x.some(q=>q.k===k));I.push(`<b>${trL("Maison de")} ${dec(w,1)} × ${dec(d,1)} m</b>`);
+    if(w>Z.w+0.05||d>Z.h+0.05) I.push(`<span class="w">${trL("Plus grande que la zone constructible du terrain")} (${dec(Z.w,1)} × ${dec(Z.h,1)} m)</span>`);
+    const miss=[];if(!has("sej")) miss.push("Séjour");if(!has("cui")&&!has("cua")) miss.push("Cuisine");if(!has("wc")&&!has("sdb")) miss.push("Salle de bain");if(miss.length) I.push(`<span class="w">${trL("Il manque peut-être :")} ${miss.map(x=>trL(x).toLowerCase()).join(", ")}</span>`)}
+  $("#dr-info").innerHTML=I.join("")}
+function drUI(){drLevels();drDraw();drPanel();drSave()}
+// une nouvelle pièce : contre la maison, à la première place libre
+function drPut(k){const l=DR.L[DR.li];if(l.length>=40) return;const K=DRK[k],w=K[2],h=K[3],hit=(x,y)=>l.some(r=>x<r.x+r.w-0.01&&x+w>r.x+0.01&&y<r.y+r.h-0.01&&y+h>r.y+0.01),{W,H}=drSheet();let b=null;
+  const X=[1,...l.flatMap(r=>[r.x,r.x+r.w,r.x-w,r.x+r.w-w])],Y=[1,...l.flatMap(r=>[r.y,r.y+r.h,r.y-h,r.y+r.h-h])];X.forEach(x=>Y.forEach(y=>{if(x<0.5||y<0.5||x+w>W-0.4||y+h>H-0.4||hit(x,y)) return;const near=l.some(r=>drTouch({x,y,w,h},r))?0:20,c=near+y+x*0.6;if(!b||c<b.c) b={c,x,y}}));
+  drPush();l.push(drNew(k,b?b.x:1,b?b.y:1,w,h));DR.sel=l.length-1;drUI()}
+const drPt=e=>{const S=$("#dr-svg"),m=S.getScreenCTM(),p=S.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return [q.x,q.y]};
+// aimant : un bord proche (30 cm) d'une autre pièce, sinon le pas de 10 cm
+function drSnap(v,ax,skip){const s=ax==="x"?"w":"h";let b=null;DR.L.slice(0,DR.li?DR.li+1:1).forEach((l,li)=>l.forEach((r,i)=>{if(li===DR.li&&i===skip) return;[r[ax],r[ax]+r[s]].forEach(q=>{const d=Math.abs(q-v);if(d<0.3&&(!b||d<b.d)) b={d,q}})}));return b||{d:1,q:Math.round(v*10)/10}}
+function drMoveTo(i,x,y){const r=DR.L[DR.li][i],f=(v,ax,s)=>{const a=drSnap(v,ax,i),b=drSnap(v+r[s],ax,i);return drR(Math.max(0,b.d<a.d?b.q-r[s]:a.q))};r.x=f(x,"x","w");r.y=f(y,"y","h");if(r.k==="esc") DR.L.forEach(l=>l.forEach(q=>{if(q.k==="esc"){q.x=r.x;q.y=r.y}}))}
+function drDown(e){const g=e.target.closest(".drr,.drh,.drc");if(!g){if(DR.sel>=0){DR.sel=-1;drDraw();drPanel()}return}e.preventDefault();const p=drPt(e),S=$("#dr-svg");try{S.setPointerCapture(e.pointerId)}catch(x){}
+  if(g.dataset.c){DR.drag={c:+g.dataset.c};return}
+  if(g.dataset.h){const r=DR.L[DR.li][DR.sel];DR.drag={h:+g.dataset.h,r0:Object.assign({},r),s0:JSON.stringify(DR.L)};return}
+  DR.sel=+g.dataset.i;const r=DR.L[DR.li][DR.sel];DR.drag={i:DR.sel,dx:p[0]-r.x,dy:p[1]-r.y,s0:JSON.stringify(DR.L)};drDraw();drPanel()}
+function drMv(e){const d=DR.drag;if(!d) return;e.preventDefault();const p=drPt(e);
+  if(d.c!==undefined){DR.cal[d.c?"b":"a"]=p.map(v=>Math.max(0,v))}
+  else if(d.h!==undefined){const r=DR.L[DR.li][DR.sel],q=d.r0,X=drSnap(p[0],"x",DR.sel).q,Y=drSnap(p[1],"y",DR.sel).q,x1=q.x+q.w,y1=q.y+q.h;
+    if(d.h%2){r.w=drR(Math.max(0.9,X-q.x))}else{r.x=drR(Math.max(0,Math.min(X,x1-0.9)));r.w=drR(x1-r.x)}if(d.h>1){r.h=drR(Math.max(0.9,Y-q.y))}else{r.y=drR(Math.max(0,Math.min(Y,y1-0.9)));r.h=drR(y1-r.y)}}
+  else drMoveTo(d.i,p[0]-d.dx,p[1]-d.dy);
+  if(!DR.raf) DR.raf=requestAnimationFrame(()=>{DR.raf=0;drDraw()})}
+function drUp(){const d=DR.drag;if(!d) return;DR.drag=null;if(d.s0&&d.s0!==JSON.stringify(DR.L)){DR.undo.push(d.s0);if(DR.undo.length>40) DR.undo.shift()}drUI()}
+function drKey(e){const g=e.target.closest(".drr");if(!g) return;const i=+g.dataset.i,r=DR.L[DR.li][i],st=e.shiftKey?0.5:0.1,M={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
+  if(M){e.preventDefault();drPush();r.x=drR(Math.max(0,r.x+M[0]));r.y=drR(Math.max(0,r.y+M[1]));if(r.k==="esc") DR.L.forEach(l=>l.forEach(q=>{if(q.k==="esc"){q.x=r.x;q.y=r.y}}))}
+  else if(e.key==="Enter"||e.key===" ") e.preventDefault();else if((e.key==="Delete"||e.key==="Backspace")&&r.k!=="esc"){e.preventDefault();DR.sel=i;drDel();return}else return;
+  DR.sel=i;drUI();const n=$("#dr-svg").querySelector(`.drr[data-i="${i}"]`);if(n) n.focus()}
+function drDel(){const l=DR.L[DR.li];if(!l[DR.sel]||l[DR.sel].k==="esc") return;drPush();l.splice(DR.sel,1);DR.sel=-1;drUI()}
+// départ : les pièces d'un plan proposé par le site
+function drStart(){const c=$("#dr-city").value,t=$("#dr-type").value;let m=null;try{m=compute(xpParams(c&&CITIES[c]?c:"abidjan-cocody",Math.max(100,+$("#dr-area").value||500),+$("#dr-n").value||3,$("#dr-std").value||"std",t))}catch(e){}if(!m) return;
+  if(DR.L.some(l=>l.length)&&!confirm(trL("Remplacer votre dessin par un plan proposé ?"))) return;drPush();DR.img=[];DR.cal=null;
+  DR.L=m.levels.map(L=>L.filter(r=>r.t!=="patio").map(r=>drNew(r.n==="Escalier"?"esc":/^(Dégagement|Palier|Entrée|Hall)/.test(r.n)?(r.n==="Entrée"?"ent":"deg"):cpKindOf(r.n)||"ran",r.x-m.bx+1,r.y-m.by+1,r.w,r.h)));DR.li=0;DR.sel=-1;drUI();$("#dr-board").scrollIntoView({behavior:"smooth",block:"start"})}
+/* image ou PDF d'un plan existant */
+function drImage(src,w,h){const Z=drSheet(),s=Math.min(14/w,14/h);DR.img[DR.li]={src,w,h,s};const im=DR.img[DR.li];DR.cal={a:[0.5+w*s*0.2,0.5+h*s*0.5],b:[0.5+w*s*0.8,0.5+h*s*0.5]};$("#dr-dist").value="";$("#dr-calerr").hidden=true;DR.sel=-1;drUI();$("#dr-board").scrollIntoView({behavior:"smooth",block:"start"})}
+function drCanvas(el,w,h,rot){const k=Math.min(1,1700/Math.max(w,h)),c=document.createElement("canvas"),W=Math.round(w*k),H=Math.round(h*k);c.width=rot?H:W;c.height=rot?W:H;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);if(rot){g.translate(H,0);g.rotate(Math.PI/2)}g.drawImage(el,0,0,W,H);return c}
+const drLoad=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error("image"));i.src=src});
+const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+function needPdf(){if(window.pdfjsLib) return Promise.resolve(true);return new Promise(ok=>{const s=document.createElement("script");s.src=PDFJS+"pdf.min.js";s.onload=()=>{try{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js"}catch(e){}ok(!!window.pdfjsLib)};s.onerror=()=>{s.remove();ok(false)};document.head.appendChild(s)})}
+async function drPage(n){const pg=await DR.pdf.getPage(n),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(4,1700/Math.max(v0.width,v0.height))}),c=document.createElement("canvas");c.width=Math.round(v.width);c.height=Math.round(v.height);await pg.render({canvasContext:c.getContext("2d"),viewport:v}).promise;drImage(c.toDataURL("image/jpeg",0.85),c.width,c.height)}
+async function drFile(f){const er=$("#dr-err"),bad=t=>{er.textContent=t;er.hidden=false};er.hidden=true;$("#dr-pages").hidden=true;DR.pdf=null;if(!f) return;if(f.size>25e6) return bad("Ce fichier est trop lourd (25 Mo au plus).");
+  const load=$("#dr-load");load.hidden=false;
+  try{if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){if(!await needPdf()) return bad("Le lecteur de PDF n'a pas pu se charger. Vérifiez votre connexion, ou envoyez une photo de votre plan.");
+      DR.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;const n=DR.pdf.numPages;await drPage(1);if(n>1){$("#dr-page").innerHTML=Array.from({length:Math.min(60,n)},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");$("#dr-pages").hidden=false}}
+    else{const u=URL.createObjectURL(f);try{const i=await drLoad(u),c=drCanvas(i,i.naturalWidth,i.naturalHeight);drImage(c.toDataURL("image/jpeg",0.85),c.width,c.height)}finally{URL.revokeObjectURL(u)}}}
+  catch(e){bad("Ce fichier ne s'ouvre pas. Choisissez une photo (JPG ou PNG) ou un PDF.")}finally{load.hidden=true;$("#dr-file").value=""}}
+function drCalOk(){const v=parseFloat(String($("#dr-dist").value).replace(",",".")),{a,b}=DR.cal,d=Math.hypot(a[0]-b[0],a[1]-b[1]),er=$("#dr-calerr");if(!(v>=0.5&&v<=80)||d<0.2){er.hidden=false;$("#dr-dist").focus();return}
+  const im=DR.img[DR.li];er.hidden=true;im.s*=v/d;
+  // l'image d'un autre niveau garde l'échelle déjà donnée : les murs des étages tombent en face
+  DR.cal=null;drUI();toast("Échelle réglée. Posez maintenant vos pièces par-dessus l'image.")}
+async function drRot(){const im=DR.img[DR.li];if(!im) return;const i=await drLoad(im.src),c=drCanvas(i,im.w,im.h,true),s=im.s,cal=!!DR.cal;drImage(c.toDataURL("image/jpeg",0.9),c.width,c.height);if(!cal){DR.img[DR.li].s=s;DR.cal=null;drUI()}}
+/* génération */
+const DR_KEEP=["std","style","piscine","solaire","citerne","toit","openK"];
+function drGo(){const er=$("#dr-err"),n=drNl(),bad=(t,id)=>{er.textContent=t;er.hidden=false;er.scrollIntoView({block:"center",behavior:"smooth"});if(id) $(id).focus({preventScroll:true})};er.hidden=true;
+  const city=$("#dr-city").value,area=Math.round(+$("#dr-area").value||0),type=$("#dr-type").value,std=$("#dr-std").value||"std";
+  if(DR.cal) return bad("Réglez d'abord l'échelle de votre image : écrivez la longueur du trait rouge.","#dr-dist");
+  if(DR.L[0].filter(r=>!/^(esc|ter|bal|gar|deg)$/.test(r.k)).length<2) return bad("Posez au moins deux pièces au rez-de-chaussée, par exemple le séjour et une chambre.");
+  if(!CITIES[city]) return bad("Choisissez la ville de votre terrain.","#dr-city");if(!(area>=100&&area<=20000)) return bad("Écrivez la surface de votre terrain, entre 100 et 20 000 m².","#dr-area");
+  const w=horsZone({city}),ex={};if(w){ex.lieuT=$("#dr-lieu").value.trim().slice(0,60);ex.dev=$("#dr-dev").value||"XOF";const pm=+$("#dr-pm").value||0;if(isF(ex)){if(pm>0) ex.pm=pm}else ex.pmL=pm}
+  if(needVerif()) return;if(!useQuota()) return limitReached();
+  const fw=+$("#dr-fw").value||0,dm=dimsFrom(area,"rect",fw>=6?fw:0),L=DR.L.slice(0,n).map(l=>l.map(r=>[r.k,r.x,r.y,r.w,r.h])),wish=$("#dr-wish").value.slice(0,WISH_MAX).trim(),p=xpParams(city,area,Math.max(1,L.flat().filter(q=>/^ch/.test(q[0])).length),std,type,Object.assign({fw:fw>=6?fw:0,W:dm.W,D:dm.D,...reculs(dm.W,dm.D),dr:{L}},ex));
+  if(wish){p.wish=wish;const q=parseWish(wish,p).set;DR_KEEP.forEach(k=>{if(k in q) p[k]=q[k]});if(q.style) delete p.styleAuto;if("std" in q&&!ex.pm) p.pm=PRICE[p.std]}
+  drSave();cur=p;level=null;SHOW3D=false;RTAB="plan";showResult();toast("Votre dessin est mis au propre")}
+// ouvre un projet dessiné dans l'éditeur
+function drOpen(p){drInit();$("#dr-type").value=CP_NL[p.type]?p.type:"pp";$("#dr-city").value=p.city;$("#dr-area").value=p.area;$("#dr-fw").value=p.fw>=6?p.fw:"";$("#dr-std").value=p.std;$("#dr-wish").value=p.wish||"";if(horsZone(p)){$("#dr-lieu").value=p.lieuT||"";$("#dr-dev").value=p.dev||"XOF";$("#dr-pm").value=(isF(p)?p.pm:p.pmL)||""}drMonde();
+  const L=p.dr.L.map(l=>l.filter(q=>DRK[q[0]]).map(q=>drNew(q[0],q[1],q[2],q[3],q[4])));if(JSON.stringify(L)!==JSON.stringify(DR.L)){DR.L=L;DR.img=[];DR.cal=null;DR.undo=[]}DR.li=0;DR.sel=-1;drUI()}
+const drMonde=()=>{$("#dr-monde").hidden=!horsZone({city:$("#dr-city").value})};
+function drInit(){if(DR.ready) return;DR.ready=true;$("#dr-city").innerHTML=$("#city").innerHTML;$("#dr-dev").innerHTML=$("#dev").innerHTML;$("#dr-city").value=$("#city").value||"";if(+$("#area").value>0&&!enFt()) $("#dr-area").value=$("#area").value;
+  let q=null;try{q=JSON.parse(stG("am_dr")||"null")}catch(e){}if(q&&Array.isArray(q.L)){if(CP_NL[q.t]) $("#dr-type").value=q.t;DR.L=q.L.map(l=>(Array.isArray(l)?l:[]).filter(r=>Array.isArray(r)&&DRK[r[0]]).map(r=>drNew(r[0],+r[1]||0,+r[2]||0,+r[3]||2,+r[4]||2)));if(!DR.L.length) DR.L=[[]];$("#dr-wish").value=String(q.w||"").slice(0,WISH_MAX);if(CITIES[q.c]) $("#dr-city").value=q.c;if(+q.a>0) $("#dr-area").value=q.a}
+  $("#dr-pal").innerHTML=DR_ADD.map(k=>`<button type="button" data-add="${k}"><i style="background:${k==="deg"||k==="ran"?"#C9CCC8":DR_C[DRK[k][1]]}"></i>${DRK[k][0]}</button>`).join("");
+  const S=$("#dr-svg");S.addEventListener("pointerdown",drDown);S.addEventListener("pointermove",drMv);S.addEventListener("pointerup",drUp);S.addEventListener("pointercancel",drUp);S.addEventListener("keydown",drKey);
+  $("#dr-pal").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b) drPut(b.dataset.add)});
+  $("#dr-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-dl]");if(b){DR.li=+b.dataset.dl;DR.sel=-1;DR.cal=null;drUI()}});
+  $("#dr-type").addEventListener("change",drUI);["#dr-area","#dr-fw"].forEach(i=>$(i).addEventListener("input",drUI));$("#dr-wish").addEventListener("input",drSave);$("#dr-city").addEventListener("change",()=>{drMonde();drSave()});
+  $("#dr-k").addEventListener("change",e=>{const r=DR.L[DR.li][DR.sel];if(r){drPush();r.k=e.target.value;drUI()}});
+  [["#dr-w","w"],["#dr-h","h"]].forEach(([i,s])=>$(i).addEventListener("change",e=>{const r=DR.L[DR.li][DR.sel],v=parseFloat(String(e.target.value).replace(",","."));if(r&&v>0){drPush();r[s]=drR(Math.max(0.8,Math.min(25,v)));drUI()}}));
+  $("#dr-del").addEventListener("click",drDel);$("#dr-dup").addEventListener("click",()=>{const r=DR.L[DR.li][DR.sel];if(!r) return;drPut(r.k);const q=DR.L[DR.li][DR.sel];q.w=r.w;q.h=r.h;drUI()});
+  $("#dr-undo").addEventListener("click",()=>{const s=DR.undo.pop();if(!s) return;DR.L=JSON.parse(s);DR.sel=-1;drUI()});$("#dr-clear").addEventListener("click",()=>{if(!DR.L.some(l=>l.length)||!confirm(trL("Effacer tout le dessin ?"))) return;drPush();DR.L=[[]];DR.sel=-1;drUI()});
+  $("#dr-from").addEventListener("click",drStart);$("#dr-imp").addEventListener("click",()=>$("#dr-file").click());$("#dr-file").addEventListener("change",e=>drFile(e.target.files[0]));$("#dr-page").addEventListener("change",e=>{if(DR.pdf) drPage(+e.target.value)});
+  $("#dr-calok").addEventListener("click",drCalOk);$("#dr-dist").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();drCalOk()}});$("#dr-rot").addEventListener("click",drRot);$("#dr-rot2").addEventListener("click",drRot);
+  const off=()=>{DR.img[DR.li]=null;DR.cal=null;drUI()};$("#dr-imgdel").addEventListener("click",off);$("#dr-calno").addEventListener("click",off);$("#dr-recal").addEventListener("click",()=>{const im=DR.img[DR.li],w=im.w*im.s,h=im.h*im.s;DR.cal={a:[0.5+w*0.2,0.5+h*0.5],b:[0.5+w*0.8,0.5+h*0.5]};drUI()});
+  $("#dr-go").addEventListener("click",drGo);window.addEventListener("resize",()=>{if(!$("#drw").hidden) drDraw()});drMonde();drUI()}
+// sur la page du résultat : le dessin du client, ce qui a changé, puis la 3D et le coût
+function drNote(){const el=$("#drnote");if(!el) return;const d=model&&model.dr;["#var2","#toprop2"].forEach(i=>{const b=$(i);if(b) b.hidden=!!d});if(!d){el.hidden=true;return}
+  $("#wishnote").hidden=true;const L=cur.dr.L,W=cur.wish?parseWish(cur.wish,cur):{ok:[],set:{}},ok=[...d.ok],S={piscine:"piscine",solaire:"panneaux solaires",citerne:"citerne",openK:"cuisine ouverte"};Object.keys(S).forEach(k=>{if(W.set[k]) ok.push(S[k])});if(W.set.std) ok.push("finition "+(FIN3D[W.set.std]||{}).nom);if(W.set.toit) ok.push(W.set.toit==="dalle"?"toit-terrasse en dalle":"toit en tôle");if(W.set.style) ok.push("style "+W.set.style);
+  // une phrase déjà comprise par les réglages (piscine, finition…) n'est pas dite « à voir »
+  const rest=d.rest.filter(t=>!DR_KEEP.some(k=>k in parseWish(t,cur).set)).concat(d.ko);
+  const sk=L.map((l,i)=>{if(!l.length) return "";const B=drBox(l.map(q=>({x:q[1],y:q[2],w:q[3],h:q[4]})));return `<svg viewBox="${B.x0-0.3} ${B.y0-0.3} ${B.x1-B.x0+0.6} ${B.y1-B.y0+0.6}" role="img" aria-label="${xe(trL("Votre dessin"))}">${l.map(q=>`<rect x="${q[1]}" y="${q[2]}" width="${q[3]}" height="${q[4]}" fill="${q[0]==="esc"||q[0]==="deg"||q[0]==="ran"?"#C9CCC8":DR_C[DRK[q[0]][1]]}" stroke="#4B5350" stroke-width=".07"/>`).join("")}</svg>`}).join("");
+  const li=a=>`<ul>${a.map(t=>`<li>${xe(t)}</li>`).join("")}</ul>`;
+  el.hidden=false;el.innerHTML=`<div class="dn-s"><b>Votre dessin</b><div>${sk}</div></div><div class="dn-t"><h3>Votre plan est mis au propre</h3>`+(d.log.length?`<b>Ce qui a changé</b>${li(d.log)}`:`<p>Vos pièces sont restées à leur place : rien n'était à corriger.</p>`)+
+    (ok.length?`<b>Souhaits pris en compte</b>${li(ok)}`:"")+(rest.length?`<b>À voir avec votre architecte</b>${li(rest)}`:"")+
+    `<div class="dn-b"><button type="button" class="btn" data-dn="3d">Voir la maison en 3D</button><button type="button" class="ghost" data-dn="cout">Voir le coût des travaux</button><button type="button" class="ghost" data-dn="dessin">Modifier mon dessin</button></div></div>`;
+  el.querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>{if(b.dataset.dn==="dessin"){ctab("dessin");location.hash="creation";return}const t=document.querySelector(`#rtabs [data-rt="${b.dataset.dn}"]`);if(t){t.click();t.scrollIntoView({behavior:"smooth",block:"start"})}})}
+{const RP=renderPlan;renderPlan=function(){RP();drNote()}}
 
 /* ---------- création express ---------- */
 function xpRead(){const a=document.querySelector("input[name=xpa]:checked"),n=document.querySelector("input[name=xpn]:checked"),b=document.querySelector("input[name=xpb]:checked");
@@ -9236,6 +9636,20 @@ function modGo(){const o=MODELES[MOD.sel],city=$("#mp-city").value,area=Math.rou
   XP.writing=true;try{writeForm(xpParams(city,area,o.p.n,o.p.std,o.p.type,o.p))}finally{XP.writing=false}
   XP.pending=null;$("#f").dispatchEvent(new Event("submit",{cancelable:true}))}
 
+/* ---------- accueil : les quatre questions ---------- */
+// tout est rempli : le plan est calculé ; sinon le formulaire s'ouvre avec les réponses déjà données (rien n'est compté)
+function heroCities(){const s=$("#ha-city");if(s&&s.options.length<2){s.innerHTML=$("#city").innerHTML;s.options[0].textContent="Choisir"}}
+function heroGo(e){e.preventDefault();const area=Math.round(+$("#ha-area").value||0),city=$("#ha-city").value,type=$("#ha-type").value,n=+$("#ha-n").value||0;
+  if(area>=100&&area<=20000&&city&&type&&n&&!horsZone({city})){if(needVerif()) return;if(quotaLeft()<=0) return limitReached();
+    XP.writing=true;try{writeForm(xpParams(city,area,n,"std",type))}finally{XP.writing=false}
+    XP.pending=null;$("#f").dispatchEvent(new Event("submit",{cancelable:true}));return}
+  const fire=el=>["input","change"].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));ctab("detail");
+  if(area>0){uS("#area",area,2);fire($("#area"))}
+  if(city){$("#city").value=city;fire($("#city"))}
+  if(type){const r=$('input[name="type"][value="'+type+'"]');if(r&&!r.checked) r.click()}
+  if(n){const r=$('input[name="chR"][value="'+n+'"]');if(r&&!r.checked) r.click();else if(!r){$("#ch").value=n;fire($("#ch"))}}
+  location.hash="creation"}
+
 /* ---------- essai sans compte ---------- */
 function essaiFin(){toast(`Vous avez utilisé votre plan d'essai d'aujourd'hui. Créez votre compte gratuit pour continuer : ${OFFERS.basique.quota} plans par jour, enregistrés dans Mes plans.`);
   AUTH.mode="signup";AUTH.pending=model?"resultat":"creation";location.hash="connexion"}
@@ -9254,6 +9668,7 @@ window.addEventListener("hashchange",essaiUI);
 
 /* ---------- branchements ---------- */
 function simpleInit(){
+  heroCities();$("#hqf").addEventListener("submit",heroGo);
   // générer un plan (4 questions, modèles, formulaire) ne change pas d'onglet : seul un projet ouvert passe à « Tous les réglages »
   $("#f").addEventListener("submit",()=>{XP.writing=true},true);$("#f").addEventListener("submit",()=>{XP.writing=false});
   $("#ctabs").addEventListener("click",e=>{const b=e.target.closest("[data-ct]");if(b) ctab(b.dataset.ct,true)});
