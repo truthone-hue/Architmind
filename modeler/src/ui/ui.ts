@@ -46,7 +46,7 @@ export class UI {
     this.vcbBox = el("label", "vcb") as HTMLLabelElement; this.vcbLab = el("span"); this.vcbInput = el("input") as HTMLInputElement; this.vcbInput.inputMode = "decimal"; this.vcbInput.autocomplete = "off"; this.vcbInput.enterKeyHint = "done";
     // au doigt : clavier complet, car le clavier numérique n'a ni « Entrée » ni « ; » (cotes d'un rectangle : 4;3)
     if (matchMedia("(pointer: coarse)").matches) this.vcbInput.inputMode = "text";
-    this.vcbInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); act.vcb(this.vcbInput.value); } e.stopPropagation(); });
+    this.vcbInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); const v = this.vcbInput.value; this.vcbInput.value = ""; act.vcb(v); this.vcbInput.value = ""; store.getState().set({ vcbValue: "" }); } e.stopPropagation(); });
     this.vcbInput.addEventListener("input", () => store.getState().set({ vcbValue: this.vcbInput.value }));
     this.vcbBox.append(this.vcbLab, this.vcbInput);
     this.xyz = el("div", "xyz") as HTMLDivElement;

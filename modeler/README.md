@@ -35,6 +35,10 @@ Outils `F` et `D` (`src/tools/opening.ts`, `placeOpening` / `removeOpening` dans
 
 Outils `K` et `G` (`src/tools/items.ts`). Éléments autonomes gardés dans `items` (clé `i` du JSON) : leurs faces sont reconstruites à partir de leurs points (`itemBoxes`), et leurs sommets ne sont jamais soudés au reste du dessin. Tests : `test/items.ts`.
 
+## Déplacer (v79)
+
+Outil `M` (`src/tools/move.ts`) : fenêtres, portes, poteaux, garde-corps (et bouts de garde-corps). La nouvelle place est cherchée sur une copie du modèle sans l'élément. Les murs et volumes ne se déplacent pas encore. Tests : `test/move.ts`.
+
 ## Étapes
 1. Scène, navigation, grille — fait
 2. Ligne, Rectangle (et Cercle), faces automatiques, division des faces — fait

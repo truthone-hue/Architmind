@@ -12,13 +12,14 @@ import { LineTool, RectTool, CircleTool } from "./tools/draw";
 import { PushPullTool } from "./tools/pushpull";
 import { WindowTool, DoorTool } from "./tools/opening";
 import { PostTool, RailTool } from "./tools/items";
-import { EraserTool, TapeTool, PaintTool, OrbitTool, PanTool, MoveTool, RotateTool, ScaleTool } from "./tools/misc";
+import { MoveTool } from "./tools/move";
+import { EraserTool, TapeTool, PaintTool, OrbitTool, PanTool, RotateTool, ScaleTool } from "./tools/misc";
 import { UI, fmtArea } from "./ui/ui";
 import { toFile, fromFile, download, pickFile, toOBJ, saveDraft, loadDraft, clearDraft } from "./io/io";
 import { fmt, Units } from "./units";
 import { V3, sub, dot } from "./geometry/vec";
 
-export const VERSION = "0.4.0 (étapes 1 à 4 et 6 ; fenêtres, portes, poteaux et garde-corps prêts à poser)";
+export const VERSION = "0.5.0 (étapes 1 à 4 et 6 ; éléments prêts à poser et à déplacer)";
 
 /** Petite maison de démonstration, construite avec les vrais outils du modeleur. */
 function demo(m: Model) {

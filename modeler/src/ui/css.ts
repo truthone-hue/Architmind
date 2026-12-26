@@ -59,6 +59,7 @@ export const CSS = `
 }
 @container (max-height:860px) and (min-width:601px) and (max-width:1040px){.amod .amod-file{top:58px;left:106px;right:auto}.amod .amod-help{display:none}}
 .amod .amod-file button:last-child span{display:inline}
+@container (max-height:480px) and (min-width:601px){.amod .amod-sw{display:none}.amod[data-tool=paint] .amod-sw{display:grid}.amod[data-tool=paint] .amod-tools button{height:33px}.amod[data-tool=paint] .amod-sw button{height:17px}}
 @media (pointer:coarse){.amod .amod-views button,.amod .amod-file button{min-height:36px;min-width:36px;justify-content:center}}
 @container (max-width:600px){
 /* téléphone : fichier puis vues en haut, outils en grille en bas (à portée de pouce), aucune barre ne se chevauche */
@@ -66,7 +67,7 @@ export const CSS = `
 .amod .amod-file button{flex:1 1 0;height:38px;padding:0;justify-content:center}.amod .amod-file button:last-child svg{display:none}
 .amod .amod-views{top:60px;left:8px;right:8px;max-width:none;padding:3px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),rgba(0,0,0,.25));mask-image:linear-gradient(90deg,#000 calc(100% - 28px),rgba(0,0,0,.25))}
 .amod .amod-views button{height:36px;padding:0 11px}.amod .amod-views button:last-child{margin-right:24px}
-.amod .amod-tools{top:auto;left:8px;right:8px;bottom:62px;max-height:none;padding:4px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;overflow:visible}
+.amod .amod-tools{top:auto;left:8px;right:8px;bottom:62px;max-height:none;padding:4px;display:grid;grid-template-columns:repeat(8,1fr);gap:1px;overflow:visible}
 .amod .amod-tools button{width:auto;height:40px}.amod .amod-tools button i,.amod .amod-tools .sep,.amod .amod-tools button:disabled{display:none}
 .amod .amod-sw{display:none;grid-column:1/-1;grid-row:3;grid-template-columns:repeat(8,1fr);gap:5px;padding:5px 3px 3px}
 .amod[data-tool=paint] .amod-sw{display:grid}.amod .amod-sw button{width:auto!important;height:30px!important;border-radius:8px}

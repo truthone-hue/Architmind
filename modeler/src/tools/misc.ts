@@ -52,6 +52,5 @@ export class PaintTool extends BaseTool {
 export class OrbitTool extends BaseTool { id = "orbit"; label = "Orbite"; key = "O"; icon = ICONS.orbit; hint = "Glissez pour tourner autour du modèle (ou clic molette avec n'importe quel outil)."; nav = "orbit" as const; }
 export class PanTool extends BaseTool { id = "pan"; label = "Main"; key = "H"; icon = ICONS.pan; hint = "Glissez pour déplacer la vue (ou Maj + clic molette)."; nav = "pan" as const; }
 class Soon extends BaseTool { id = ""; label = ""; key = ""; icon = ""; hint = ""; disabled = "Arrive à l'étape 5"; }
-export class MoveTool extends Soon { id = "move"; label = "Déplacer"; key = "M"; icon = ICONS.move; }
 export class RotateTool extends Soon { id = "rotate"; label = "Rotation"; key = "Q"; icon = ICONS.rotate; }
 export class ScaleTool extends Soon { id = "scale"; label = "Échelle"; key = "S"; icon = ICONS.scale; }

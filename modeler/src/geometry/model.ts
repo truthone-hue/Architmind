@@ -330,14 +330,14 @@ export class Model {
   private openingsIn(f: Face) { return f.g ? [] : [...this.openings.values()].filter(o => this.holdsRing(f, o.ring)); }
   openingHost(id: number): Face | undefined { const o = this.openings.get(id); return o && [...this.faces.values()].find(f => this.holdsRing(f, o.ring)); }
   /** Place d'une fenêtre ou d'une porte autour du point p d'un mur : position ajustée, et ok = elle tient. Texte = raison du refus. */
-  fitOpening(faceId: number, p: V3, k: OpeningKind, w: number, h: number): Fit | string {
+  fitOpening(faceId: number, p: V3, k: OpeningKind, w: number, h: number, exact = false): Fit | string {
     const f = this.faces.get(faceId); if (!f || f.g) return "Touchez un mur.";
     const n = this.normal(f); if (Math.abs(n[2]) > 0.01) return "Une fenêtre ou une porte se pose sur un mur vertical.";
     const [u, v] = planeBasis(n), o = this.p(f.loop[0]), P2 = (r: number[]) => r.map(i => to2(this.p(i), o, u, v)), L = P2(f.loop), H = f.holes.map(P2), [px, py] = to2(p, o, u, v);
     const S = SURROUND, G = 0.02, xs = L.map(q => q[0]), ys = L.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const cl = (t: number, a: number, b: number) => (a > b ? (a + b) / 2 : Math.max(a, Math.min(b, t)));
     // position arrondie à 5 cm depuis le bord gauche du mur
-    const x = cl(x0 + Math.round((px - w / 2 - x0) / 0.05) * 0.05, x0 + S + G, x1 - w - S - G);
+    const x = cl(exact ? px - w / 2 : x0 + Math.round((px - w / 2 - x0) / 0.05) * 0.05, x0 + S + G, x1 - w - S - G);
     let y: number, base = y0;
     if (k === "door") {
       // le sol de la porte : le bord horizontal du mur juste sous le pointeur
@@ -349,7 +349,7 @@ export class Model {
     } else {
       // appui aligné sur les fenêtres voisines, sinon à 1 m du bas du mur quand on en est proche
       const cand = [...this.openingsIn(f).filter(q => q.k === "window").map(q => to2(this.p(q.ring[0]), o, u, v)[1] + S), y0 + 1], want = py - h / 2, near = cand.filter(c => Math.abs(c - want) < 0.3).sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0];
-      y = cl(near ?? y0 + Math.round((want - y0) / 0.05) * 0.05, y0 + S + G, y1 - h - S - G);
+      y = cl(exact ? want : near ?? y0 + Math.round((want - y0) / 0.05) * 0.05, y0 + S + G, y1 - h - S - G);
     }
     const rect = (a: number, b: number, c: number, d: number): [number, number][] => [[a, b], [c, b], [c, d], [a, d]], low = k === "door" ? base : y - S;
     const T = rect(x - S - G + 1e-4, k === "door" ? base + 1e-3 : low - G + 1e-4, x + w + S + G - 1e-4, y + h + S + G - 1e-4);
@@ -358,9 +358,9 @@ export class Model {
     return { face: faceId, k, w, h, sill: y - base, left: x - x0, x, y, ok, outer: at(rect(x - S, low, x + w + S, y + h + S)), inner: at(rect(x, y, x + w, y + h)) };
   }
   /** Pose l'élément : trou net dans le mur, encadrement en relief, embrasure, cadre et vitres (ou panneau de porte). */
-  placeOpening(t: Fit): boolean {
+  placeOpening(t: Fit, id = this.nextId++): boolean {
     const f = this.faces.get(t.face); if (!f || !t.ok) return false;
-    const n = this.normal(f), [u, v] = planeBasis(n), o: V3 = [...this.p(f.loop[0])], id = this.nextId++, { x, y, w, h } = t;
+    const n = this.normal(f), [u, v] = planeBasis(n), o: V3 = [...this.p(f.loop[0])], { x, y, w, h } = t;
     const V = (a: number, b: number, d: number) => this.addVertex(add(o, add(add(mul(u, a), mul(v, b)), mul(n, d)))), move = (P: V3[], d: number) => P.map(q => this.addVertex(add(q, mul(n, d))));
     const O = t.outer.map((q, i) => (t.k === "door" && i < 2 ? this.insertPoint(q) : this.addVertex(q)));
     let seuil: number[] = []; // points déjà présents au pied du mur, sous la porte (cloison dessinée au sol, par exemple)
@@ -384,6 +384,17 @@ export class Model {
     mk(I, win ? C_FRAME : C_DOOR, pan.map(q => [...q.r].reverse())); pan.forEach(q => mk(q.r, q.c));
     this.openings.set(id, { id, k: t.k, w, h, sill: t.sill, ring: O }); this.version++; return true;
   }
+  /** Milieu de la fenêtre ou de la porte, dans le plan du mur. */
+  openingCenter(q: Opening): V3 { const P = q.ring.map(i => this.p(i)); return q.k === "window" ? lerp(P[0], P[2], 0.5) : add(lerp(P[0], P[1], 0.5), [0, 0, SEUIL + q.h / 2]); }
+  /** Déplace une fenêtre ou une porte (place cherchée sur une copie du modèle sans elle) ; garde ses couleurs. */
+  moveOpening(id: number, t: Fit): boolean {
+    if (!this.openings.has(id) || !t.ok) return false; const c = this.openingFaces(id).map(f => f.color); this.removeOpening(id);
+    if (!this.placeOpening(t, id)) throw new Error("place introuvable"); // l'historique remet alors le modèle en l'état
+    const n = this.openingFaces(id); if (n.length === c.length) n.forEach((f, i) => { f.color = c[i]; }); return true;
+  }
+  moveItem(q: Item): boolean { const it = this.items.get(q.id); if (!it || (it.h === q.h && it.p.every((p, i) => dist(p, q.p[i]) < 1e-6))) return false; it.p = q.p.map(p => [...p] as V3); it.h = q.h; this.build(it); this.version++; return true; }
+  /** Vrai si p est au sol ou sur une face horizontale tournée vers le haut. */
+  standsAt(p: V3): boolean { return Math.abs(p[2]) < 1e-6 || [...this.faces.values()].some(f => !f.g && this.normal(f)[2] > 0.99 && this.insideFace(f, p)); }
   /** Retire l'élément et referme le mur. */
   removeOpening(id: number) {
     if (this.items.has(id)) { this.removeItem(id); return; }
@@ -401,9 +412,9 @@ export class Model {
 
   // ---------- poteaux et garde-corps ----------
   /** Poteau au point p (posé sur le sol ou une dalle). h = null : jusqu'à la dalle au-dessus, sinon 2,80 m. */
-  fitPost(p: V3, w: number, h: number | null): Item | string {
-    const r = (x: number) => Math.round(x / 0.05) * 0.05; let x = r(p[0]), y = r(p[1]); const posts = [...this.items.values()].filter(q => q.k === "post");
-    for (const i of [0, 1]) { const c = posts.map(q => q.p[0][i]).filter(t => Math.abs(t - p[i]) < 0.2).sort((a, b) => Math.abs(a - p[i]) - Math.abs(b - p[i]))[0]; if (c !== undefined) i ? (y = c) : (x = c); }
+  fitPost(p: V3, w: number, h: number | null, exact = false): Item | string {
+    const r = (x: number) => (exact ? x : Math.round(x / 0.05) * 0.05); let x = r(p[0]), y = r(p[1]); const posts = [...this.items.values()].filter(q => q.k === "post");
+    if (!exact) for (const i of [0, 1]) { const c = posts.map(q => q.p[0][i]).filter(t => Math.abs(t - p[i]) < 0.2).sort((a, b) => Math.abs(a - p[i]) - Math.abs(b - p[i]))[0]; if (c !== undefined) i ? (y = c) : (x = c); }
     let top = Infinity; for (const f of this.faces.values()) { if (f.g || Math.abs(this.normal(f)[2]) < 0.99) continue; const z = this.p(f.loop[0])[2]; if (z > p[2] + 0.2 && z < top && this.insideFace(f, [x, y, z])) top = z; }
     const H = Math.min(top - p[2], h ?? (top < Infinity ? 12 : 2.8));
     if (posts.some(q => Math.abs(q.p[0][0] - x) < (q.w + w) / 2 - 1e-6 && Math.abs(q.p[0][1] - y) < (q.w + w) / 2 - 1e-6 && q.p[0][2] < p[2] + H - 1e-6 && q.p[0][2] + q.h > p[2] + 1e-6)) return "Il y a déjà un poteau ici.";
