@@ -49,7 +49,7 @@ export const CSS = `
 .amod .amod-box{position:absolute;border:1.5px solid #2f6fdf;background:rgba(47,111,223,.08)}.amod-box.cross{border-style:dashed;border-color:#2f9e44;background:rgba(47,158,68,.08)}
 .amod .amod-mark[hidden],.amod .amod-tip[hidden],.amod .amod-dim[hidden],.amod .amod-box[hidden]{display:none}
 .amod .amod-toast{position:absolute;left:50%;top:58px;transform:translateX(-50%);background:rgba(17,17,17,.9);color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;z-index:5;pointer-events:none}
-@container (min-width:1340px){.amod .amod-file span{display:inline}}
+@container (min-width:1410px){.amod .amod-file span{display:inline}}
 @container (max-width:900px){.amod .amod-file{top:58px;left:78px;right:auto}.amod .amod-help{display:none}}
 @container (max-height:960px){.amod .amod-tools button:disabled{display:none}}
 @container (max-height:860px) and (min-width:601px){
@@ -58,7 +58,7 @@ export const CSS = `
 .amod .amod-tools button{height:38px}.amod .amod-sw{grid-column:1/-1;grid-template-columns:repeat(4,1fr);padding:4px 2px}.amod .amod-sw button{width:auto!important}
 .amod .amod-views{left:106px;max-width:calc(100% - 116px)}.amod .amod-help{left:106px}
 }
-@container (max-height:860px) and (min-width:601px) and (max-width:1090px){.amod .amod-file{top:58px;left:106px;right:auto}.amod .amod-help{display:none}}
+@container (max-height:860px) and (min-width:601px) and (max-width:1140px){.amod .amod-file{top:58px;left:106px;right:auto}.amod .amod-help{display:none}}
 .amod .amod-file button:last-child span{display:inline}
 @container (max-height:480px) and (min-width:601px){.amod .amod-tools{grid-template-columns:repeat(3,38px)}.amod .amod-sw{display:none;grid-template-columns:repeat(6,1fr)}.amod[data-tool=paint] .amod-sw{display:grid}.amod .amod-sw button{height:20px!important}.amod .amod-views{left:146px;max-width:calc(100% - 156px)}.amod .amod-file{left:146px!important}}
 @media (pointer:coarse){.amod .amod-views button,.amod .amod-file button{min-height:36px;min-width:36px;justify-content:center}}
@@ -88,6 +88,12 @@ export const CSS = `
 .amod .pbar button.ic{font-size:22px;line-height:1;padding:0 10px}.amod .pbar label{font-size:13px;white-space:nowrap}.amod .pbar select{height:36px;border:1px solid var(--hair,#d9d6d0);border-radius:9px;padding:0 6px;background:var(--card,#fff)}
 .amod .pbody{flex:1;min-height:0;overflow:auto;touch-action:pan-x pan-y;padding:12px}.amod .ppage{width:100%;margin:0 auto}
 .amod .ppage svg{display:block;width:100%;height:auto;box-shadow:0 6px 24px -12px rgba(0,0,0,.4);border-radius:3px}
-@container (max-width:600px){.amod .pbar{flex-direction:column;align-items:stretch;gap:6px}.amod .pact{justify-content:space-between}.amod .pbar select{font-size:16px}.amod .pbody{padding:8px}.amod .amod-file button{min-width:0}}
+.amod .pedit,.amod .popt{display:flex;gap:4px 8px;align-items:center;padding:5px 8px;background:var(--card,#fff);border-bottom:1px solid var(--hair,#e3e0da);flex:none}.amod .pedit[hidden],.amod .popt[hidden]{display:none}
+.amod .pedit{gap:2px;overflow-x:auto;scrollbar-width:none}.amod .popt{flex-wrap:wrap;min-height:46px;box-sizing:border-box;font-size:13px}
+.amod .pedit button,.amod .popt button{flex:none;min-height:36px;min-width:36px;padding:0 11px;white-space:nowrap;font-size:13px}.amod .pedit button:hover,.amod .popt button:hover{background:rgba(0,0,0,.06)}.amod .pedit button.ic{font-size:20px;line-height:1;padding:0 8px}.amod .pedit button:disabled{opacity:.3}
+.amod .pedit button[aria-pressed=true]{background:#2f6fdf;color:#fff}.amod .popt label{white-space:nowrap}.amod .popt select,.amod .popt input{height:34px;border:1px solid var(--hair,#d9d6d0);border-radius:9px;padding:0 6px;background:var(--card,#fff);color:inherit;font:inherit;font-size:16px;width:auto}.amod .popt input{width:130px}.amod .popt input.n{width:58px;text-align:right}
+.amod .pnames{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}.amod .pnames button{border:1px solid var(--hair,#d9d6d0)}.amod .pmsg{color:#555;line-height:1.3}
+@container (max-width:600px){.amod .pbar{flex-direction:column;align-items:stretch;gap:6px}.amod .pact{justify-content:space-between}.amod .pbar select{font-size:16px}.amod .pbody{padding:8px}.amod .pedit{justify-content:space-between;gap:0}.amod .pedit button{padding:0 8px}.amod .pedit button.ic{padding:0 4px;min-width:32px}.amod .popt{min-height:86px;align-content:flex-start}.amod .amod-file button{min-width:0}}
+@container (max-width:340px){.amod .pedit button{padding:0 5px}.amod .pedit button.ic{padding:0 2px;min-width:28px}}
 @media (prefers-reduced-motion:reduce){.amod *{transition:none!important}}
 `;

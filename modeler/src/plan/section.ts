@@ -1,11 +1,14 @@
 // Du modèle 3D aux plans : coupe horizontale de chaque niveau (murs, ouvertures, poteaux, garde-corps, terrasses).
-import { Model, Opening } from "../geometry/model";
+import { Model, Opening, Item } from "../geometry/model";
 import { V3, planeBasis, inPoly } from "../geometry/vec";
+import { regions, inRegion, Region } from "./rooms";
+import { wallRect } from "./edit";
 
 export type P2 = [number, number];
 export interface Loop { p: P2[]; closed: boolean; /** plein : poteau, cloison ou mur dessiné avec sa vraie épaisseur */ solid: boolean; outer: boolean; area: number; inner: P2[] }
 export interface PlanOpening { k: "window" | "door"; c: P2; n: P2; u: P2; w: number; h: number; sill: number }
-export interface Level { z: number; name: string; loops: Loop[]; openings: PlanOpening[]; posts: { c: P2; w: number }[]; rails: [P2, P2][]; below: P2[][]; above: P2[][]; terraces: { p: P2[]; area: number }[]; net: number; gross: number }
+export interface Room extends Region { name: string; id?: number }
+export interface Level { z: number; name: string; /** hauteur des cloisons */ height: number; walls: Item[]; rooms: Room[]; loops: Loop[]; openings: PlanOpening[]; posts: { c: P2; w: number }[]; rails: [P2, P2][]; below: P2[][]; above: P2[][]; terraces: { p: P2[]; area: number }[]; net: number; gross: number }
 interface Seg { a: P2; b: P2 }
 
 export const CUT = 1.2;
@@ -66,9 +69,14 @@ export function levels(m: Model, wall = 0.2): Level[] {
     const openings = [...m.openings.values()].filter(o => { const s = span(o).mid; return s >= z && s < top; }).map(o => { const n = m.normal(m.openingHost(o.id)!), c: V3 = m.openingCenter(o), u = planeBasis(n)[0]; return { k: o.k, c: [c[0], c[1]] as P2, n: [n[0], n[1]] as P2, u: [u[0], u[1]] as P2, w: o.w, h: o.h, sill: c[2] - o.h / 2 - z }; });
     const its = [...m.items.values()].filter(q => q.p[0][2] > z - 0.3 && q.p[0][2] < Math.min(top - 0.3, z + 2));
     const terraces = i ? flat.filter(f => f.up && Math.abs(f.z - z) < 0.05 && f.area > 1 && !inRoom(inside(f.p))).map(f => ({ p: f.p, area: f.area })) : [];
-    return { z, name: i ? "Étage " + i : "Rez-de-chaussée", loops, openings, terraces,
+    const mine = [...m.items.values()].filter(q => Math.abs(q.p[0][2] - z) < 0.3), walls = mine.filter(q => q.k === "wall"), tags = mine.filter(q => q.k === "room");
+    // hauteur : jusqu'au niveau suivant, sinon jusqu'au toit au-dessus du niveau
+    const roof = flat.filter(f => f.z > z + 1.8 && room.some(l => inPoly(inside(l.p), f.p) || inPoly(inside(f.p), l.p))).map(f => f.z), height = Math.min(top, ...roof) - z, H = Number.isFinite(height) ? height : 2.8;
+    const reg = regions(room.map(l => l.inner), [...holes.map(l => l.inner), ...loops.filter(l => l.solid).map(l => l.p), ...walls.map(wallRect)]); let k = 0;
+    const rooms: Room[] = reg.map(r => { const t = tags.find(q => inRegion(r, [q.p[0][0], q.p[0][1]])); return { ...r, name: (t?.name && String(t.name).slice(0, 28)) || (reg.length > 1 ? "Pièce " + ++k : ""), id: t?.id }; });
+    return { z, height: H, walls, rooms, name: i ? "Étage " + i : "Rez-de-chaussée", loops, openings, terraces,
       posts: its.filter(q => q.k === "post").map(q => ({ c: [q.p[0][0], q.p[0][1]] as P2, w: q.w })), rails: its.filter(q => q.k === "rail").map(q => q.p.map(p => [p[0], p[1]]) as [P2, P2]),
       below: flat.filter(f => f.up && f.z <= C && (i > 0 || f.z > z0 + 1e-3)).map(f => f.p), above: flat.filter(f => f.up && f.z > C).map(f => f.p),
-      net: room.reduce((s, l) => s + Math.max(0, area2(l.inner)), 0) + holes.reduce((s, l) => s + area2(l.inner), 0), gross: room.reduce((s, l) => s + l.area, 0) + holes.reduce((s, l) => s + l.area, 0) };
+      net: rooms.reduce((s, r) => s + r.area, 0), gross: room.reduce((s, l) => s + l.area, 0) + holes.reduce((s, l) => s + l.area, 0) };
   });
 }

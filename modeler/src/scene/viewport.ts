@@ -25,7 +25,7 @@ export class Viewport {
   constructor(public host: HTMLElement, public store: Store) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: false });
     this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.localClippingEnabled = true; this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace; this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.domElement.className = "amod-canvas"; host.appendChild(this.renderer.domElement);
     this.scene.background = new THREE.Color(0xeef1f4); this.scene.fog = new THREE.Fog(0xeef1f4, 180, 520);

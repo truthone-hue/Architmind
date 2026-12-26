@@ -1,0 +1,30 @@
+import { Model, Item } from "../src/geometry/model";
+import { V3, inPoly } from "../src/geometry/vec";
+import { inRegion, regions } from "../src/plan/rooms";
+import { levels, P2 } from "../src/plan/section";
+import { wallRect, fitWall, fitDoor, pick, setSide, sides, roomName } from "../src/plan/edit";
+import { sheets, toSVG } from "../src/plan/sheet";
+import { toPDF } from "../src/plan/pdf";
+const ok = (c: boolean, t: string) => { console.log((c ? "OK   " : "ÉCHEC") + " " + t); if (!c) process.exitCode = 1; };
+const near = (a: number, b: number) => Math.abs(a - b) < 2e-3;
+const vol = (r: P2[], h = 3) => { const m = new Model(), p = r.map(q => [q[0], q[1], 0] as V3); p.forEach((q, i) => m.drawSegment(q, p[(i + 1) % p.length])); m.pushPull([...m.faces.keys()][0], h); return m; };
+const R = (x: number, y: number): P2[] => [[0, 0], [x, 0], [x, y], [0, y]], L = (m: Model) => levels(m, 0.2)[0];
+const cl = (m: Model, a: P2, b: P2, tol = 0.5) => { const q = fitWall(L(m), a, b, tol, 0.2); if (typeof q === "string") return q; m.placeItem(q); return [...m.items.values()].pop()!; };
+const door = (m: Model, c: P2, w = 0.8) => { const h = pick(L(m), c, 0.3); if (!h) return "rien"; const q = fitDoor(L(m), h, w, 0.2); return typeof q === "string" ? q : m.setItem(q); };
+const S = (m: Model) => L(m).rooms.map(r => +r.area.toFixed(2)).sort((a, b) => a - b).join(" ");
+{ const m = vol(R(10, 8)); ok(S(m) === "72.96", "une seule pièce au départ"); const q = cl(m, [4.33, 0.6], [4.2, 7.5]) as Item; const s = sides(L(m), q); ok(typeof q !== "string" && near(s[0].d * 20, Math.round(s[0].d * 20)) && q.p[0][0] === q.p[1][0], "cloison redressée, distance ronde au mur : " + s[0].d.toFixed(3));
+  ok(L(m).rooms.length === 2 && near(L(m).net, 72.96 - 0.1 * 7.6), "2 pièces, cloison déduite : " + S(m)); const t = setSide(L(m), q, 3.2) as Item; m.setItem(t); ok(near(sides(L(m), t)[0].d, 3.2) && near(L(m).rooms.map(r => r.area).sort((a, b) => a - b)[0], 3.2 * 7.6), "distance exacte 3,20 m : pièce de 24,32 m²"); ok(typeof setSide(L(m), t, 30) === "string", "refus : distance trop grande");
+  const h = cl(m, [4, 4.02], [9.5, 3.9]) as Item; ok(typeof h !== "string" && L(m).rooms.length === 3, "cloison en T : 3 pièces " + S(m)); ok(typeof cl(m, [4, 4], [9, 4]) === "string", "refus : deux fois la même cloison"); ok(typeof cl(m, [12, 1], [12, 5]) === "string", "refus : hors de la maison");
+  ok(door(m, [3.5, 2]) === true && door(m, [6, 4.1]) === true, "deux portes"); const net = L(m).net; ok(L(m).rooms.length === 3 && near(net, 72.96 - 0.76 - 0.1 * 6.3), "les portes ne mélangent pas les pièces"); ok(door(m, [3.5, 4]) !== true, "refus : porte là où une autre cloison arrive"); ok(door(m, [3.5, 2.1]) === true && [...m.items.values()].filter(q => q.k === "wall").flatMap(q => q.doors || []).length === 2, "toucher une porte : change le sens, sans en ajouter");
+  const before = m.faces.size, j = JSON.stringify(m.toJSON()), m2 = new Model(); m2.load(JSON.parse(j)); ok(JSON.stringify(m2.toJSON()) === j && m2.faces.size === before, "enregistrer puis rouvrir : identique");
+  for (const n of ["Chambre", "Chambre", "Salon"]) { const r = L(m).rooms.find(r => !r.id)!; m.placeItem({ id: 0, k: "room", p: [[r.at[0], r.at[1], 0]], w: 0, h: 0, name: roomName(m, n) }); } ok(L(m).rooms.map(r => r.name).sort().join() === "Chambre,Chambre 2,Salon", "noms des pièces, sans doublon");
+  const sh = sheets(m, 0.2, "x"), txt = sh.flatMap(s => s.prims.flatMap(p => (p.t === "text" ? [p.s] : []))); ok(sh.length === 3 && ["Chambre 2", "24,32 m²", "3,20 × 7,60", "Porte intérieure"].every(t => txt.includes(t)), "plan, tableau des pièces et portes"); ok(!sh.map(toSVG).join().includes("NaN") && !Buffer.from(toPDF(sh, "x")).toString("latin1").includes("NaN"), "SVG et PDF sans erreur");
+  const w = [...m.faces.values()].find(f => !f.g && m.normal(f)[1] > 0.99)!; ok(m.pushPull(w.id, 1) && L(m).rooms.length === 3 && near(L(m).gross, 90), "tirer un mur de 1 m : la cloison suit, toujours 3 pièces"); }
+{ const m = vol([[0,0],[10,0],[10,4],[6,4],[6,9],[0,9]]); cl(m, [0.5, 4.1], [5.8, 4.1]); ok(L(m).rooms.length === 2 && near(L(m).net, 9.6 * 3.6 + 5.6 * 5 - 0.56) , "maison en L coupée en deux : " + S(m)); }
+{ const a = Math.PI / 6, q = (x: number, y: number): P2 => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)], m = vol([q(0, 0), q(8, 0), q(8, 5), q(0, 5)]); const w = cl(m, q(3, 0.5), q(3.1, 4.6)); ok(typeof w !== "string" && L(m).rooms.length === 2 && near(L(m).net, 7.6 * 4.6 - 0.46), "maison tournée de 30° : " + S(m)); }
+{ let s = 5, bad = 0, n = 0, worst = 0; const r = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648; for (let i = 0; i < 40; i++) { const X = 6 + r() * 10, Y = 6 + r() * 8, m = vol(R(+X.toFixed(2), +Y.toFixed(2))); for (let k = 0; k < 7; k++) { const v = r() < 0.5, c = r(); if (typeof cl(m, v ? [c * X, 0.3] : [0.3, c * Y], v ? [c * X, Y * (r() < 0.5 ? 0.5 : 0.95)] : [X * 0.95, c * Y]) !== "string") n++; }
+    // contrôle indépendant : points au hasard, libres si dans la maison et hors de toute cloison
+    const l = L(m), W = l.walls.map(wallRect), N = 6000; let g = 0, miss = 0, twice = 0; for (let k = 0; k < N; k++) { const p: P2 = [0.2 + r() * (X - 0.4), 0.2 + r() * (Y - 0.4)], free = !W.some(w => inPoly(p, w)), c = l.rooms.filter(q => inRegion(q, p)).length; if (free) g++; if (c > 1 || (c && !free)) twice++; if (free && !c) miss++; }
+    const all = regions([l.loops[0].inner], W, 0), small = all.filter(q => q.area < 0.3).reduce((t, q) => t + q.area, 0); if (Math.abs(all.reduce((t, q) => t + q.area, 0) - small - l.net) > 1e-6) bad++; miss = Math.max(0, miss - Math.round((small / ((X - 0.4) * (Y - 0.4))) * N * 1.3));
+    const A = (X - 0.4) * (Y - 0.4), e = Math.abs((g / N) * A - l.net - small) / A; worst = Math.max(worst, e); if (twice || miss / N > 0.01 || e > 0.025) { bad++; console.log("   maison", i, { twice, miss, e: +e.toFixed(4) }); } }
+  ok(!bad, `40 maisons au hasard, ${n} cloisons : surfaces cohérentes (${bad} erreur, écart max ${(worst * 100).toFixed(1)} %)`); }

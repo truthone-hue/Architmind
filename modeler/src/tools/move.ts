@@ -29,6 +29,7 @@ export class MoveTool extends BaseTool {
   onPointerDown(e: ToolEvent) {
     if (e.button !== 0) return; const m = this.c.model, ray = this.c.vp.rayAt(e.x, e.y), hit = this.c.view.pickFace(ray), id = hit && m.faces.get(hit.face)?.g; this.last = null;
     if (!hit || !id) { this.c.select([], []); this.msg("Touchez une fenêtre, une porte, un poteau ou un garde-corps, puis faites-le glisser."); return; }
+    if (m.items.get(id)?.k === "wall") { this.msg("Une cloison se règle dans le bouton Plan, en haut."); return; }
     let p: V3 = [hit.point.x, hit.point.y, hit.point.z]; const host = m.openings.has(id) ? m.openingHost(id) : undefined;
     if (host) p = this.onPlane(e, m.p(host.loop[0]), m.normal(host)) || p;
     this.g = this.grab(id, p, e.x, e.y); this.c.select(m.openingFaces(id).map(f => f.id), []);

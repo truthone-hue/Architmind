@@ -1,13 +1,15 @@
 // Mise en page A4 paysage (en mm) : mêmes traits pour l'écran (SVG) et pour le PDF.
 import type { Model } from "../geometry/model";
 import { Level, P2, levels, inside } from "./section";
+import { wallRect } from "./edit";
 
 export type Prim =
   | { t: "poly"; p: P2[]; close?: boolean; fill?: string; stroke?: string; w?: number; dash?: [number, number] }
   | { t: "text"; x: number; y: number; s: string; size: number; a?: number; al?: "s" | "m" | "e"; bold?: boolean; c?: string }
   | { t: "img"; x: number; y: number; w: number; h: number; jpg: Jpg };
 export interface Jpg { bytes: Uint8Array; w: number; h: number; url: string }
-export interface Sheet { title: string; prims: Prim[]; scale?: number }
+/** ox, oy, k : du modèle (m) vers la page (mm). */
+export interface Sheet { title: string; prims: Prim[]; scale?: number; level?: Level; ox?: number; oy?: number; k?: number }
 export const W = 297, H = 210;
 const INK = "#16181b", GREY = "#8a9099", DIM = "#3b5b8c", SCALES = [20, 25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000, 2000];
 export const num = (v: number, d = 2) => v.toFixed(d).replace(".", ",");
@@ -33,8 +35,15 @@ function planSheet(L: Level, date: string, page: string, wall: number): Sheet {
   for (const t of L.terraces) poly(t.p, { close: true, fill: "#f3f1ec", stroke: GREY, w: 0.18 });
   // murs : contour extérieur rempli, puis intérieur évidé
   const room = L.loops.filter(l => l.closed && !l.solid && l.area > 0), courts = L.loops.filter(l => l.closed && l.area < 0);
-  for (const l of room) { poly(l.p, { close: true, fill: "#4a4e55", stroke: INK, w: 0.3 }); poly(l.inner, { close: true, fill: "#ffffff", stroke: INK, w: 0.3 }); }
-  for (const l of courts) { poly(l.inner, { close: true, fill: "#4a4e55", stroke: INK, w: 0.3 }); poly(l.p, { close: true, fill: "#ffffff", stroke: INK, w: 0.3 }); }
+  for (const l of room) poly(l.inner, { close: true, fill: "#ffffff" });
+  // cloisons d'abord : les murs extérieurs passent par-dessus leurs bouts
+  for (const q of L.walls) poly(wallRect(q), { close: true, fill: "#7c828b", stroke: INK, w: 0.18 });
+  for (const q of L.walls) poly(wallRect(q), { close: true, fill: "#7c828b" });
+  for (const q of L.walls) { const a: P2 = [q.p[0][0], q.p[0][1]], l = Math.hypot(q.p[1][0] - a[0], q.p[1][1] - a[1]), u: P2 = [(q.p[1][0] - a[0]) / l, (q.p[1][1] - a[1]) / l], n: P2 = [-u[1], u[0]], s = q.w / 2;
+    for (const d of q.doors || []) { const A = mv(a, u, d.t - d.w / 2), B = mv(a, u, d.t + d.w / 2), [h, dir] = d.r ? [B, [-u[0], -u[1]] as P2] : [A, u], o: P2 = [n[0] * d.s, n[1] * d.s], H = mv(h, o, s);
+      poly([mv(A, n, s + 0.012), mv(B, n, s + 0.012), mv(B, n, -s - 0.012), mv(A, n, -s - 0.012)], { close: true, fill: "#ffffff" }); for (const e of [A, B]) poly([mv(e, n, s), mv(e, n, -s)], { stroke: INK, w: 0.25 });
+      poly([H, mv(H, o, d.w)], { stroke: INK, w: 0.3 }); poly(Array.from({ length: 17 }, (_, i) => { const t = (i / 16) * (Math.PI / 2); return mv(mv(H, o, Math.cos(t) * d.w), dir, Math.sin(t) * d.w); }), { stroke: GREY, w: 0.15 }); } }
+  for (const l of [...room, ...courts]) { l.p.forEach((a, i) => { const j = (i + 1) % l.p.length; poly([a, l.p[j], l.inner[j], l.inner[i]], { close: true, fill: "#4a4e55", stroke: "#4a4e55", w: 0.1 }); }); poly(l.p, { close: true, stroke: INK, w: 0.3 }); poly(l.inner, { close: true, stroke: INK, w: 0.3 }); }
   // ce qui est au-dessus de la coupe, en pointillés : chaque bord une seule fois, sauf le long des murs
   const onWall = (q: P2) => L.loops.some(l => l.p.some((a, i) => { const b = l.p[(i + 1) % l.p.length], vx = b[0] - a[0], vy = b[1] - a[1], t = Math.max(0, Math.min(1, ((q[0] - a[0]) * vx + (q[1] - a[1]) * vy) / (vx * vx + vy * vy || 1))); return Math.hypot(a[0] + vx * t - q[0], a[1] + vy * t - q[1]) < 0.02; })), seen = new Set<string>();
   for (const p of L.above) p.forEach((a, i) => { const b = p[(i + 1) % p.length], key = [a, b].map(q => q.map(v => v.toFixed(3)).join()).sort().join("|"); if (seen.has(key)) return; seen.add(key); if ([0.1, 0.5, 0.9].every(t => onWall([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]))) return; poly([a, b], { stroke: GREY, w: 0.18, dash: [2, 1.2] }); });
@@ -65,28 +74,42 @@ function planSheet(L: Level, date: string, page: string, wall: number): Sheet {
   for (const s of sides) { const v = uniq(s.v); if (v.length < 2) continue; const tot = [v[0], v[v.length - 1]], rows = v.length > 2 ? [v, tot] : [tot];
     rows.forEach((r, i) => { const e = 9 + i * 7; if (s.n[1]) { const y = s.n[1] < 0 ? py1 + e : py0 - e + 2; dimLine([ox + r[0] * k, y], [ox + r[r.length - 1] * k, y], [0, 1], r, r[0]); } else { const x = s.n[0] < 0 ? px0 - e + 2 : px1 + e; dimLine([x, oy - r[0] * k], [x, oy - r[r.length - 1] * k], [1, 0], r, r[0]); } }); }
   for (const [a, b, n] of free) { const A = T(a), B = T(b), m: P2 = [n[0], -n[1]], len = Math.hypot(b[0] - a[0], b[1] - a[1]); dimLine(mv(A, m, 6), mv(B, m, 6), m, [0, len], 0); }
-  const main = [...room].sort((a, b) => b.area - a.area)[0];
-  if (main) { const c = inside(main.inner, [...courts, ...L.loops.filter(l => l.solid)].map(l => l.p)), [x, y] = T(c), hw = textW(`Surface intérieure : ${num(L.net)} m²`, 2.8) / 2 + 1.5; out.push({ t: "poly", p: [[x - hw, y - 5], [x + hw, y - 5], [x + hw, y + 4.6], [x - hw, y + 4.6]], close: true, fill: "#ffffff" }, { t: "text", x, y: y - 1, s: L.name, size: 3.6, bold: true, al: "m", c: INK }, { t: "text", x, y: y + 3.4, s: `Surface intérieure : ${num(L.net)} m²`, size: 2.8, al: "m", c: INK }); }
+  // nom, surface et dimensions de chaque pièce ; écriture réduite ou tournée si la pièce est étroite
+  for (const q of L.rooms) {
+    const [x, y] = T(q.at), bw = q.box[2] - q.box[0], bh = q.box[3] - q.box[1], rect = Math.abs(bw * bh - q.area) < 0.01 * q.area + 0.02, one = L.rooms.length === 1 && !q.name;
+    const txt: [string, number, boolean][] = [[one ? L.name : q.name, 3.4, true], [(one ? "Surface intérieure : " : "") + num(q.area) + " m²", 2.7, false], ...(rect && !one ? [[`${num(bw)} × ${num(bh)}`, 2.3, false] as [string, number, boolean]] : [])];
+    const wide = Math.max(...txt.map(t => textW(t[0], t[1], t[2]))), W1 = (rect ? bw : Math.min(bw, q.r * 3)) * k - 2, H1 = (rect ? bh : Math.min(bh, q.r * 3)) * k - 2, turn = wide > W1 && H1 > W1, z = Math.max(0.45, Math.min(1, (turn ? H1 : W1) / wide, (turn ? W1 : H1) / 10.5));
+    const hw = (wide / 2 + 0.8) * z, box: P2[] = [[-hw, -4.6 * z], [hw, -4.6 * z], [hw, (txt.length > 2 ? 6.9 : 3.8) * z], [-hw, (txt.length > 2 ? 6.9 : 3.8) * z]], R = (a: number, b: number): P2 => (turn ? [x + b, y - a] : [x + a, y + b]);
+    out.push({ t: "poly", p: box.map(b => R(...b)), close: true, fill: "#ffffff" }); [-1.2, 2.6, 5.9].forEach((dy, i) => { const t = txt[i]; if (!t) return; const [a, b] = R(0, dy * z); out.push({ t: "text", x: a, y: b, s: t[0], size: t[1] * z, bold: t[2], a: turn ? -90 : 0, al: "m", c: INK }); });
+  }
   for (const t of L.terraces) { const c = inside(t.p); label(c, `Terrasse / toit : ${num(t.area)} m²`, 2.8); }
   // échelle graphique
   const unit = [0.5, 1, 2, 5, 10, 20, 50].find(q => q * k * 4 >= 32) ?? 100, bx = 14, by = H - 30; for (let i = 0; i < 4; i++) out.push({ t: "poly", p: [[bx + i * unit * k, by], [bx + (i + 1) * unit * k, by], [bx + (i + 1) * unit * k, by + 1.4], [bx + i * unit * k, by + 1.4]], close: true, fill: i % 2 ? "#ffffff" : INK, stroke: INK, w: 0.15 });
   for (const i of [0, 2, 4]) out.push({ t: "text", x: bx + i * unit * k, y: by - 1, s: num(i * unit, unit < 1 && i ? 0 : 0) + (i === 4 ? " m" : ""), size: 2.2, al: "m", c: INK });
   frame(out, `Plan · ${L.name}`, `Échelle 1:${sc} sur A4 · niveau ${L.z >= 0 ? "+" : ""}${num(L.z)} m · murs dessinés à ${num(wall)} m d'épaisseur`, date, page);
-  return { title: L.name, prims: out, scale: sc };
+  return { title: L.name, prims: out, scale: sc, level: L, ox, oy, k };
+}
+/** Dernière page : la liste des pièces, sur trois colonnes. */
+function roomSheet(Ls: Level[], date: string, page: string): Sheet {
+  const out: Prim[] = []; let col = 0, y = 22; const X = () => 14 + col * 92, step = (h: number) => { y += h; if (y > H - 34) { col++; y = 22; } };
+  for (const l of Ls) { if (y > H - 50) { col++; y = 22; } if (col > 2) break; out.push({ t: "text", x: X(), y, s: l.name, size: 3.8, bold: true, c: INK }); step(6.4);
+    for (const q of [...l.rooms, null]) { if (col > 2) break; const s = q ? [q.name || l.name, num(q.area) + " m²"] : ["Total", num(l.net) + " m²"]; out.push({ t: "text", x: X(), y, s: s[0], size: 2.9, bold: !q, c: INK }, { t: "text", x: X() + 82, y, s: s[1], size: 2.9, al: "e", bold: !q, c: INK }, { t: "poly", p: [[X(), y + 1.8], [X() + 82, y + 1.8]], stroke: "#d5d8dc", w: 0.12 }); step(5.6); } step(5); }
+  frame(out, "Surfaces des pièces", "Surfaces au sol entre les murs et les cloisons", date, page); return { title: "Pièces", prims: out };
 }
 export function sheets(m: Model, wall: number, date: string, view?: Jpg): Sheet[] {
-  const Ls = levels(m, wall).filter(l => l.loops.length); if (!Ls.length) return []; const n = Ls.length + 1, out: Prim[] = [];
+  const Ls = levels(m, wall).filter(l => l.loops.length); if (!Ls.length) return []; const parts = Ls.some(l => l.rooms.length > 1 || l.rooms.some(q => q.name)), n = Ls.length + (parts ? 2 : 1), out: Prim[] = [];
   // première page : vue 3D et tableaux
   if (view) { const r = Math.min(168 / view.w, 150 / view.h), w = view.w * r, h = view.h * r; out.push({ t: "img", x: 14 + (168 - w) / 2, y: 20 + (150 - h) / 2, w, h, jpg: view }); }
   let y = 22; const row = (c: [string, number, ("s" | "e")?][], bold = false) => { c.forEach(([s, x, al]) => out.push({ t: "text", x, y, s, size: 2.9, al: al || "s", bold, c: INK })); out.push({ t: "poly", p: [[190, y + 1.8], [W - 12, y + 1.8]], stroke: "#d5d8dc", w: 0.12 }); y += 5.6; }, head = (s: string) => { out.push({ t: "text", x: 190, y, s, size: 3.8, bold: true, c: INK }); y += 6.4; };
   head("Surfaces"); row([["Niveau", 190], ["Intérieure", 252, "e"], ["Avec murs", W - 12, "e"]], true); for (const l of Ls) row([[l.name, 190], [num(l.net) + " m²", 252, "e"], [num(l.gross) + " m²", W - 12, "e"]]);
   if (Ls.length > 1) row([["Total", 190], [num(Ls.reduce((s, l) => s + l.net, 0)) + " m²", 252, "e"], [num(Ls.reduce((s, l) => s + l.gross, 0)) + " m²", W - 12, "e"]], true);
   const cnt = new Map<string, number>(); for (const o of m.openings.values()) { const q = `${o.k === "door" ? "Porte" : "Fenêtre"}|${num(o.w)} × ${num(o.h)} m`; cnt.set(q, (cnt.get(q) || 0) + 1); }
+  for (const q of m.items.values()) for (const d of q.doors || []) { const t = `Porte intérieure|${num(d.w)} × ${num(d.h)} m`; cnt.set(t, (cnt.get(t) || 0) + 1); }
   if (cnt.size) { y += 5; head("Fenêtres et portes"); row([["Type", 190], ["Largeur × hauteur", 262, "e"], ["Nombre", W - 12, "e"]], true); const R = [...cnt].sort(); for (const [q, c] of R.slice(0, 16)) row([[q.split("|")[0], 190], [q.split("|")[1], 262, "e"], [String(c), W - 12, "e"]]); if (R.length > 16) row([[`et ${R.length - 16} autres tailles`, 190]]); }
   const posts = [...m.items.values()].filter(q => q.k === "post").length, rail = [...m.items.values()].filter(q => q.k === "rail").reduce((s, q) => s + Math.hypot(q.p[1][0] - q.p[0][0], q.p[1][1] - q.p[0][1]), 0);
   if (posts || rail) { y += 5; head("Autres éléments"); if (posts) row([["Poteaux", 190], [String(posts), W - 12, "e"]]); if (rail) row([["Garde-corps", 190], [num(rail) + " m", W - 12, "e"]]); }
-  frame(out, "Projet · vue d'ensemble", "Surfaces calculées avec des murs de " + num(wall) + " m, cloisons non déduites", date, `1/${n}`);
-  return [{ title: "Vue d'ensemble", prims: out }, ...Ls.map((l, i) => planSheet(l, date, `${i + 2}/${n}`, wall))];
+  frame(out, "Projet · vue d'ensemble", "Surfaces calculées avec des murs de " + num(wall) + " m, cloisons déduites", date, `1/${n}`);
+  return [{ title: "Vue d'ensemble", prims: out }, ...Ls.map((l, i) => planSheet(l, date, `${i + 2}/${n}`, wall)), ...(parts ? [roomSheet(Ls, date, `${n}/${n}`)] : [])];
 }
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 export function toSVG(s: Sheet): string {

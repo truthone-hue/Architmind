@@ -47,6 +47,10 @@ Outil `M` (`src/tools/move.ts`) : fenêtres, portes, poteaux, garde-corps (et bo
 
 `src/plan` : `section.ts` coupe le modèle à 1,20 m au-dessus de chaque niveau ; `sheet.ts` met en page (A4 paysage, mm) ; `pdf.ts` écrit le PDF sans bibliothèque ; `panel.ts` est la fenêtre. Le modèle n'a pas d'épaisseur de mur : elle est choisie dans la fenêtre et dessinée vers l'intérieur. Tests : `test/plan.ts`.
 
+## Cloisons et pièces (v82)
+
+Éléments `wall` (cloison, avec ses portes `doors`) et `room` (nom d'une pièce) dans `items`. `src/plan/rooms.ts` calcule les pièces et leurs surfaces ; `edit.ts` contient les règles de pose (calage à 5 cm, bouts prolongés) ; `draw.ts` gère le doigt et la souris sur le plan. Vue « Intérieur » : `ModelView.setCut`. Tests : `test/rooms.ts`.
+
 ## Étapes
 1. Scène, navigation, grille — fait
 2. Ligne, Rectangle (et Cercle), faces automatiques, division des faces — fait

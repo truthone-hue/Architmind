@@ -18,9 +18,11 @@ import { UI, fmtArea } from "./ui/ui";
 import { toFile, fromFile, download, pickFile, toOBJ, saveDraft, loadDraft, clearDraft } from "./io/io";
 import { fmt, Units } from "./units";
 import { openPlan, toJpg } from "./plan/panel";
-import { V3, sub, dot } from "./geometry/vec";
+import { levels } from "./plan/section";
+import { wallRect } from "./plan/edit";
+import { V3, sub, dot, inPoly } from "./geometry/vec";
 
-export const VERSION = "0.7.0 (étapes 1 à 4 et 6 ; éléments à poser et à déplacer, matériaux, plan 2D et PDF)";
+export const VERSION = "0.8.0 (étapes 1 à 4 et 6 ; éléments, matériaux, plan 2D et PDF, cloisons et pièces)";
 
 /** Petite maison de démonstration, construite avec les vrais outils du modeleur. */
 function demo(m: Model) {
@@ -52,9 +54,14 @@ export function mountModeler(host: HTMLElement, opts: MountOptions = {}) {
   vp.content.add(view.group); vp.bbox = () => view.bounds();
   vp.pickPoint = (x, y) => view.pickFace(vp.rayAt(x, y))?.point || null;
   vp.onChange = () => ov.update();
-  let saveT = 0;
+  let saveT = 0, inside = -1;
+  /** Vue « Intérieur » : coupe le niveau choisi à 2,20 m (ou sous son plafond). i = -1 : maison entière. */
+  const showInside = (i: number) => {
+    const Ls = i < 0 ? [] : levels(model, 0.2).filter(l => l.loops.some(q => q.outer && q.closed)), L = Ls[i]; inside = L ? i : -1;
+    view.setCut(L ? L.z + Math.min(2.2, L.height - 0.05) : null, L ? L.walls.map(wallRect) : [], L && L.z > 0.1 ? L.loops.filter(q => q.outer && q.closed && !q.solid).map(q => ({ p: q.p, holes: L.loops.filter(h => !h.outer && h.closed && !h.solid && inPoly(h.p[0], q.p)).map(h => h.p) })) : [], L ? L.z : 0); ui.setInterior(L ? (Ls.length > 1 ? L.name.replace("Rez-de-chaussée", "RDC") : "Intérieur") : null); vp.requestRender(); return !!L;
+  };
   const refresh = () => {
-    if (view.sync()) { const s = store.getState().selection, ok = (l: number[], M: Map<number, unknown>) => l.filter(i => M.has(i)); const f = ok(s.faces, model.faces), e = ok(s.edges, model.edges); store.getState().set({ selection: { faces: f, edges: e } }); view.setSelection(f, e); }
+    if (view.sync()) { if (inside >= 0) showInside(inside); const s = store.getState().selection, ok = (l: number[], M: Map<number, unknown>) => l.filter(i => M.has(i)); const f = ok(s.faces, model.faces), e = ok(s.edges, model.edges); store.getState().set({ selection: { faces: f, edges: e } }); view.setSelection(f, e); }
     store.getState().set({ canUndo: history.canUndo, canRedo: history.canRedo, undoLabel: history.undoLabel, redoLabel: history.redoLabel, stats: { faces: model.faces.size, edges: model.edges.size } });
     vp.requestRender(); clearTimeout(saveT); saveT = window.setTimeout(() => saveDraft(model), 400);
   };
@@ -65,7 +72,7 @@ export function mountModeler(host: HTMLElement, opts: MountOptions = {}) {
     select: (faces, edges) => { store.getState().set({ selection: { faces, edges } }); view.setSelection(faces, edges); vp.requestRender(); },
     pickEdge: (x, y, tol = 6) => { const s = vp.size(), px = x - s.left, py = y - s.top; let best: number | null = null, bd = tol;
       const hit = view.pickFace(vp.rayAt(x, y)), camPos = vp.camera.position, hd = hit ? hit.point.distanceTo(camPos) : Infinity;
-      for (const [id, [a, b]] of model.edges) { const A = vp.toScreen(model.p(a)), B = vp.toScreen(model.p(b)); if (A[2] > 1 || B[2] > 1) continue;
+      for (const [id, [a, b]] of model.edges) { const A = vp.toScreen(model.p(a)), B = vp.toScreen(model.p(b)); if (A[2] > 1 || B[2] > 1 || (view.cut !== null && Math.min(model.p(a)[2], model.p(b)[2]) > view.cut)) continue;
         const dx = B[0] - A[0], dy = B[1] - A[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((px - A[0]) * dx + (py - A[1]) * dy) / L)) : 0, d = Math.hypot(A[0] + dx * t - px, A[1] + dy * t - py);
         if (d < bd) { const P = model.p(a), Q = model.p(b), mid = new THREE.Vector3(P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t, P[2] + (Q[2] - P[2]) * t); if (mid.distanceTo(camPos) <= hd + 0.05) { bd = d; best = id; } } }
       return best; },
@@ -81,18 +88,20 @@ export function mountModeler(host: HTMLElement, opts: MountOptions = {}) {
     open: async () => { const f = await pickFile(".json,application/json"); if (!f) return; try { const j = fromFile(await f.text()); history.exec("Ouvrir " + f.name, () => { model.load(j); }); vp.applyView("persp"); ui.toast("Modèle ouvert."); } catch (e) { ui.toast(String((e as Error).message || e)); } },
     save: () => { download("architmind-modele.json", toFile(model)); ui.toast("Modèle enregistré."); },
     png: async () => { const b = await vp.snapshot(false); if (b) download("architmind-vue.png", b, "image/png"); },
-    plan: async () => { if (root.querySelector(".amod-plan")) return; active.deactivate(); active.activate(ctx); ctx.select([], []); let v; try { const b = await vp.snapshot(false); if (b) {
+    plan: async () => { if (root.querySelector(".amod-plan")) return; active.deactivate(); active.activate(ctx); ctx.select([], []); const was = inside; if (was >= 0) showInside(-1); let v; try { const b = await vp.snapshot(false); if (b) {
       const s = vp.size(), q = [...model.verts.values()].map(p => vp.toScreen(p)).filter(p => p[2] < 1), X = q.map(p => p[0] / s.w), Y = q.map(p => p[1] / s.h), c = (t: number) => Math.max(0, Math.min(1, t)), r = [c(Math.min(...X) - 0.05), c(Math.min(...Y) - 0.07), c(Math.max(...X) + 0.05), c(Math.max(...Y) + 0.07)];
-      v = await toJpg(b, q.length && r[2] - r[0] > 0.1 && r[3] - r[1] > 0.1 ? r : undefined); } } catch { /* plan sans la vue 3D */ } if (!openPlan(root, model, v, () => root.focus({ preventScroll: true }))) ui.toast("Dessinez d'abord un volume avec des murs."); },
+      v = await toJpg(b, q.length && r[2] - r[0] > 0.1 && r[3] - r[1] > 0.1 ? r : undefined); } } catch { /* plan sans la vue 3D */ } if (was >= 0) showInside(was); if (!openPlan(root, model, v, history, () => root.focus({ preventScroll: true }))) ui.toast("Dessinez d'abord un volume avec des murs."); },
     obj: () => download("architmind-modele.obj", toOBJ(model, view), "text/plain"),
   };
   const ui = new UI(root, store, tools, {
     activate, view: (v) => vp.applyView(v), projection: (p) => vp.setProjection(p), frameAll: () => vp.frameAll(),
+    interior: () => { const was = inside; if (showInside(inside + 1)) { if (was < 0) vp.applyView("iso"); ui.toast("Vue de l'intérieur. Touchez encore le bouton pour la suite."); } else if (was < 0) ui.toast("Dessinez d'abord un volume avec des murs."); },
     undo: () => history.undo(), redo: () => history.redo(), ...io, vcb,
   }, (s) => {
     const f = s.selection.faces, e = s.selection.edges; if (!f.length && !e.length) return `<b>${s.stats.faces}</b> faces · <b>${s.stats.edges}</b> arêtes`;
     const g = f.length && !e.length ? model.faces.get(f[0])?.g : undefined, op = g && f.every(i => model.faces.get(i)?.g === g) ? model.openings.get(g) : undefined;
     const it = g && f.every(i => model.faces.get(i)?.g === g) ? model.items.get(g) : undefined;
+    if (it?.k === "wall") return `<b>Cloison</b><br>Longueur ${fmt(Math.hypot(...sub(it.p[1], it.p[0])), s.units)}<br>Portes : ${it.doors?.length || 0}`;
     if (it) return it.k === "post" ? `<b>Poteau</b><br>${fmt(it.w, s.units)} × ${fmt(it.w, s.units)}<br>Hauteur ${fmt(it.h, s.units)}` : `<b>Garde-corps</b><br>Longueur ${fmt(Math.hypot(...sub(it.p[1], it.p[0])), s.units)}<br>Hauteur ${fmt(it.h, s.units)}`;
     if (op) return `<b>${op.k === "door" ? "Porte" : "Fenêtre"}</b><br>${fmt(op.w, s.units)} × ${fmt(op.h, s.units)}` + (op.k === "window" ? `<br>Allège ${fmt(op.sill, s.units)}` : "");
     const area = f.reduce((t, id) => t + (model.faces.has(id) ? model.area(model.faces.get(id)!) : 0), 0);

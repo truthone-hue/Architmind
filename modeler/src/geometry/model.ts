@@ -7,7 +7,9 @@ export type OpeningKind = "window" | "door";
 /** Élément posé sur un mur. ring : contour du trou dans le mur (bas gauche, bas droite, haut droite, haut gauche). */
 export interface Opening { id: number; k: OpeningKind; w: number; h: number; sill: number; ring: number[] }
 /** Élément autonome : poteau (p = pied) ou garde-corps (p = les deux bouts). c : couleur choisie. */
-export interface Item { id: number; k: "post" | "rail"; p: V3[]; w: number; h: number; c?: string }
+export interface Item { id: number; k: "post" | "rail" | "wall" | "room"; p: V3[]; w: number; h: number; c?: string; name?: string; doors?: Door[] }
+/** Porte dans une cloison : t = milieu (m depuis le premier bout), s = côté où elle s'ouvre, r = bout où sont les gonds. */
+export interface Door { t: number; w: number; h: number; s: 1 | -1; r: 0 | 1 }
 /** Ligne d'un garde-corps le long d'un bord, déjà décalée vers l'intérieur. */
 export interface RailEdge { a: V3; b: V3 }
 export interface Fit { face: number; k: OpeningKind; w: number; h: number; sill: number; left: number; x: number; y: number; ok: boolean; outer: V3[]; inner: V3[] }
@@ -16,7 +18,7 @@ export interface ModelJSON { v: number[][]; e: number[][]; f: { id: number; l: n
 const TOL = 1e-4; // 0,1 mm
 // fenêtres et portes (mètres) : largeur et relief de l'encadrement, retrait du cadre dans le mur, seuil de porte ; couleurs
 const SURROUND = 0.1, RELIEF = 0.04, RETRAIT = 0.12, SEUIL = 0.02;
-const C_SUR = "#fdfcfa", C_FRAME = "#3a3d42", C_GLASS = "#8fb4cc", C_DOOR = "#7a4a2b", C_PANEL = "#8f5a36", C_HANDLE = "#d9d4cb", C_POST = "#dcd7cc";
+const C_SUR = "#fdfcfa", C_FRAME = "#3a3d42", C_GLASS = "#8fb4cc", C_DOOR = "#7a4a2b", C_PANEL = "#8f5a36", C_HANDLE = "#d9d4cb", C_POST = "#dcd7cc", C_WALL = "#f6f3ec";
 // garde-corps : décalage depuis le bord (m) ; PANE = verre transparent (voir view.ts)
 const INSET = 0.06;
 export const PANE = "#a9cfe3";
@@ -268,11 +270,11 @@ export class Model {
     // ce qui est posé sur une dalle monte avec elle ; un garde-corps suit le mur dont il borde le haut
     const stand = n[2] > 0.99 ? [...this.items.values()].filter(q => this.insideFace(f, lerp(q.p[0], q.p[q.p.length - 1], 0.5))) : [], edge: [Item, number][] = [];
     if (Math.abs(n[2]) < 0.01) { const u = planeBasis(n)[0], us = L.map(p => dot(p, u)), u0 = Math.min(...us) - 0.1, u1 = Math.max(...us) + 0.1;
-      for (const q of this.items.values()) if (q.k === "rail") q.p.forEach((p, i) => { const t = dot(sub(p, o), n); if (t > -0.2 && t < 0.02 && dot(p, u) > u0 && dot(p, u) < u1 && L.some(w => Math.abs(w[2] - p[2]) < 1e-3)) edge.push([q, i]); }); }
+      for (const q of this.items.values()) if (q.k === "rail" || q.k === "wall") q.p.forEach((p, i) => { const t = dot(sub(p, o), n); if (t > -0.2 && t < 0.02 && dot(p, u) > u0 && dot(p, u) < u1 && L.some(w => Math.abs(w[2] - p[2]) < 1e-3)) edge.push([q, i]); }); }
     if (!this.push(id, d)) return false;
     const go = new Set<Item>(stand); for (const q of stand) q.p = q.p.map(p => add(p, mul(n, d)));
-    if (this.verts.has(v0) && Math.abs(dot(sub(this.p(v0), o), n) - d) < 1e-6) for (const [q, i] of edge) { q.p[i] = add(q.p[i], mul(n, d)); go.add(q); }
-    for (const q of go) if (q.k === "rail" && dist(q.p[0], q.p[1]) < 0.2) this.removeItem(q.id); else this.build(q);
+    if (this.verts.has(v0) && Math.abs(dot(sub(this.p(v0), o), n) - d) < 1e-6) for (const [q, i] of edge) { if (!i && q.doors) { const s = dot(mul(n, d), norm(sub(q.p[1], q.p[0]))); q.doors = q.doors.map(k => ({ ...k, t: k.t - s })); } q.p[i] = add(q.p[i], mul(n, d)); go.add(q); }
+    for (const q of go) if (q.p.length > 1 && dist(q.p[0], q.p[1]) < 0.2) this.removeItem(q.id); else this.build(q);
     return true;
   }
   private push(id: number, d: number): boolean {
@@ -442,13 +444,21 @@ export class Model {
   itemBoxes(q: Item): { p: V3[]; c: string }[] {
     const out: { p: V3[]; c: string }[] = [], a = q.p[0];
     const box = (o: V3, u: V3, l0: number, l1: number, w: number, z0: number, z1: number, c: string) => { const v = cross([0, 0, 1], u), P = (z: number) => ([[l0, -w / 2], [l1, -w / 2], [l1, w / 2], [l0, w / 2]] as const).map(([s, t]) => add(add(o, [0, 0, z]), add(mul(u, s), mul(v, t)))); out.push({ p: [...P(z0), ...P(z1)], c }); };
+    if (q.k === "room") return out;
     if (q.k === "post") { box(a, [1, 0, 0], -q.w / 2, q.w / 2, q.w, 0, q.h, q.c || C_POST); return out; }
+    if (q.k === "wall") {
+      const L = dist(a, q.p[1]), u = mul(sub(q.p[1], a), 1 / L), c = q.c || C_WALL, top = q.h - 0.12; let x = 0; // 12 cm sous le toit (la dalle) : rien ne dépasse dehors
+      for (const d of [...(q.doors || [])].sort((p, r) => p.t - r.t)) { const l = Math.max(x, d.t - d.w / 2), r = Math.min(L, d.t + d.w / 2); if (r - l < 0.1) continue; if (l > x + 1e-6) box(a, u, x, l, q.w, 0, top, c); if (top > d.h + 0.01) box(a, u, l, r, q.w, d.h, top, c); box(a, u, l + 0.005, r - 0.005, 0.04, 0.01, d.h - 0.005, C_PANEL); x = r; }
+      if (L > x + 1e-6) box(a, u, x, L, q.w, 0, top, c); return out;
+    }
     const L = dist(a, q.p[1]), u = mul(sub(q.p[1], a), 1 / L), n = Math.max(1, Math.ceil(L / 1.3)), s = q.w / 2, m = q.c || C_FRAME, x = (i: number) => (L * i) / n;
     for (let i = 0; i <= n; i++) box(a, u, x(i) - s, x(i) + s, q.w, 0, q.h - 0.04, m);
     box(a, u, -0.025, L + 0.025, 0.05, q.h - 0.04, q.h, m);
     for (let i = 0; i < n; i++) if (x(i + 1) - x(i) > 0.15) box(a, u, x(i) + s + 0.02, x(i + 1) - s - 0.02, 0.012, 0.08, q.h - 0.08, PANE);
     return out;
   }
+  /** Remplace un élément par sa nouvelle version (même numéro). */
+  setItem(q: Item): boolean { if (!this.items.has(q.id)) return false; const n = JSON.parse(JSON.stringify(q)) as Item; this.items.set(q.id, n); this.build(n); this.version++; return true; }
   placeItem(t: Item): boolean { const q: Item = { ...t, p: t.p.map(p => [...p] as V3), id: this.nextId++ }; this.items.set(q.id, q); this.build(q); this.version++; return true; }
   /** (Re)construit les faces d'un élément à partir de ses points. */
   private build(q: Item) {
