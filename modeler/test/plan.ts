@@ -1,0 +1,22 @@
+import { Model, Fit, Item } from "../src/geometry/model";
+import { V3 } from "../src/geometry/vec";
+import { levels } from "../src/plan/section";
+import { sheets, toSVG, num } from "../src/plan/sheet";
+import { toPDF } from "../src/plan/pdf";
+const ok = (c: boolean, t: string) => { console.log((c ? "OK   " : "ÉCHEC") + " " + t); if (!c) process.exitCode = 1; };
+const near = (a: number, b: number) => Math.abs(a - b) < 1e-3;
+const vol = (m: Model, r: number[][], z: number, h: number) => { const b = new Set(m.faces.keys()), p = r.map(q => [q[0], q[1], z] as V3); p.forEach((q, i) => m.drawSegment(q, p[(i + 1) % p.length])); const f = [...m.faces.keys()].find(k => !b.has(k))!; m.pushPull(f, h); };
+const R = (x0: number, y0: number, x1: number, y1: number) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+const wall = (m: Model, n: V3) => [...m.faces.values()].filter(f => !f.g && Math.hypot(...m.normal(f).map((q, i) => q - n[i])) < 1e-3)[0];
+const put = (m: Model, n: V3, p: V3, k: "window" | "door", w: number, h: number) => m.placeOpening(m.fitOpening(wall(m, n).id, p, k, w, h, true) as Fit);
+const texts = (m: Model) => sheets(m, 0.2, "x").map(s => s.prims.flatMap(q => (q.t === "text" ? [q.s] : [])));
+{ const m = new Model(); vol(m, R(0, 0, 10, 8), 0, 3); const L = levels(m, 0.2); ok(L.length === 1 && L[0].loops.length === 1 && near(L[0].gross, 80) && near(L[0].net, 9.6 * 7.6), "maison 10 × 8 : 1 niveau, 80 m², intérieur 72,96 m²");
+  put(m, [0,-1,0], [3,0,1.6], "window", 1.2, 1.2); put(m, [0,-1,0], [7,0,1], "door", 0.9, 2.15); const t = texts(m)[1]; for (const v of ["2,40", "1,20", "2,95", "0,90", "2,55", "10,00", "8,00", "F 1,20 × 1,20", "allège 1,00", "P 0,90 × 2,15"]) ok(t.includes(v), "cote écrite : " + v); }
+{ const m = new Model(); vol(m, [[0,0],[10,0],[10,4],[6,4],[6,9],[0,9]], 0, 3); const L = levels(m, 0.2)[0]; ok(near(L.gross, 70) && near(L.net, 9.6 * 3.6 + 5.6 * 5), "maison en L : " + num(L.gross) + " / " + num(L.net)); const t = texts(m)[1]; ok(["6,00", "4,00", "10,00", "5,00", "9,00"].every(v => t.includes(v)), "cotes du L"); }
+{ const m = new Model(); vol(m, R(0, 0, 12, 8), 0, 3); m.drawSegment([7,0,3],[7,8,3]); m.pushPull([...m.faces.values()].find(f => m.normal(f)[2] > 0.99 && f.loop.every(v => m.p(v)[0] >= 6.99))!.id, 3); const L = levels(m, 0.2); ok(L.length === 2 && near(L[1].z, 3) && near(L[1].gross, 40) && L[1].terraces.length === 1 && near(L[1].terraces[0].area, 56), "étage partiel : 40 m² et toit-terrasse 56 m²"); }
+{ const m = new Model(); vol(m, R(0, 0, 10, 8), 0, 6); put(m, [0,-1,0], [3,0,1.6], "window", 1.2, 1.2); put(m, [0,-1,0], [3,0,4.6], "window", 1.2, 1.2); const L = levels(m, 0.2); ok(L.length === 2 && near(L[1].z, 3) && L.every(l => l.openings.length === 1), "deux étages sans dalle : trouvés grâce aux fenêtres"); }
+{ const m = new Model(); vol(m, R(0, 0, 10, 8), 0, 3); vol(m, R(4, 0.5, 4.1, 7), 0.01, 2.5); m.placeItem(m.fitPost([12,1,0], 0.3, null) as Item); const L = levels(m, 0.2)[0]; ok(L.loops.filter(l => l.solid).length === 1 && L.posts.length === 1 && near(L.gross, 80), "cloison pleine et poteau reconnus"); }
+{ const m = new Model(), a = Math.PI / 6, r = R(0, 0, 8, 5).map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]); vol(m, r, 0, 3); const t = texts(m)[1]; ok(near(levels(m)[0].gross, 40) && t.filter(v => v === "8,00").length === 2 && t.filter(v => v === "5,00").length === 2, "maison tournée de 30° : cotes le long des murs"); }
+{ const m = new Model(); ok(sheets(m, 0.2, "x").length === 0, "modèle vide : pas de plan"); [[0,0,0],[4,0,0],[4,4,0],[0,4,0]].forEach((p, i, q) => m.drawSegment(p as V3, q[(i + 1) % 4] as V3)); ok(sheets(m, 0.2, "x").length === 0, "simple rectangle au sol : pas de plan"); }
+{ const m = new Model(); vol(m, R(0, 0, 60, 45), 0, 3); const s = sheets(m, 0.2, "x"), xy = s[1].prims.flatMap(q => (q.t === "poly" ? q.p : [])); ok(xy.every(p => p[0] >= 7.9 && p[0] <= 289.1 && p[1] >= 7.9 && p[1] <= 202.1), "grande maison : tient dans la page (1:" + s[1].scale + ")");
+  const b = Buffer.from(toPDF(s, "essai")), txt = b.toString("latin1"), x = +/startxref\n(\d+)/.exec(txt)![1]; const o = [...txt.slice(x).matchAll(/(\d{10}) 00000 n/g)].map(q => +q[1]); ok(txt.startsWith("%PDF") && txt.startsWith("xref", x) && o.every((p, i) => txt.startsWith(`${i + 1} 0 obj`, p)) && !toSVG(s[1]).includes("NaN") && !txt.includes("NaN"), "PDF bien formé (" + o.length + " objets)"); }

@@ -23,5 +23,6 @@ export const ICONS: Record<string, string> = {
   file: s('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),
   open: s('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
   save: s('<path d="M12 4v11m-4-4l4 4 4-4"/><path d="M5 19h14"/>'),
+  plan: s('<path d="M4 4h16v16H4z"/><path d="M4 12h6M14 12h6M12 4v5M12 15v5"/>'),
   image: s('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>'),
 };

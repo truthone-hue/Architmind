@@ -11,7 +11,7 @@ import { MATERIALS, matId, paintMat } from "../geometry/materials";
 export const PALETTE = ["#f2efe9", "#c9a27a", "#b85042", "#e7d8b8", "#8a9a5b", "#6b7f99", "#3a3d42", "#d9d4cb"];
 export interface UIActions {
   activate(id: string): void; view(v: keyof typeof VIEWS): void; projection(p: "perspective" | "orthographic"): void; frameAll(): void;
-  undo(): void; redo(): void; newModel(): void; open(): void; save(): void; png(): void; obj(): void; vcb(text: string): void;
+  undo(): void; redo(): void; newModel(): void; open(): void; save(): void; png(): void; plan(): void; obj(): void; vcb(text: string): void;
 }
 const el = <K extends keyof HTMLElementTagNameMap>(t: K, cls?: string, html?: string) => { const e = document.createElement(t); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
 
@@ -47,7 +47,7 @@ export class UI {
     this.undoB = fb("undo", "", "Annuler (Ctrl + Z)", act.undo); this.redoB = fb("redo", "", "Rétablir (Ctrl + Y)", act.redo); this.undoB.setAttribute("aria-label", "Annuler"); this.redoB.setAttribute("aria-label", "Rétablir");
     file.appendChild(el("span", "sp"));
     fb("file", "Nouveau", "Nouveau modèle", act.newModel); fb("open", "Ouvrir", "Ouvrir un modèle (.json) (Ctrl + O)", act.open); fb("save", "Enregistrer", "Enregistrer le modèle (.json) (Ctrl + S)", act.save);
-    fb("image", "Image", "Image PNG de la vue", act.png); fb("save", "OBJ", "Exporter en OBJ", act.obj);
+    fb("plan", "Plan", "Plan 2D avec les cotes, et PDF", act.plan); fb("image", "Image", "Image PNG de la vue", act.png); fb("save", "OBJ", "Exporter en OBJ", act.obj);
     const status = el("div", "amod-status amod-panel"); this.msg = el("div", "msg") as HTMLDivElement; this.msg.setAttribute("aria-live", "polite");
     this.vcbBox = el("label", "vcb") as HTMLLabelElement; this.vcbLab = el("span"); this.vcbInput = el("input") as HTMLInputElement; this.vcbInput.inputMode = "decimal"; this.vcbInput.autocomplete = "off"; this.vcbInput.enterKeyHint = "done";
     // au doigt : clavier complet, car le clavier numérique n'a ni « Entrée » ni « ; » (cotes d'un rectangle : 4;3)

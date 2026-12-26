@@ -17,9 +17,10 @@ import { EraserTool, TapeTool, PaintTool, OrbitTool, PanTool, RotateTool, ScaleT
 import { UI, fmtArea } from "./ui/ui";
 import { toFile, fromFile, download, pickFile, toOBJ, saveDraft, loadDraft, clearDraft } from "./io/io";
 import { fmt, Units } from "./units";
+import { openPlan, toJpg } from "./plan/panel";
 import { V3, sub, dot } from "./geometry/vec";
 
-export const VERSION = "0.6.0 (étapes 1 à 4 et 6 ; éléments à poser et à déplacer, matériaux)";
+export const VERSION = "0.7.0 (étapes 1 à 4 et 6 ; éléments à poser et à déplacer, matériaux, plan 2D et PDF)";
 
 /** Petite maison de démonstration, construite avec les vrais outils du modeleur. */
 function demo(m: Model) {
@@ -80,6 +81,9 @@ export function mountModeler(host: HTMLElement, opts: MountOptions = {}) {
     open: async () => { const f = await pickFile(".json,application/json"); if (!f) return; try { const j = fromFile(await f.text()); history.exec("Ouvrir " + f.name, () => { model.load(j); }); vp.applyView("persp"); ui.toast("Modèle ouvert."); } catch (e) { ui.toast(String((e as Error).message || e)); } },
     save: () => { download("architmind-modele.json", toFile(model)); ui.toast("Modèle enregistré."); },
     png: async () => { const b = await vp.snapshot(false); if (b) download("architmind-vue.png", b, "image/png"); },
+    plan: async () => { if (root.querySelector(".amod-plan")) return; active.deactivate(); active.activate(ctx); ctx.select([], []); let v; try { const b = await vp.snapshot(false); if (b) {
+      const s = vp.size(), q = [...model.verts.values()].map(p => vp.toScreen(p)).filter(p => p[2] < 1), X = q.map(p => p[0] / s.w), Y = q.map(p => p[1] / s.h), c = (t: number) => Math.max(0, Math.min(1, t)), r = [c(Math.min(...X) - 0.05), c(Math.min(...Y) - 0.07), c(Math.max(...X) + 0.05), c(Math.max(...Y) + 0.07)];
+      v = await toJpg(b, q.length && r[2] - r[0] > 0.1 && r[3] - r[1] > 0.1 ? r : undefined); } } catch { /* plan sans la vue 3D */ } if (!openPlan(root, model, v, () => root.focus({ preventScroll: true }))) ui.toast("Dessinez d'abord un volume avec des murs."); },
     obj: () => download("architmind-modele.obj", toOBJ(model, view), "text/plain"),
   };
   const ui = new UI(root, store, tools, {

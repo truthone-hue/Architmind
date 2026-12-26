@@ -43,6 +43,10 @@ Outil `M` (`src/tools/move.ts`) : fenêtres, portes, poteaux, garde-corps (et bo
 
 `src/geometry/materials.ts` : huit motifs dessinés par le code (aucune image), à l'échelle réelle. Une face garde `mat:brique` à la place de `#rrggbb`. L'affichage (`view.ts`) fait un groupe de triangles par matériau. L'export OBJ ne contient pas les couleurs ni les matériaux.
 
+## Plan 2D et PDF (v81)
+
+`src/plan` : `section.ts` coupe le modèle à 1,20 m au-dessus de chaque niveau ; `sheet.ts` met en page (A4 paysage, mm) ; `pdf.ts` écrit le PDF sans bibliothèque ; `panel.ts` est la fenêtre. Le modèle n'a pas d'épaisseur de mur : elle est choisie dans la fenêtre et dessinée vers l'intérieur. Tests : `test/plan.ts`.
+
 ## Étapes
 1. Scène, navigation, grille — fait
 2. Ligne, Rectangle (et Cercle), faces automatiques, division des faces — fait
