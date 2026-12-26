@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-bOSD56E9iUP7kcQOFfYVw7Ux7afmZfc85Q6wsetDoP4=' 'sha256-lmKdpngPHZeY9/NvLsnx4S2xvkC/Jb86sQuh+I1Z/WQ=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-TEyM9+3zZ9B7a7LT8WL04cGfigg3LkpLAgcXSDsrFXk=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-NlkiZtAP4X8etfcvo1I0Ol6HC776x+PDlf53ozxn754=' 'sha256-tEoUS69gRHTaUaxdknL1S2h0A0aPbv0cA8URhFoFoP4=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-7zS+nc9/a8Hvvp6EX+Y5bYwswpw69JD8zKFpLtEqXXs=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architmind CI · Plans de maison, coût des travaux et 3D</title>
@@ -2714,6 +2714,8 @@ function plan7(p){const src=Object.assign({},p);delete src.ed;delete src.edT;del
     // niveau avec un vide (chambre retirée faute de place) : à éviter
     mm.levels.forEach(L=>{if(mm.bw*mm.bd-L.reduce((t,r)=>t+r.w*r.h,0)>0.6) s+=20});
     // pièce en plus que personne n'a demandée (rangement, bureau, dressing…) : à éviter
+    // escalier qui ne part pas du couloir : à éviter
+    if(+src.pv>=9&&src.type!=="pp"&&!stairU9(mm)) s+=25;
     if(+src.pv>=8){mm.levels.forEach(L=>L.forEach(r=>{if(/^(Rangement|Bureau|Dressing|Cellier|Salle de sport|Séjour étage|Salon détente)$/.test(r.n)&&!WANT.includes(r.n)&&!(r.n==="Bureau"&&src.bureauEt)&&!(r.n==="Séjour étage"&&src.salonEt)) s+=5}));if(pb.length<3) s+=light8(mm).sc}
     return {mm,ov,pb,sc:pb.length*100+s*1+planQuality(mm).length*6+(ov.garageOuvert?25:0)+(ov.n?25*(n0-ov.n):0)+Math.abs(Math.log(ov._as||1))*0.5+(1-(ov._fk||1))*3}};
   let best,essais=0,lim=80,ov=_G7.get(key);if(ov) best=run(ov);else{
@@ -2783,7 +2785,7 @@ function planCheck(m){const pb=[];try{m.levels.forEach((L0,li)=>{const O=opening
         ((end==="b"?Math.abs(r.x-(s.x+s.w))<E:Math.abs(r.x+r.w-s.x)<E)&&Math.min(r.y+r.h,s.y+s.h)-Math.max(r.y,s.y)>=0.9)||
         ((Math.abs(r.y+r.h-s.y)<E||Math.abs(r.y-(s.y+s.h))<E)&&Math.min(r.x+r.w,end==="b"?s.x+s.w:s.x+1.5)-Math.max(r.x,end==="b"?s.x+s.w-1.5:s.x)>=0.9))),
       foot=s.sd?"t":"b",head=s.sd?"b":"t";
-    if(li===0&&m.levels.length>1&&!at(foot)) pb.push("escalier fermé au pied");if(li>0&&!at(head)) pb.push("escalier fermé au sommet (niveau "+li+")")}}
+    const u9=+((m.p||{}).pv)>=9&&stairU9(m);if(li===0&&m.levels.length>1&&!at(foot)&&!u9) pb.push("escalier fermé au pied");if(li>0&&!at(head)) pb.push("escalier fermé au sommet (niveau "+li+")")}}
   if(li===0){const eg=O.ext.find(e=>e.open.some(o=>o.k==="entry"));if(!eg) pb.push("pas de porte d'entrée");else if(/^(Garage|Chambre|Ch\.|Cuisine|WC|SDB)/.test(L[eg.room].n)) pb.push("entrée par "+L[eg.room].n);
     if(g>=0&&!O.ext.some(e=>e.room===g&&e.open.some(o=>o.k==="gar"))) pb.push("garage sans porte sur la rue")}})}catch(e){}
   if(!pb.length) planQuality(m,0.25).forEach(x=>pb.push(x.split(" (")[0]+" mal proportionnée"));return pb}
@@ -2880,6 +2882,19 @@ function rdcOrganise(items,B,ST,notes,noG){
   if(T&&!tw) notes.push({t:"La façade est occupée par le garage et le séjour : pas de terrasse couverte au rez-de-chaussée."});
   if(get("Salon TV")) notes.push({t:"Le salon TV n'est pas placé au rez-de-chaussée, pour garder des pièces bien proportionnées."});
   out.dropped=dropped;return out}
+/* Escalier à deux volées (plans version 9) : on part du couloir, on tourne sur un palier au milieu et on arrive au couloir de l'étage, juste au-dessus du départ.
+   r.eu={s:côté du départ (0 gauche, 1 droite), f:bande de sol devant les marches, d:profondeur d'une marche, l:profondeur du palier, k:"bas"|"mid"|"haut"} */
+const CIRC9=/^(Entrée|Séjour|Dégagement|Palier|Hall|Galerie|Coursive|Salon)/;
+function stairTop9(L,s,li){if(!s||s.sd||s.h<s.w||s.w<1.9||s.h<3.3) return false;const E=0.12;return L.some(r=>r!==s&&CIRC9.test(r.n)&&((Math.abs(r.y+r.h-s.y)<E&&Math.min(r.x+r.w,s.x+s.w)-Math.max(r.x,s.x)>=0.9)||
+  (!li&&(Math.abs(r.x+r.w-s.x)<E||Math.abs(r.x-(s.x+s.w))<E)&&Math.min(r.y+r.h,s.y+0.9)-Math.max(r.y,s.y)>=0.8)))}
+const stairU9=m=>m.levels.length>1&&m.levels.every((L,i)=>stairTop9(L,L.find(r=>r.n==="Escalier"),i));
+function stairSet9(levels,bx){if(!stairU9({levels})) return;levels.forEach((L,i)=>{const r=L.find(q=>q.n==="Escalier"),l=Math.min(1.15,Math.max(1,(r.w-0.1)/2)),d=Math.min(0.28,(r.h-0.12-l)/8),f=Math.round((r.h-0.12-l-8*d)*100)/100;
+  r.eu={s:Math.abs(r.x-bx)<0.1?1:0,f,d,l,k:!i?"bas":i===levels.length-1?"haut":"mid"}})}
+// marches d'un étage à l'autre : boîtes dans le repère du plan, dessus à la hauteur h, épaisseur e
+function stairBoxes9(r,H){const u=r.eu,N=18,ri=H/N,mid=r.x+r.w/2,W=r.w/2-0.13,xa=u.s?mid+0.03:r.x+0.1,xb=u.s?r.x+0.1:mid+0.03,y0=r.y+u.f,yL=y0+8*u.d,o=[];
+  for(let i=0;i<8;i++) o.push({x0:xa,x1:xa+W,y0:y0+i*u.d,y1:y0+(i+1)*u.d,h:ri*(i+1),e:Math.min(ri*(i+1),ri+0.14),v:0});
+  o.push({x0:r.x+0.1,x1:r.x+r.w-0.1,y0:yL,y1:yL+u.l,h:ri*9,e:0.2,v:1});
+  for(let i=0;i<8;i++) o.push({x0:xb,x1:xb+W,y0:yL-(i+1)*u.d,y1:yL-i*u.d,h:ri*(10+i),e:ri+0.14,v:2});return o}
 function computeBase(p){
   p=Object.assign({},DEF,{style:"tropical",inno:false},p);
   if(p.type==="rn") return computeTower(p);
@@ -3059,6 +3074,7 @@ function computeBase(p){
   if(mirror) levels.forEach(L=>L.forEach(rm=>{rm.x=2*bx+bw-rm.x-rm.w}));
   // si l'espace repas n'a pas pu être placé contre le séjour, c'est une salle à manger à part : on l'appelle par son nom
   {const L0=levels[0],rp=L0.find(q=>q.n==="Espace repas"),sj=L0.find(q=>q.n==="Séjour");if(rp&&!(sj&&shared(rp,sj))) rp.n="Salle à manger"}
+  if(p.pv>=9&&type!=="pp") stairSet9(levels,bx);
   const builtArea=levels.reduce((s,L)=>s+L.reduce((t,rm)=>{const a=rm.w*rm.h;return t+(rm.t==="patio"?0:rm.t==="out"?a*0.5:a)},0),0);
   const CITY=CITIES[p.city]||null,kCity=CITY?CITY.k:1,lieu=CITY?lieuP(p):ZONES[zone].nom;
   const Z=ZONES[zone],kType=type==="r2"?1.16:type==="r1"?1.08:1,kStyle={moderne:1.08,urbain:1.1,bio:1.04,mini:1.02,contemporain:1.05,afro:0.97,colonial:1.06,mediterraneen:1.04}[style]||1;
@@ -4457,6 +4473,11 @@ const FUR={
   office(w,h){if(w<1.4||h<1.6) return "";const dw=Math.min(1.5,w-0.2);return R(0.1,0.04,dw,0.6)+R(0.1+dw/2-0.2,0.12,0.4,0.28,'rx="0.02"')+Ci(0.1+dw/2,0.98,0.24)},
   laundry(w,h){if(w<0.7||h<1.3) return "";return R(0.02,0.02,0.6,0.6)+Ci(0.32,0.32,0.22)+(h>=1.4?R(0.02,0.7,0.6,0.5)+R(0.1,0.78,0.44,0.34,'rx="0.04"'):"")},
   stairs(w,h){if(w<0.85||h<2) return "";let s="";const n=Math.floor((h-0.4)/0.28);for(let i=0;i<=n;i++){const y=0.2+i*0.28;s+=Ln(0.05,y,w-0.05,y)}s+=Ln(w/2,h-0.3,w/2,0.35)+`<polyline points="${w/2-0.12},0.55 ${w/2},0.35 ${w/2+0.12},0.55" fill="none"/>`;return s},
+  // deux volées et un palier ; la flèche part du bas et monte (au dernier niveau, elle descend)
+  stairs9(u){return (w,h)=>{const m=w/2,y0=Math.max(0,u.f-0.12),yL=y0+8*u.d,a=u.s?m:0,b=u.s?0:m;let s=Ln(m,y0,m,yL)+Ln(m-0.05,y0,m-0.05,yL)+Ln(0,yL,w,yL);
+    for(let i=0;i<8;i++){const y=y0+i*u.d;s+=Ln(0,y,m-0.05,y)+Ln(m,y,w,y)}
+    const xa=a+m/2,xb=b+m/2,yt=Math.min(h-0.2,yL+0.5),dn=u.k==="haut",p=[[xa,y0+0.1],[xa,yt],[xb,yt],[xb,y0-0.05]];if(dn) p.reverse();
+    const e=p[3];return s+`<polyline points="${p.map(q=>q.map(v=>v.toFixed(2)).join(",")).join(" ")}" fill="none"/><polyline points="${(e[0]-0.12).toFixed(2)},${(e[1]+0.2).toFixed(2)} ${e[0].toFixed(2)},${e[1].toFixed(2)} ${(e[0]+0.12).toFixed(2)},${(e[1]+0.2).toFixed(2)}" fill="none"/>`}},
   dressing(w,h){if(w<1.2) return "";let s="";[[0.02],[w-0.57]].forEach(([x])=>{s+=R(x,0.1,0.55,h-0.2);let z="";for(let i=0;i<=Math.floor((h-0.2)/0.15);i++) z+=`${(x+(i%2?0.5:0.05)).toFixed(3)},${(0.1+i*0.15).toFixed(3)} `;s+=`<polyline points="${z}" fill="none"/>`});return s},
   terrace(w,h){if(w<1.6||h<2.2) return "";return R(w/2-0.35,0.3,0.7,1.8,'rx="0.15"')+Ln(w/2-0.35,0.75,w/2+0.35,0.75)+Ci(0.35,h-0.4,0.25)+Ci(0.35,h-0.4,0.12)},
   patio(w,h){let s="";const t=(x,y,r)=>Ci(x,y,r,'fill="#E3EEDF"')+Ci(x,y,r*0.35)+Ln(x-r,y,x+r,y,'stroke-dasharray="0.08 0.06"')+Ln(x,y-r,x,y+r,'stroke-dasharray="0.08 0.06"');s+=t(w/2,h/2,Math.min(w,h)*0.28);return s},
@@ -4515,6 +4536,7 @@ function furniture(r,ix,iy,iw,ih){
   if(n==="WC") return fill(FUR.wc,ix,iy,iw,ih);
   if(n==="Bureau") return fill(FUR.office,ix,iy,iw,ih);
   if(n==="Buanderie") return fill(FUR.laundry,ix,iy,iw,ih);
+  if(n==="Escalier"&&r.eu) return fill(FUR.stairs9(r.eu),ix,iy,iw,ih);
   if(n==="Escalier") return fill(r.sd?(w,h)=>`<g transform="translate(0 ${h}) scale(1 -1)">${FUR.stairs(w,h)}</g>`:FUR.stairs,ix,iy,iw,ih);
   if(n==="Dressing") return fill(FUR.dressing,ix,iy,iw,ih);
   if(/^Terrasse/.test(n)) return r.gal?"":fill(FUR.terrace,ix,iy,iw,ih);
@@ -5169,7 +5191,7 @@ function cadDesc(m,o){
       if(m.pro&&m.pro.big&&r.gal) L.forEach(q=>{if(q.t!=="patio") return;const sh=shared(r,q);if(sh) ss.push(sh.o==="h"?(Math.abs(sh.c-r.y)<EPS?"top":"bottom"):(Math.abs(sh.c-r.x)<EPS?"left":"right"))});
       [[r.x+0.12,r.y+0.12,"top","left"],[r.x+r.w-0.12,r.y+0.12,"top","right"],[r.x+0.12,r.y+r.h-0.12,"bottom","left"],[r.x+r.w-0.12,r.y+r.h-0.12,"bottom","right"]].forEach(([x,y,a,b])=>{if(ss.includes(a)||ss.includes(b)) posts.push({x,y})})});
     const pitched=top&&o.roof!=="plat",OVF=o.ov!==undefined&&o3Of(m).ov!==undefined?Math.max(0.1,o.ov):(MOD.ov||0.5),AO=OVF-0.1;
-    L.forEach(r=>{if(r.t==="patio"||r.hall) return;if(li>0&&(r.n==="Balcon"||r.n==="Terrasse sur toit")) return;if(!top&&r.n==="Escalier") return;
+    L.forEach(r=>{if(r.t==="patio"||r.hall) return;if(li>0&&(r.n==="Balcon"||r.n==="Terrasse sur toit")) return;if(!top&&r.n==="Escalier"){if(r.eu&&r.eu.f>0.05) slabs.push({x0:r.x,x1:r.x+r.w,y0:r.y,y1:r.y+r.eu.f});return}
       const ov=top&&!pitched?OVF:0,ex=c=>c?ov:0;
       slabs.push({x0:r.x-ex(Math.abs(r.x-m.bx)<EPS),x1:r.x+r.w+ex(Math.abs(r.x+r.w-m.bx-m.bw)<EPS),y0:r.y-ex(Math.abs(r.y-m.by)<EPS),y1:r.y+r.h+ex(Math.abs(r.y+r.h-m.by-m.bd)<EPS)})});
     if(top&&!pitched) L.forEach(r=>{if(r.t==="patio"||r.hall||r.n==="Balcon"||r.n==="Terrasse sur toit") return;const sd=sides(r,m),hv=sd.some(q=>q.o==="v"),hh=sd.some(q=>q.o==="h"),z0=y0+H3+SL3,z1=z0+0.55;
@@ -5185,7 +5207,7 @@ function cadDesc(m,o){
         const prof=o.roof==="deux"?[[-span,0],[span,0],[0,span*Math.tan(P2)]]:[[-span,0],[span,0],[span,0.25],[-span,0.25+2*span*Math.tan(P1)]];
         // profil dans le plan vertical perpendiculaire au faîtage, poussé le long du faîtage (comme la maquette 3D)
         roofs.push(alongX?{pts:prof.map(([u,v])=>[cx-len/2,cy-u,z+v]),v:[len,0,0]}:{pts:prof.map(([u,v])=>[cx+u,cy-len/2,z+v]),v:[0,len,0]})})}
-    L.forEach(r=>{if(r.n!=="Escalier"||top) return;const n=17,long=r.h>=r.w,run=(long?r.h:r.w)-0.4,wd=(long?r.w:r.h)-0.2,rise=(H3+SL3)/n,dep=run/n;
+    L.forEach(r=>{if(r.n==="Escalier"&&!top&&r.eu) stairBoxes9(r,H3+SL3).forEach(b=>steps.push({x0:b.x0,x1:b.x1,y0:b.y0,y1:b.y1,h:b.h,r:b.e-0.14}));if(r.n!=="Escalier"||top||r.eu) return;const n=17,long=r.h>=r.w,run=(long?r.h:r.w)-0.4,wd=(long?r.w:r.h)-0.2,rise=(H3+SL3)/n,dep=run/n;
       for(let i=0;i<n;i++){const u=0.2+dep*(i+0.5);if(long){const c=r.sd?r.y+u:r.y+r.h-u;steps.push({x0:r.x+r.w/2-wd/2,x1:r.x+r.w/2+wd/2,y0:c-dep/2,y1:c+dep/2,h:rise*(i+1),r:rise})}
         else{const c=r.x+u;steps.push({x0:c-dep/2,x1:c+dep/2,y0:r.y+r.h/2-wd/2,y1:r.y+r.h/2+wd/2,h:rise*(i+1),r:rise})}}});
     levels.push({li,y0,top,name:lvName(li),same:L.copyOf!==undefined&&!top&&L.copyOf<li?L.copyOf:undefined,walls,corners,posts,slabs,steps})});
@@ -6010,7 +6032,8 @@ function mount3D(el,m,o,st){
     const O=openings(m,li);
     CORN=CADV&&CADV.corners?[[m.bx+TO/2,m.by+TO/2],[m.bx+m.bw-TO/2,m.by+TO/2],[m.bx+TO/2,m.by+m.bd-TO/2],[m.bx+m.bw-TO/2,m.by+m.bd-TO/2]].filter(([x,z])=>L.some(r=>r.t!=="out"&&r.t!=="patio"&&x>=r.x-EPS&&x<=r.x+r.w+EPS&&z>=r.y-EPS&&z<=r.y+r.h+EPS)):[];
     // sols
-    L.forEach((r,ri)=>{if(r.t==="patio"&&li>0) return;const mat=r.t==="patio"?M.patio:r.t==="out"?(r.gal?M.paver:M.deck):r.fl?flMat(r.fl):r.t==="wet"?M.floorWet:r.t==="night"?M.floorNight:M.floorMain;const fm=box(r.w,0.04,r.h,X(r.x+r.w/2),y0+0.02,Z(r.y+r.h/2),mat,grp,{noCast:true});if(st.mode==="edit") fm.userData.pick={t:"room",li,i:ri}});
+    // la cage d'escalier reste ouverte à l'étage (seule la bande d'arrivée a un sol)
+    L.forEach((r,ri)=>{if(r.t==="patio"&&li>0) return;if(li>0&&r.n==="Escalier"){if(r.eu&&r.eu.f>0.05) box(r.w,0.04,r.eu.f,X(r.x+r.w/2),y0+0.02,Z(r.y+r.eu.f/2),M.floorMain,grp,{noCast:true});return}const mat=r.t==="patio"?M.patio:r.t==="out"?(r.gal?M.paver:M.deck):r.fl?flMat(r.fl):r.t==="wet"?M.floorWet:r.t==="night"?M.floorNight:M.floorMain;const fm=box(r.w,0.04,r.h,X(r.x+r.w/2),y0+0.02,Z(r.y+r.h/2),mat,grp,{noCast:true});if(st.mode==="edit") fm.userData.pick={t:"room",li,i:ri}});
     // murs
     const ed=st.mode==="edit";
     O.ext.forEach(e=>{const c=rw(L[e.room],e.side);segWall(e.o,e.c,TO,e.s0,e.s1,y0,e.open,grp,extIdx[e.side],extSg[e.side],e.side==="top"||e.side==="left"?{pos:c}:{neg:c},fmOf(L[e.room].n),ed?{t:"wall",li,key:"e:"+e.room+":"+e.side,o:e.o,c:e.c,s0:e.s0,s1:e.s1,ext:true,room:e.room}:null)});
@@ -6048,7 +6071,7 @@ function mount3D(el,m,o,st){
     const pitched=top&&o.roof!=="plat",OVF=o.ov!==undefined&&o3Of(m).ov!==undefined?Math.max(0.1,o.ov):(MOD.ov||0.5),AO=OVF-0.1; // débord du toit plat, et position de l'acrotère à son bord
     const SR=[];
     L.forEach(r=>{if(r.t==="patio"||r.hall) return;if(li>0&&(r.n==="Balcon"||r.n==="Terrasse sur toit")) return;
-      if(!top&&r.n==="Escalier") return;
+      if(!top&&r.n==="Escalier"){if(r.eu&&r.eu.f>0.05) box(r.w,SL3,r.eu.f,X(r.x+r.w/2),y0+H3+SL3/2,Z(r.y+r.eu.f/2),M.slabSide||M.facade,grp);return}
       const flatTop=top&&!pitched,ov=flatTop?OVF:0.0,ex=c=>c?ov:0;
       const x0=r.x-ex(Math.abs(r.x-m.bx)<EPS),x1=r.x+r.w+ex(Math.abs(r.x+r.w-m.bx-m.bw)<EPS),z0=r.y-ex(Math.abs(r.y-m.by)<EPS),z1=r.y+r.h+ex(Math.abs(r.y+r.h-m.by-m.bd)<EPS);
       if(CADV&&CADV.slabEdges){SR.push([x0,z0,x1,z1]);return}
@@ -6089,7 +6112,20 @@ function mount3D(el,m,o,st){
         const want=tour?false:inside?(li===roomSel.li&&(roomSel.u===undefined||r.u===roomSel.u)):(lightsOn&&li<=2);
         if(want&&nl<12&&(r.w*r.h>4||inside)){const pl=new THREE.PointLight(0xffd6a0,inside?(S.night?1.1:0.55):0.9,Math.max(r.w,r.h)*1.6+2,2);pl.position.set(X(r.x+r.w/2),y0+H3-0.35,Z(r.y+r.h/2));scene.add(pl);nl++}}});
     // escalier
-    L.forEach(r=>{if(r.n!=="Escalier"||top) return;const n=17,long=r.h>=r.w,run=(long?r.h:r.w)-0.4,wd=(long?r.w:r.h)-0.2,rise=(H3+SL3)/n,dep=run/n;
+    L.forEach(r=>{if(r.n!=="Escalier") return;const HT=H3+SL3,u=r.eu,
+        rail=(xa,za,xb,zb,ya,yb)=>{const n=Math.max(1,Math.round(Math.hypot(xb-xa,zb-za)/0.9)),L2=Math.hypot(xb-xa,yb-ya,zb-za);if(L2<0.3) return;
+          for(let k=0;k<=n;k++){const t=k/n;box(0.04,0.95,0.04,X(xa+(xb-xa)*t),ya+(yb-ya)*t+0.475,Z(za+(zb-za)*t),M.metal,inner)}
+          [0.95,0.5].forEach((hh,q)=>{const me=box(q?0.025:0.05,q?0.025:0.05,L2,X((xa+xb)/2),(ya+yb)/2+hh,Z((za+zb)/2),q?M.metal:M.oak,inner);me.lookAt(X(xb),yb+hh,Z(zb))})};
+      // côtés sans mur : la volée ou le vide y reçoit un garde-corps
+      const libre=side=>O.pairs.filter(p=>p.kind==="open"&&(L[p.a]===r||L[p.b]===r)&&(side==="left"?p.o==="v"&&Math.abs(p.c-r.x)<0.06:side==="right"?p.o==="v"&&Math.abs(p.c-r.x-r.w)<0.06:side==="top"?p.o==="h"&&Math.abs(p.c-r.y)<0.06:p.o==="h"&&Math.abs(p.c-r.y-r.h)<0.06));
+      if(u&&!top) stairBoxes9(r,HT).forEach(b=>{const w=b.x1-b.x0,d=b.y1-b.y0,x=X((b.x0+b.x1)/2),z=Z((b.y0+b.y1)/2);box(w,b.e-0.04,d,x,y0+b.h-0.04-(b.e-0.04)/2,z,M.slabSide||M.facade,inner);box(w,0.04,d+(b.v===1?0:0.02),x,y0+b.h-0.02,z,M.oak,inner)});
+      if(u){const xm=r.x+r.w/2,ya=r.y+u.f,yL=ya+8*u.d,xs=u.s?[xm,r.x+r.w]:[r.x,xm],ri=HT/18;
+        if(!top){rail(xm,ya,xm,yL,y0+ri,y0+ri*9);rail(xm,yL,xm,ya,y0+ri*9,y0+ri*17)
+          ;["left","right"].forEach(sd=>{if(!libre(sd).length) return;const xx=sd==="left"?r.x+0.05:r.x+r.w-0.05,foot=(sd==="right")===!!u.s;if(foot) rail(xx,ya,xx,yL,y0+ri,y0+ri*9)})}
+        if(li>0){if(top) rail(xs[0]+0.05,ya,xs[1]-0.05,ya,y0,y0);["left","right"].forEach(sd=>libre(sd).forEach(p=>{const xx=sd==="left"?r.x+0.03:r.x+r.w-0.03,a=Math.max(p.s0,ya),b=Math.min(p.s1,r.y+r.h);if(b-a>0.3) rail(xx,a,xx,b,y0,y0)}));libre("bottom").forEach(p=>rail(p.s0,r.y+r.h-0.03,p.s1,r.y+r.h-0.03,y0,y0))}}
+      // plans plus anciens : une volée droite ; le vide de l'étage est protégé, sauf à l'arrivée
+      else if(li>0&&!m.isTower&&!(m.pro&&m.pro.big)&&r.h>=r.w){const hd=r.sd?"bottom":"top",bo=r.sd?"top":"bottom";["left","right"].forEach(sd=>libre(sd).forEach(p=>{const xx=sd==="left"?r.x+0.03:r.x+r.w-0.03;rail(xx,p.s0,xx,p.s1,y0,y0)}));libre(bo).forEach(p=>{const zz=bo==="bottom"?r.y+r.h-0.03:r.y+0.03;rail(p.s0,zz,p.s1,zz,y0,y0)})}});
+    L.forEach(r=>{if(r.n!=="Escalier"||top||r.eu) return;const n=17,long=r.h>=r.w,run=(long?r.h:r.w)-0.4,wd=(long?r.w:r.h)-0.2,rise=(H3+SL3)/n,dep=run/n;
       for(let i=0;i<n;i++){const u=0.2+dep*(i+0.5);if(long) box(wd,rise*(i+1),dep,X(r.x+r.w/2),y0+rise*(i+1)/2,Z(r.sd?r.y+u:r.y+r.h-u),M.oak,inner); else box(dep,rise*(i+1),wd,X(r.x+u),y0+rise*(i+1)/2,Z(r.y+r.h/2),M.oak,inner)}});
     if((m.isTower||(m.pro&&m.pro.big))&&st.mode!=="edit"){lev.updateMatrixWorld(true);const mg=mergeByMaterial(grp);lev.remove(grp);grp.traverse(o=>{if(o.geometry) o.geometry.dispose()});lev.add(mg);lev.userData.shell=mg}
   });
@@ -6570,7 +6606,7 @@ function readForm(){syncTower();unitSync();const area=Math.max(100,uV("#area",2)
 // choix d'une liste : une valeur venue des souhaits (« 7 classes ») est ajoutée à la liste si elle n'y est pas
 function selSet(id,v,lab){const e=$(id);v=String(v);if(![...e.options].some(o=>o.value===v)){const o=document.createElement("option");o.value=v;o.textContent=lab?lab(v):v;e.appendChild(o)}e.value=v}
 function writeForm(p){
-  formPv=p.filled?(p.pv||1):8;
+  formPv=p.filled?(p.pv||1):9;
   if(!p.area){p.area=Math.round(p.W*p.D);const r=p.D/p.W;p.shape=r<1.12?"carre":r<1.6?"rect":"long"}
   if(!p.city||!CITIES[p.city]) p.city=Object.keys(CITIES).find(k=>CITIES[k].zone===p.zone)||"grand-bassam";
   $("#unit").value=$("#unit").dataset.av=p.ft?"ft":"m";$("#dev").value=DEVS[p.dev]?p.dev:"XOF";$("#lieuT").value=p.lieuT||"";$("#city").value=p.city;uS("#area",p.area,2);const old=p.filled&&!(+p.pv>=8);uS("#ra",p.filled&&(p.raU||old)?p.ra:"");uS("#rl",p.filled&&(p.rlU||old)?p.rl:"");$("#ch").value=p.n;$("#std").value=p.std;if($("#cov")) $("#cov").value=p.filled&&p.cov===undefined?50:p.filled&&p.cov>0?p.cov:"";$("#pm").value=isF(p)?(p.pmU?p.pm:""):+p.pmL>0?p.pmL:"";if($("#wish")){$("#wish").value=p.wish||"";$("#wish").dispatchEvent(new Event("input"))}if(typeof pmHint==="function") pmHint();
@@ -7540,14 +7576,14 @@ function dossierSvgs(S,css){
   return {cover,cost,devis:devisPage,mats};
 }
 /* ---------- Accueil : exemples de plans ---------- */
-const EXAMPLES=[{type:"pp",n:3,seed:4,area:500,W:20,D:25},{type:"r1",n:4,seed:7,area:500,W:20,D:25},{type:"r2",n:5,seed:3,area:600,W:20,D:30}].map(e=>Object.assign(e,{cov:0,pv:8,inno:false}));
+const EXAMPLES=[{type:"pp",n:3,seed:4,area:500,W:20,D:25},{type:"r1",n:4,seed:7,area:500,W:20,D:25},{type:"r2",n:5,seed:3,area:600,W:20,D:30}].map(e=>Object.assign(e,{cov:0,pv:9,inno:false}));
 function renderExamples(){const g=document.getElementById("exgrid");if(!g) return;
   g.innerHTML=EXAMPLES.map((e,i)=>{let m;try{m=compute(Object.assign({},DEF,e))}catch(x){return ""}
     return `<article class="excard reveal d${i+1}"><div class="explan" aria-hidden="true">${drawTech(m,0,{thumb:true})}</div><div class="exin"><h3>${typeLabel(m.p)}</h3>
       <span class="exmeta">${m.n} chambres · ${fmt(m.builtArea)} m² · terrain de ${fmt(m.plot)} m² à ${m.lieu}</span>
       <div class="excost"><span>Coût estimé des travaux</span><b>${F(m.total)}</b></div>
       <button type="button" class="ghost" data-ex="${i}">Partir de cet exemple</button></div></article>`}).join("");
-  g.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{cur=Object.assign({},DEF,EXAMPLES[+b.dataset.ex],{filled:true,pv:8});writeForm(cur);location.hash="creation"});
+  g.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{cur=Object.assign({},DEF,EXAMPLES[+b.dataset.ex],{filled:true,pv:9});writeForm(cur);location.hash="creation"});
 }
 /* ---------- Page résultat : onglets ---------- */
 function syncRes(){
@@ -8284,7 +8320,8 @@ function dosSection(m,which,num,tot){
     const wt=(a,th)=>`<rect x="${X(a-th/2)}" y="${Z(z0+DHS)}" width="${th*s}" height="${DHS*s}" fill="${dark}"/>`;
     segs.forEach((sg,i)=>{if(sg.out) return;const prev=segs[i-1];if(!prev||prev.out||Math.abs(prev.b-sg.a)>0.05) g+=wt(sg.a,0.25);else g+=wt(sg.a,0.12);const nx=segs[i+1];if(!nx||nx.out||Math.abs(nx.a-sg.b)>0.05) g+=wt(sg.b,0.25)});
     // escalier
-    if(!horiz){const s0=dosRooms(m,li).find(r=>r.n==="Escalier"&&hit(r));if(s0&&li<nL-1){const y0=s0.y,y1=s0.y+s0.h,foot=s0.sd?y0:y1,head=s0.sd?y1:y0,N=17;let pts=[`${X(foot)},${Z(z0)}`];for(let k=0;k<N;k++){const a=foot+(head-foot)*k/N,b=foot+(head-foot)*(k+1)/N,zz=z0+DHN*(k+1)/N,zp=z0+DHN*k/N;pts.push(`${X(a)},${Z(zz)}`,`${X(b)},${Z(zz)}`)}pts.push(`${X(head)},${Z(z0+DHN-0.3)}`,`${X(foot)},${Z(z0)}`);g+=`<polygon points="${pts.join(" ")}" fill="#c9c4b8" stroke="#222" stroke-width="1.2"/>`}}
+    if(!horiz){const s0=dosRooms(m,li).find(r=>r.n==="Escalier"&&hit(r));if(s0&&li<nL-1&&s0.eu){const bs=stairBoxes9(s0,DHN),q=v=>bs.filter(b=>b.v===v).map(b=>`<rect x="${Math.min(X(b.y0),X(b.y1))}" y="${Z(z0+b.h)}" width="${Math.abs(X(b.y1)-X(b.y0))}" height="${b.e*s}" fill="${v===2?"#e6e2d9":"#c9c4b8"}" stroke="#222" stroke-width="0.8"/>`).join("");g+=q(2)+q(1)+q(0)}
+      else if(s0&&li<nL-1){const y0=s0.y,y1=s0.y+s0.h,foot=s0.sd?y0:y1,head=s0.sd?y1:y0,N=17;let pts=[`${X(foot)},${Z(z0)}`];for(let k=0;k<N;k++){const a=foot+(head-foot)*k/N,b=foot+(head-foot)*(k+1)/N,zz=z0+DHN*(k+1)/N,zp=z0+DHN*k/N;pts.push(`${X(a)},${Z(zz)}`,`${X(b)},${Z(zz)}`)}pts.push(`${X(head)},${Z(z0+DHN-0.3)}`,`${X(foot)},${Z(z0)}`);g+=`<polygon points="${pts.join(" ")}" fill="#c9c4b8" stroke="#222" stroke-width="1.2"/>`}}
   }
   g+=`<g font-size="12" fill="#222">`;const lv=[[-0.3,"TN"]];for(let li=0;li<nL;li++) lv.push([li*DHN,"Niveau fini "+(li===0?"RDC":"étage "+li)]);lv.push([zTop,"Dessus de dalle toiture"]);const xr=X(t1+3.2);
   lv.forEach(([z,lab])=>{g+=`<line x1="${xr-20}" y1="${Z(z)}" x2="${xr+30}" y2="${Z(z)}" stroke="#222"/><polygon points="${xr},${Z(z)} ${xr-6},${Z(z)-9} ${xr+6},${Z(z)-9}" fill="#222"/><text x="${xr+34}" y="${Z(z)+4}">${z===0?"±0,00":(z>0?"+":"")+dF(z)} · ${lab}</text>`});
@@ -8909,7 +8946,7 @@ let AM_MOD=null,AM_LOAD=null;
 function openModeler(){const host=$("#modeler-host");if(!host) return;
   if(!(typeof AUTH!=="undefined"&&AUTH.admin)){if(!AM_MOD) host.innerHTML='<p style="padding:24px;color:var(--muted)">Le modeleur n\'est pas encore ouvert au public.</p>';else AM_MOD.setActive(false);return}if(AM_MOD){AM_MOD.setActive(true);return}if(AM_LOAD) return;
   host.innerHTML='<p style="padding:24px;color:var(--muted)">Chargement du modeleur…</p>';
-  AM_LOAD=import("./modeler/modeler.js?v=83").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
+  AM_LOAD=import("./modeler/modeler.js?v=84").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
 function pauseModeler(){if(AM_MOD) AM_MOD.setActive(false)}
 function route(){
   let v=(location.hash||"").replace("#","");
@@ -8945,7 +8982,7 @@ function citeHint(){const h=$("#citehint");if(!h) return;const p=readForm();if(p
 $("#f").addEventListener("input",()=>readForm());
 $("#f").addEventListener("submit",e=>{e.preventDefault();if(needVerif()) return;if(!formOk()) return;if(proGate(readForm())||bigGate(readForm())) return;if(!useQuota()) return limitReached();const s=cur.seed;cur=applyWish(readForm());cur.seed=s;writeForm(cur);level=null;SHOW3D=false;RTAB="plan";showResult();toast("Plan généré");limitesAlert()});
 // la page du plan : le dessin se fait une fois la page affichée (largeur réelle de l'écran)
-function showResult(){model=compute(cur);wishNote();{const u=$("#upg");if(u) u.hidden=!(cur&&(+cur.pv||1)<8&&/^(pp|r1|r2)$/.test(cur.type)&&!cur.cp)}if(location.hash==="#resultat") renderPlan();else{location.hash="resultat";setTimeout(renderPlan,0)}}
+function showResult(){model=compute(cur);wishNote();{const u=$("#upg");if(u) u.hidden=!(cur&&(+cur.pv||1)<9&&/^(pp|r1|r2)$/.test(cur.type)&&!cur.cp)}if(location.hash==="#resultat") renderPlan();else{location.hash="resultat";setTimeout(renderPlan,0)}}
 const variante=()=>{if(needVerif()) return;if(proGate(cur)||bigGate(cur)) return;if(!useQuota()) return limitReached();cur.seed=(cur.seed||1)+1;delete cur.ed;delete cur.edT;delete cur.lotK;SHOW3D=false;RTAB="plan";showResult();toast("Nouvelle variante générée");limitesAlert()};
 
 
@@ -8997,7 +9034,7 @@ function wizInit(){const f=$("#f");if(!f||!$("#wizhead")) return;
     if(WIZ.cur===2&&!pmOk()) return;
     e.hidden=true;wizSet(Math.min(3,WIZ.cur+1));top()});
   // « Pas d'idée ? » : une villa de 3 chambres dans la ville choisie, affichée tout de suite (ce n'est pas un plan du quota)
-  $("#wizex").addEventListener("click",()=>{cur=Object.assign({},DEF,EXAMPLES[0],{filled:true,pv:8,city:$("#city").value||DEF.city});writeForm(cur);
+  $("#wizex").addEventListener("click",()=>{cur=Object.assign({},DEF,EXAMPLES[0],{filled:true,pv:9,city:$("#city").value||DEF.city});writeForm(cur);
     level=null;SHOW3D=false;RTAB="plan";showResult();toast("Exemple : une villa sans étage de 3 chambres. Changez les réglages pour votre terrain.")})}
 // pictogrammes (sortes de bâtiments) et petits plans (dispositions), dessinés au trait comme le reste du site
 const CHIPI={
@@ -9063,7 +9100,7 @@ function drawAnim(host){const svg=host&&host.querySelector("svg");if(!svg||!svg.
   const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)) go()},{threshold:0.35});io.observe(host);
   // si l'on n'arrive jamais au plan, il s'affiche simplement
   tm=setTimeout(()=>{io.disconnect();A.forEach(a=>{try{a.finish()}catch(x){}})},30000)}
-$("#var2").onclick=variante;if($("#upg")) $("#upg").onclick=()=>{if(!confirm("Régénérer ce plan avec le nouveau moteur ? Vos réglages sont conservés, mais vos retouches faites à la main seront perdues. Les pièces auront des tailles plus réalistes et seront mieux reliées.")) return;cur.pv=8;delete cur.ed;delete cur.edT;delete cur.lotK;SHOW3D=false;RTAB="plan";showResult();toast("Plan mis à jour");limitesAlert()};edInit();e3Init();wishInit();lotInit();lotSync();wizInit();modeInit();chipIcons();moreInit();hint3DInit();
+$("#var2").onclick=variante;if($("#upg")) $("#upg").onclick=()=>{if(!confirm("Régénérer ce plan avec le nouveau moteur ? Vos réglages sont conservés, mais vos retouches faites à la main seront perdues. Les pièces auront des tailles plus réalistes et seront mieux reliées.")) return;cur.pv=9;delete cur.ed;delete cur.edT;delete cur.lotK;SHOW3D=false;RTAB="plan";showResult();toast("Plan mis à jour");limitesAlert()};edInit();e3Init();wishInit();lotInit();lotSync();wizInit();modeInit();chipIcons();moreInit();hint3DInit();
 $("#sheet").addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("[data-lot]");if(!g||!model||!model.site||model.type!=="cite"||level!==-1) return;e.stopPropagation();lotMenu(+g.dataset.lot,e.clientX,e.clientY)});
 $("#toprop2").onclick=()=>{location.hash="propositions"};
 document.querySelectorAll("#rtabs button").forEach(b=>b.onclick=()=>setRTab(b.dataset.rt));
@@ -9086,7 +9123,7 @@ const stG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},stS=(k,v
 const XP_BUD={"25":{max:25e6,txt:"moins de 25 millions"},"50":{max:50e6,txt:"25 à 50 millions"},"100":{max:100e6,txt:"50 à 100 millions"},"200":{max:200e6,txt:"100 à 200 millions"},"max":{max:Infinity,txt:"plus de 200 millions"},"?":{max:null,txt:""}};
 const XP_STD=["luxe","haut","std","eco"],XP_TYPES=["pp","r1","r2"];
 function xpParams(city,area,n,std,type,extra){const dm=dimsFrom(area,"rect",0),C=CITIES[city];
-  return Object.assign({},DEF,{area,shape:"rect",W:dm.W,D:dm.D,fw:0,city,cityU:true,zone:C.zone,or:"S",type,n,std,pm:PRICE[std],pmU:false,style:"auto",toit:"auto",inno:false,cov:0,...reculs(dm.W,dm.D),filled:true,pv:8,seed:1,garage:0,piscine:false},extra||{})}
+  return Object.assign({},DEF,{area,shape:"rect",W:dm.W,D:dm.D,fw:0,city,cityU:true,zone:C.zone,or:"S",type,n,std,pm:PRICE[std],pmU:false,style:"auto",toit:"auto",inno:false,cov:0,...reculs(dm.W,dm.D),filled:true,pv:9,seed:1,garage:0,piscine:false},extra||{})}
 // pièces réduites faute de place (note du moteur « Les pièces ont été réduites de 26 % »)
 const xpRed=m=>{let r=0;(m.notes||[]).forEach(x=>{const t=typeof x==="string"?x:(x&&x.t)||"",k=t.match(/réduites de (\d+)\s?%/);if(k) r=Math.max(r,+k[1])});return r};
 // le nombre d'étages : la maison la plus basse dont les pièces gardent leur taille (réduction de 10 % au plus)
