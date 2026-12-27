@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-1bUVLhtxyEvssi0aXz1ynPUcWKogKtJjx8TnZUorfNE=' 'sha256-ZitbGzhFkuLdxlG2FrL9zUQjKXDw/jLG9+lSYPYCsU8=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-BcTbB7Nfu+DF9WJid0jJJc07nAktYAxROrjrXoU++6M=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-1bUVLhtxyEvssi0aXz1ynPUcWKogKtJjx8TnZUorfNE=' 'sha256-vRDpLD3l0CPwqJPVaFyvjMIDszkm4yl9BXiZD89IXoI=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-W7Le3ZIfvBpozl/JMYnK+IhPrEuitjh7rCeDCIq60f8=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architmind CI · Plans de maison, coût des travaux et 3D</title>
@@ -1211,6 +1211,31 @@ button.nitem:hover,button.nitem:focus-visible{background:var(--soft);transform:n
 .cmanage{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .cmanage:hover{transform:none;box-shadow:none;color:var(--ink)}
 .cmanage:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* ---------- Confort au doigt (téléphone) ---------- */
+.app{overflow-x:clip}
+@media (max-width:760px),(max-height:520px){
+  .hqf label{padding:9px 12px 4px}.hqf input,.hqf select{height:34px;min-height:34px;font-size:16px}
+  .tabs button{min-height:40px;padding:6px 15px;font-size:13.5px}
+  .linkbtn{padding:11px 4px!important;display:inline-block}
+  #surfTab summary,#dossier summary{min-height:44px;display:flex;align-items:center}
+  .hqf-alt{padding:11px 0}
+  .stat small{font-size:12px;letter-spacing:.04em}
+  .fourch i{font-size:12px}
+  #res3d{display:flex;flex-direction:column}#res3d #hint3d{order:2;margin:12px 0 0}
+  .v3dr [data-r="hint"]{display:none}
+  .three .ctl{left:0;right:0;bottom:0;padding:10px 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .three .ctl::-webkit-scrollbar{display:none}
+  .three .ctl button{flex:none;min-height:42px;white-space:nowrap}
+  .sw{gap:10px}.v3d .sw button{width:38px;height:38px}
+  .v3dtop .tabs{width:100%;justify-content:space-between;border-radius:20px}.v3dtop .tabs button{flex:1 1 auto;padding:6px 9px}
+}
+/* téléphone couché : le nom reste entier à côté de la carte */
+@media (max-height:520px) and (min-width:701px){
+  .home.hero{min-height:400px}
+  .hero h1{font-size:clamp(48px,9cqw,110px)}
+  .hero .hcard{padding:14px}
+}
+@media (max-height:520px) and (orientation:landscape){.three{height:calc(100svh - 110px);min-height:240px}}
 </style>
 <script src="config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1414,7 +1439,7 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
       <button type="button" role="tab" data-ct="express" hidden style="display:none" aria-selected="false" aria-controls="xp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg>4 questions</button>
       <button type="button" role="tab" data-ct="modeles" aria-selected="false" aria-controls="mods" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 15.5l5-4.5 4 3.5 3-2.5 5 4"/><circle cx="15.5" cy="9" r="1.6"/></svg>Modèles</button>
       <button type="button" role="tab" data-ct="detail" aria-selected="false" aria-controls="f" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="ctl">Tous les réglages</span><span class="cts">Réglages</span></button>
-      <button type="button" role="tab" data-ct="dessin" aria-selected="false" aria-controls="drw" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Dessiner ou importer</button>
+      <button type="button" role="tab" data-ct="dessin" aria-selected="false" aria-controls="drw" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span class="ctl">Dessiner ou importer</span><span class="cts">Dessiner</span></button>
     </div>
     <div class="soft drw" id="drw" role="tabpanel" aria-label="Dessiner ou importer mon plan" hidden>
       <div class="dr-terr">
@@ -1994,7 +2019,7 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
     <nav class="fcol" aria-label="Découvrir"><h4>Découvrir</h4><a href="#accueil" data-en="Home">Accueil</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions fréquentes</a></nav>
     <div class="fcol"><h4>Couverture</h4><span><b class="nvilles">66</b> villes et communes</span><span>Côte d'Ivoire et Afrique de l'Ouest</span><span>De la villa à l'immeuble R+10</span></div>
     <div class="fbottom">
-      <span>© 2026 Architmind CI · v94 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
+      <span>© 2026 Architmind CI · v95 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
       <nav class="flegal" aria-label="Informations légales"><a href="conditions.html">Conditions d'utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="remboursement.html">Remboursement</a><a href="mentions-legales.html">Mentions légales</a></nav>
       <span class="pcredit">Photos d'illustration : Unsplash</span>
     </div>
@@ -6852,7 +6877,7 @@ function mount3D(el,m,o,st){
   }else{
     const dist=m.site?Math.max(big*0.6,HT*2.2,fitD/1.135):Math.max(big*1.3,HT*1.9),tx=X(m.bx+m.bw/2),tz=Z(m.by+m.bd/2),ty=Math.max(1.6,HT*0.38);
     controls.target.set(tx,ty,tz);if(m.site) cam.position.set(tx+dist*0.45,ty+dist*0.75,tz+dist*0.75);else if(st.mode==="ext"&&!m.pro&&!m.isTower) cam.position.set(tx+dist*0.5,ty+dist*0.27,tz+dist*0.88);else cam.position.set(tx+dist*0.55,ty+dist*0.42,tz+dist*0.9);
-    controls.maxPolarAngle=Math.PI*0.48;controls.minDistance=6;controls.maxDistance=Math.max(big*3.2,HT*4.5,fitD*1.6);
+    controls.maxPolarAngle=Math.PI*0.48;controls.minDistance=m.site||!(m.bw>0&&m.bd>0)?6:Math.max(6,Math.min(34,Math.hypot(m.bw,m.bd)/2+5));controls.maxDistance=Math.max(big*3.2,HT*4.5,fitD*1.6);
   }
   if(keep){cam.position.copy(keep.p);controls.target.copy(keep.t)}
   controls.autoRotate=!inside&&st.spin&&st.mode!=="edit"&&!matchMedia("(prefers-reduced-motion: reduce)").matches;controls.autoRotateSpeed=0.5;
@@ -9664,7 +9689,7 @@ let AM_MOD=null,AM_LOAD=null;
 function openModeler(){const host=$("#modeler-host");if(!host) return;
   if(!(typeof AUTH!=="undefined"&&AUTH.admin)){if(!AM_MOD) host.innerHTML='<p style="padding:24px;color:var(--muted)">Le modeleur n\'est pas encore ouvert au public.</p>';else AM_MOD.setActive(false);return}if(AM_MOD){AM_MOD.setActive(true);return}if(AM_LOAD) return;
   host.innerHTML='<p style="padding:24px;color:var(--muted)">Chargement du modeleur…</p>';
-  AM_LOAD=import("./modeler/modeler.js?v=94").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
+  AM_LOAD=import("./modeler/modeler.js?v=95").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
 function pauseModeler(){if(AM_MOD) AM_MOD.setActive(false)}
 function route(){
   let v=(location.hash||"").replace("#","");
