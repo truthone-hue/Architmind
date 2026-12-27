@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-9O1Bpe3LEbSzcWihdunRFb7AcyimC4weA2ep8q4IE9s=' 'sha256-ZitbGzhFkuLdxlG2FrL9zUQjKXDw/jLG9+lSYPYCsU8=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-nTePZRBEbgwQl14KEErEVUo8Z7viLADNUL+jCTWZTMI=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-IT38vVXFTUFbC25OHxwcz4Pns5s1FvXRUNPNYX1TJcQ=' 'sha256-ZitbGzhFkuLdxlG2FrL9zUQjKXDw/jLG9+lSYPYCsU8=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-2EP8rDemZcyx3CbYRTbTUu27rPQr7yudd+KXOGLfqd0=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architmind CI · Plans de maison, coût des travaux et 3D</title>
@@ -1976,7 +1976,7 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
     <nav class="fcol" aria-label="Découvrir"><h4>Découvrir</h4><a href="#accueil" data-en="Home">Accueil</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions fréquentes</a></nav>
     <div class="fcol"><h4>Couverture</h4><span><b class="nvilles">66</b> villes et communes</span><span>Côte d'Ivoire et Afrique de l'Ouest</span><span>De la villa à l'immeuble R+10</span></div>
     <div class="fbottom">
-      <span>© 2026 Architmind CI · v91 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
+      <span>© 2026 Architmind CI · v92 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a></span>
       <nav class="flegal" aria-label="Informations légales"><a href="conditions.html">Conditions d'utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="remboursement.html">Remboursement</a><a href="mentions-legales.html">Mentions légales</a></nav>
       <span class="pcredit">Photos d'illustration : Unsplash</span>
     </div>
@@ -3119,7 +3119,7 @@ function cols11(W,c){const t=c.reduce((s,k)=>s+k.t,0),mn=c.reduce((s,k)=>s+k.m,0
   const s=w.reduce((a,b)=>a+b,0);if(Math.abs(s-W)>0.02){const i=c.reduce((b,k,j)=>w[j]>w[b]&&!k.fix?j:b,0);w[i]+=W-s;if(w[i]<c[i].m-0.01) return null}return w}
 // E : maison à étage en volumes décalés. L'étage couvre le noyau ; à côté, le séjour (ou le garage) sort en rez-de-chaussée avec un toit-terrasse, et un patio derrière
 function decale11(p,P,B,W,opt,cw0){let av=opt>=40?1.5:0;opt%=40;const q=v=>Math.round(v*1000)/1000,all=P.day.flatMap(i=>i.grp||[i]),GA=all.find(i=>i.n==="Garage"),TE=all.find(i=>i.n==="Terrasse"),gw=GA?(GA.a>20?5.6:3.3):0,cw=cw0?Math.max(gw,cw0/10):0;if(!cw&&!av) return null;const dev=!cw&&GA;if(dev) av=5.3;const W1=q(W-cw);if(W1<6.4||W>B.bwMax+0.01) return null;
-  const P1=GA?Object.assign({},P,{day:all.filter(i=>i!==GA)}):P,R=recipe11(Object.assign({},p,{_rc:"D:"+W1+":"+opt+(/:v$/.test(p._rc)?":v":""),garage:0}),P1,av?Object.assign({},B,{bdMax:B.bdMax-av}):B);if(!R) return null;const bx=B.rl+(B.bwMax-W)/2,by=R.by-av,H=R.bd,sh=4.4,y2=by+H-sh,y1=y2-(W1<11?1.1:1.2),dx=bx+cw-R.bx,X0=bx+cw,E=0.03;
+  const P1=GA?Object.assign({},P,{day:all.filter(i=>i!==GA)}):P,R=recipe11(Object.assign({},p,{_rc:"D:"+W1+":"+opt+(/:v$/.test(p._rc)?":v":""),garage:0,_e:1}),P1,av?Object.assign({},B,{bdMax:B.bdMax-av}):B);if(!R) return null;const bx=B.rl+(B.bwMax-W)/2,by=R.by-av,H=R.bd,sh=4.4,y2=by+H-sh,y1=y2-(W1<11?1.1:1.2),dx=bx+cw-R.bx,X0=bx+cw,E=0.03;
   R.levels.forEach(L=>L.forEach(r=>{r.x=q(r.x+dx);r.y=q(r.y-av)}));const G=R.levels[0],put=(L,n,t,x,y,w,h)=>L.push({n,t,a:0,x:q(x),y:q(y),w:q(w),h:q(h)});
   if(cw){const f=G.findIndex(r=>r.n==="Terrasse"&&Math.abs(r.y-y2)<E),S=G.find(r=>r.n==="Séjour");if(f>=0){const t=G[f];S.w=q(S.w+S.x-t.x);S.x=t.x;G.splice(f,1)}if(Math.abs(S.x-X0)>E) return null;
   let yc=y2;if(GA){put(G,"Garage","day",bx,y1+av,cw,by+H-y1);yc=y1+av}else{const w=S.w+cw,mx=7.5,k=w<=mx+0.2?0:Math.max(1.6,w-mx);if(k>Math.max(cw,6)+0.01) return null;S.x=q(bx+k);S.w=q(w-k);if(k&&TE) put(G,"Terrasse","out",bx,y2,k,sh);else if(k) return null}
@@ -3136,9 +3136,9 @@ function recipe11(p,P,B){{const z=String(p._rc).split(":");if(z[0]==="E") return
   const need=rcNeed11(p,P,B),H0=need/W,lv=[],X=dem13(p,P),SV=X&&X.sv?{n:"Ch. de service",o:"Douche service"}:null,CE=!!(X&&X.ce);let bad=false;
   const mk=()=>{const L=[];L.put=(n,x,y,w,h,ex)=>{if(!n){bad=true;return}const s=it(n);if(!(w>0.6&&h>0.6)) bad=true;const t=s?s.t:/^(SDB|Salle de bain|WC)/.test(n)?"wet":/^Vide sur séjour/.test(n)?"void":n==="Patio"?"patio":/^Ch/.test(n)?"night":/^(Balcon|Terrasse)/.test(n)?"out":"day";L.push(Object.assign({},s||{a:0},{n,t,x:q(x),y:q(y),w:q(w),h:q(h)},ex||{}))};return L};
   // chambres du niveau : parentale (avec sa salle de bain), chambres avec ou sans salle de bain à elles, salles de bain communes
-  let beds=P.night.filter(i=>/^Chambre/.test(i.n)).map(i=>{const k=i.n.split(" ")[1],o=P.night.find(z=>z.n==="SDB "+k&&(P.suites||z.own));return {n:i.n,o:o?o.n:null}}),par={n:"Ch. parentale",o:it("SDB parentale")?"SDB parentale":null,d:it("Dressing")?"Dressing":null},shared1=P.night.filter(i=>/^(SDB \d|Salle de bain)/.test(i.n)&&!beds.some(b=>b.o===i.n)).map(i=>i.n),BU=it("Bureau")?{n:"Bureau",o:null}:null,shared0=opt&4&&K!=="T"?[shared1[0]||"Salle de bain"]:shared1;
-  if(opt&4&&K!=="T"){if(p.suites) return null;beds.forEach(b=>b.o=null)}if(BU&&(K==="N"||K==="M")) beds.unshift(BU);
-  const lux=P.suites?1.12:1,CH={m:2.8,t:3.1*lux},PA={m:3.2,t:3.9*lux},BA={m:1.7,t:1.9,M:2.4},ST2={m:2,t:2.2,M:2.8};
+  let beds=P.night.filter(i=>/^Chambre/.test(i.n)).map(i=>{const k=i.n.split(" ")[1],o=P.night.find(z=>z.n==="SDB "+k&&(P.suites||z.own));return {n:i.n,o:o?o.n:null}}),par={n:"Ch. parentale",o:it("SDB parentale")?"SDB parentale":null,d:it("Dressing")?"Dressing":null},shared1=P.night.filter(i=>/^(SDB \d|Salle de bain)/.test(i.n)&&!beds.some(b=>b.o===i.n)).map(i=>i.n),BU=it("Bureau")?{n:"Bureau",o:null}:null,shared0=opt&4&&K!=="T"&&K!=="S"?[shared1[0]||"Salle de bain"]:shared1;
+  if(opt&4&&K!=="T"&&K!=="S"){if(p.suites) return null;beds.forEach(b=>b.o=null)}if(BU&&(K==="N"||K==="M")) beds.unshift(BU);
+  const V14=+p.pv>=14,VC=V14&&B.bdMax<13.2,fin=V14&&K==="D"&&W<8.2,lux=P.suites?1.12:1,CH={m:fin?2.65:2.8,t:3.1*lux},PA={m:fin?3:3.2,t:3.9*lux},BA={m:fin?1.55:1.7,t:1.9,M:2.4},ST2={m:fin?1.75:2,t:2.2,M:2.8};
   // rangée de chambres : colonnes de gauche à droite ; right : pièces d'eau au bout droit, au-dessus de celles du bas
   const night=(bs,pa,sh,right)=>{const c=[],own=bs.filter(b=>b.o),no=bs.filter(b=>!b.o),S2=sh.slice(),bed=(n,z)=>Object.assign({r:[n]},z);no.forEach((b,i)=>{c.push(bed(b.n,CH));if(i===0&&S2.length>1) c.push(bed(S2.pop(),BA))});
     let last=null;for(let i=0;i<own.length;i+=2){if(own[i+1]) c.push(bed(own[i].n,CH),bed([own[i].o,own[i+1].o],ST2),bed(own[i+1].n,CH));else last=own[i]}
@@ -3168,20 +3168,20 @@ function recipe11(p,P,B){{const z=String(p._rc).split(":");if(z[0]==="E") return
     if(it("WC")){L.put("Dégagement",xp,z,C,hw);const w=wR-C;if(w<=2.8) L.put("WC",xp+C,z,w,hw);else{L.put("WC",xp+C,z,1.6,hw);L.put("Rangement",xp+C+1.6,z,w-1.6,hw)}}const zs=it("WC")?z+hw:z;L.put("Séjour",xp,zs,wR,H-zs);
     const hK=GA?hD-5.1:hD*0.47;if(GA){if(xp<gw+2.7||hK<2.3) return null;L.put("Garage",0,z+hK,gw,hD-hK);L.put("Cuisine",0,z,xp,hK);L.put(REP,gw,z+hK,xp-gw,hD-hK)}
     else{L.put("Cuisine",0,z,xp,hK);const wT=TE&&xp>=4.7?Math.min(2.6,xp-2.8):0;L.put(REP,wT,z+hK,xp-wT,hD-hK);if(wT) L.put("Terrasse",0,z+hK,wT,hD-hK)}lv.push(L)}
-  else if(K==="D"){const sw=2.2,sh=4.4;ST=1;H=Math.max(sh+C+3.1,Math.min(B.bdMax,H0,sh+C+3.9));if(X&&opt&16) H=Math.max(sh+C+3.1,Math.min(H,B.bdMax-5.3-(X.bas>1||opt&8?C:0)));else if(X&&X.bas&&opt&8&&W<11) H=Math.min(H,sh+C+3.55);const hN=H-sh-C,y1=hN,y2=hN+C,xs=W-sw;if(H>B.bdMax+0.01) return null;
+  else if(K==="D"){const sw=2.2,sh=V14&&!p._e&&B.bdMax<8.6?Math.max(4,B.bdMax-4.2):4.4;ST=1;H=Math.max(sh+C+3.1,Math.min(B.bdMax,H0,sh+C+3.9));if(X&&opt&16) H=Math.max(sh+C+3.1,Math.min(H,B.bdMax-5.3-(X.bas>1||opt&8?C:0)));else if(X&&X.bas&&opt&8&&W<11) H=Math.min(H,sh+C+3.55);const hN=H-sh-C,y1=hN,y2=hN+C,xs=W-sw;if(H>B.bdMax+0.01) return null;
     let low=null,pa=par,shU=shared0.slice(),W0=null;const LW=[],buH=BU&&p.bureauEt;
     if(X){if(X.par){LW.push({n:par.n,o:par.o?[par.o,par.d].filter(Boolean):["SDB parentale"],p:1});pa=null}
       const au=opt&16?(X.bas?0:1)+(opt&8?1:0):0;if(au&&beds.length<au+1) return null;for(let k=0;k<X.ch+au;k++){let i=beds.map(b=>!b.o).lastIndexOf(true);if(i<0) i=beds.length-1;if(i<0) break;const b=beds.splice(i,1)[0];LW.push({n:b.n,o:[b.o||(!beds.some(z=>!z.o)&&shU.length?shU.pop():"SDB "+b.n.split(" ")[1])]})}
       if(X.amis) LW.push({n:"Chambre d'amis",o:["SDB amis"]});if(SV) LW.push({n:SV.n,o:[SV.o]});if(!beds.some(z=>!z.o)&&(pa?pa.o:1)) shU=[];
       if(X.salon) beds.unshift({n:"Séjour étage",o:null,x:1});if(BU){BU.x=1;if(opt&16&&!buH&&W<9.2) LW.push({n:"Bureau",o:[]})}}
     if(LW.length){W0=bas13();if(!W0) return null}else if(opt&16) return null;
-    function bas13(){if(!REP||!(opt&24)) return null;if(buH) beds.unshift(BU);const L=mk(),wm=GA?gw:0,br=BU&&!buH&&!LW.some(z=>z.n==="Bureau")?BU:null,col=z=>z.p?{m:3.2,t:3.7,M:4.7,n:z.n}:{m:2.7,t:3.1,M:4.2,n:z.n},eau=o=>o.length>1?{m:1.8,t:2,M:2.5,n:o}:{m:1.65,t:1.85,M:2.3,n:o};
+    function bas13(){if(!REP||!(opt&24)) return null;if(buH) beds.unshift(BU);const L=mk(),wm=GA?gw:0,br=BU&&!buH&&!LW.some(z=>z.n==="Bureau")?BU:null,col=z=>z.p?{m:VC?3:3.2,t:3.7,M:4.7,n:z.n}:{m:2.7,t:3.1,M:4.2,n:z.n},eau=o=>o.length>1?{m:1.8,t:2,M:2.5,n:o}:{m:VC?1.55:1.65,t:1.85,M:2.3,n:o};
       L.put("Escalier",xs,y2,sw,sh);if(it("WC")) L.put("WC",xs,y1,sw,C);else L.put("Dégagement",xs-0.001,y1,sw,C);L.put("Dégagement",wm,y1,xs-wm,C);if(GA) L.put("Garage",0,y1,gw,C+sh);if(xs-wm<3.7) return null;
       const f=!GA&&TE&&xs>=5.9&&!(opt&16)?Math.min(3.6,Math.max(xs*0.28,xs-7.4)):0;L.put("Séjour",wm+f,y2,xs-wm-f,sh);if(f) L.put("Terrasse",0,y2,f,sh);
       // chambres du bas en colonnes ; deux chambres voisines partagent la colonne des salles d'eau
       const suite=l=>{const c=[];for(let i=0;i<l.length;i++){const a=l[i],b=l[i+1];if(b&&a.o.length===1&&b.o.length===1){c.push(col(a),eau([a.o[0],b.o[0]]),col(b));i++}else{c.push(col(a));if(a.o.length) c.push(eau(a.o))}}return c};
       const pose=(c,x,y,w,h)=>{const ws=cols11(w,c);if(!ws) return false;c.forEach((k,i)=>{if(k.f) k.f(x,ws[i]);else if(Array.isArray(k.n)){if(k.n.length>1){if(h<3.1) bad=true;L.put(k.n[0],x,y,ws[i],h/2);L.put(k.n[1],x,y+h/2,ws[i],h/2)}else L.put(k.n[0],x,y,ws[i],h)}else{L.put(k.n,x,y,ws[i],h);if(k.v!==0&&y<0.01&&!(opt&16)&&Math.min(x+ws[i],xs)-Math.max(x,wm)<0.95) bad=true}x+=ws[i]});return true};
-      const cu={m:2.5,t:2.8,M:4.2,n:"Cuisine",v:0},ce=CE?[{m:1.3,t:1.4,M:1.8,n:["Cellier"]}]:[],rp={m:2.65,t:3,M:4.2,n:REP},bu=br?[{m:2.5,t:2.8,M:3.8,n:"Bureau"}]:[];
+      const cu={m:VC?2.3:2.5,t:2.8,M:4.2,n:"Cuisine",v:0},ce=CE?[{m:1.3,t:1.4,M:1.8,n:["Cellier"]}]:[],rp={m:VC?2.55:2.65,t:3,M:4.2,n:REP},bu=br?[{m:2.5,t:2.8,M:3.8,n:"Bureau"}]:[];
       if(!(opt&16)){const g=suite(LW);if(!pose(GA?[...ce,cu,rp,...bu,...g]:[...g,...bu,rp,cu,...ce],0,0,W,hN)) return null;return bad?null:L}
       // aile basse côté jardin : une galerie longe un patio et mène aux chambres du bas
       if(GA||LW.length>2) return null;const two=LW.length===2,g=suite(LW),hG=two?C:0,hx0=Math.min(5.8+hG,B.bdMax-H);if(hx0<4.75+hG) return null;const hR=hx0-hG>=5.5?3.2:3,hP=Math.min(two?2.1:2.6,hx0-hG-hR+0.001),hx=hP+hG+hR;if(H+hx>B.bdMax+0.01) return null;
@@ -3213,6 +3213,22 @@ function recipe11(p,P,B){{const z=String(p._rc).split(":");if(z[0]==="E") return
     const xp=a+C;if(td) L.put("Terrasse",xp,y2-td,pw,td);L.put("Patio",xp,y1,pw,hm-td,{t:"patio"});if(side){const h=side.o?hm-1.75:hm;L.put(side.n,xp+pw,y1,b,h);if(side.o) L.put(side.o,xp+pw,y1+h,b,1.75)}
     const re=o4?1.5:0,wG=GA?gw:0,ck=mid?a:0,c=[{m:3,t:3.7*bg,M:4.8,r:["r"]},{m:4.1,t:5.4*bg,M:(hF)*1.72,r:["s"]}],w=cols11(W-wG-ck,c);if(!w) return null;if(w[1]>hF*1.75||w[0]>5.2) return null;
     if(ck) L.put("Cuisine",0,y2,ck,hF-re);L.put(REP,ck,y2,w[0],hF-re);L.put("Séjour",ck+w[0],y2,w[1],hF);if(GA) L.put("Garage",W-wG,y2,gw,hF);if(re){if(TE&&!td) L.put("Terrasse",0,H-re,ck+w[0],re);else L.put("Jardin",0,H-re,ck+w[0],re,{t:"patio"})}lv.push(L)}
+  // S (plans version 14) : maison en L pour terrain peu profond. Rangée de chambres au fond, une chambre avec sa salle de bain sur le côté, séjour au creux du L.
+  // options : 1 = une chambre d'enfant sur le côté (sinon les parents), 2 = salle de bain commune près des WC, 4 = séjour en façade sur toute la largeur, 8 = garage devant l'aile, 16 = une salle de bain commune au lieu d'une par chambre, 32 = WC dans la rangée du fond
+  else if(K==="S"){if(!REP||SV||par.d&&opt&1) return null;if(opt&16){if(!beds.some(b=>b.o)) return null;beds.forEach(b=>{b.o=null})}const bs=beds.slice(),sh=opt&16?[shared1[0]||"Salle de bain"]:shared0.slice(),wr=opt&32&&it("WC"),o4=opt&4,o8=opt&8,Cc=1.1;if(BU) bs.unshift(BU);let wi=null,pa=par;if(opt&1){let i=bs.map(b=>!!b.o&&b!==BU).lastIndexOf(true);if(i<0) i=bs.length-1;if(i<0||bs[i]===BU) return null;wi=bs.splice(i,1)[0]}else{wi=par;pa=null}
+    if(!bs.length&&!pa) return null;if(o8&&(!GA||wi.o)||!o8&&GA) return null;const eb=opt&2?sh.shift():null;if(opt&2&&!eb) return null;
+    const mn={2.8:2.7,3.2:3.1,1.7:1.55,2:1.8},cR=night(bs,pa,sh,0).map(k=>Object.assign(k,{m:mn[k.m]||k.m}));if(wr){if(eb) return null;cR.unshift({m:1.15,t:1.2,M:1.3,r:["WC"]})}const ws=cols11(W,cR);if(!ws) return null;
+    const bw=Math.min(...cR.map((k,i)=>/^(Ch|Bur)/.test(k.r[0])&&k.r.length===1?ws[i]:9)),two=cR.some(k=>k.r.length===2),hN0=Math.max(two?3.15:3.05,Math.min(4,8.4/(bw-0.15)+0.15)),hw=eb?1.55:wr||!it("WC")?0:1.25;
+    const wM0=wi===par?3.1:2.8,bath=wi.o?1.6:0,hWing=(o8?5.1+3.1:3.2+bath),dMin=Math.max(hWing,o4?hw+2.1+3.15:hw+2.1+2.3),mnH=hN0+Cc+dMin;if(mnH>B.bdMax+0.01) return null;H=Math.min(B.bdMax,Math.max(mnH,Math.min(Math.max(H0,mnH+0.6),mnH+3)));
+    const e=H-mnH,hN=Math.min(4.3,hN0+Math.min(e,0.5)*0.5+Math.max(0,e-0.5)*0.25),hD=H-hN-Cc,y=hN+Cc,L=mk();if(hD>9) return null;
+    const cD=o4?[{m:Math.max(wM0,o8?gw:0),t:3.5,M:4.3},{m:5.2,t:6.4}]:[{m:Math.max(wM0,o8?gw:0),t:3.5,M:4.3},{m:3.9,t:4.8,M:6.6},{m:eb?3:2.7,t:3.2,M:4.2}],wd=cols11(W,cD.map((k,i)=>i!==1&&W>14?Object.assign(k,{M:i?5.2:4.6}):k));if(!wd||wd[1]>8) return null;
+    drop(L,cR,0,0,W,hN);L.put("Dégagement",0,hN,W,Cc);const wg=wd[0];
+    if(o8){const h=hD-5.3>3.1?hD-5.3:hD-5.1;L.put(wi.n,0,y,wg,h);L.put("Garage",0,y+h,wg,hD-h)}
+    else{let hT=0,hB=wi.o?Math.min(2.1,Math.max(1.6,hD*0.26)):0;const libre=hD-hB;if(TE&&libre-1.5>=3.2) hT=Math.min(2.4,Math.max(1.5,libre-4.2));else if(libre>4.9) hT=Math.max(1.3,libre-4.6);
+      const hC=hD-hB-hT;L.put(wi.n,0,y,wg,hC);if(hB){if(wi===par&&par.d&&wg>=3.4){L.put(wi.o,0,y+hC,wg*0.52,hB);L.put(par.d,wg*0.52,y+hC,wg*0.48,hB)}else L.put(wi.o,0,y+hC,wg,hB)}if(hT) L.put("Terrasse",0,y+hC+hB,wg,hT)}
+    const wc=(x,w)=>{if(wr) return;if(eb){if(it("WC")){L.put(eb,x+1.15,y,w-1.15,hw);L.put("WC",x,y,1.15,hw)}else L.put(eb,x,y,w,hw)}else if(it("WC")){if(w<=2.75) L.put("WC",x,y,w,hw);else{L.put("WC",x,y,1.6,hw);L.put("Rangement",x+1.6,y,w-1.6,hw)}}},h0=wr?0:eb||it("WC")?hw:0;
+    if(o4){const wk=Math.max(eb?3:2.6,Math.min(3.3,wd[1]*0.48)),xk=W-wk,hK=Math.max(2.1,Math.min(3.2,(hD-h0)*0.42,hD-h0-3.15)),hS=hD-h0-hK;if(hS<3.14) return null;wc(xk,wk);L.put("Cuisine",xk,y+h0,wk,hK);L.put(REP,wg,y,xk-wg,h0+hK);L.put("Séjour",wg,y+h0+hK,wd[1],hS)}
+    else{const x=wg+wd[1],k=(hD-h0)*0.47;L.put("Séjour",wg,y,wd[1],hD);wc(x,wd[2]);L.put("Cuisine",x,y+h0,wd[2],k);L.put(REP,x,y+h0+k,wd[2],hD-h0-k)}lv.push(L)}
   else return null;
   if(CE&&lv.length&&!bad&&!lv[0].some(o=>o.n==="Cellier")){const L=lv[0],g=L.find(o=>o.n==="Rangement"&&o.w*o.h>=1.6),k=L.find(o=>o.n==="Cuisine"),d=L.find(o=>o.n===REP);if(g) g.n="Cellier";else if(!k||!d) return null;else{const c=1.3,hz=k.w>=k.h;if((hz?k.w:k.h)-c<2.3) return null;const o=Object.assign({},k,{n:"Cellier",t:"day",a:4});
     if(hz){o.w=c;if(d.x+d.w/2<k.x+k.w/2) o.x=q(k.x+k.w-c);else k.x=q(k.x+c);k.w=q(k.w-c)}else{o.h=c;if(d.y+d.h/2<k.y+k.h/2) o.y=q(k.y+k.h-c);else k.y=q(k.y+c);k.h=q(k.h-c)}L.push(o)}}
@@ -3221,11 +3237,12 @@ function rcNeed11(p,P,B){const s=a=>a.reduce((t,i)=>t+i.a,0),plot=B.W*B.D,mx=B.b
 function miss11(m,n){const p=m.p,P=program(+(n||p.n)||3,p.std,p.style||"tropical",p),N=m.levels.flat().map(r=>r.n),hi=P.suites||/haut|luxe/.test(p.std);let s=0;if(+p.pv>=12&&P.day.some(i=>(i.grp||[i]).some(z=>z.n==="Bureau"))&&!N.includes("Bureau")) s+=25;const X=dem13(p,P);if(X){const G=m.levels[0].map(r=>r.n);if(X.amis&&!N.includes("Chambre d'amis")) s+=25;if(X.sv&&!N.includes("Ch. de service")) s+=25;if(X.ce&&!N.includes("Cellier")) s+=12;if(X.salon&&!N.includes("Séjour étage")) s+=15;if(X.par&&!G.includes("Ch. parentale")) s+=25;s+=25*Math.max(0,X.ch-G.filter(n=>/^Chambre \d/.test(n)).length)}P.night.forEach(i=>{if(/^(SDB|Salle de bain)/.test(i.n)&&!N.includes(i.n)) s+=i.n==="SDB parentale"?9:hi?5:3});
   const B={W:p.W,D:p.D,bwMax:Math.max(4,p.W-2*p.rl),bdMax:Math.max(4,p.D-p.ra-p.rl)},r=m.levels[0].reduce((t,z)=>t+(z.t==="patio"?0:z.w*z.h),0)/rcNeed11(p,P,B);if(r<0.85) s+=(0.85-r)*45;if(r>1.25) s+=Math.min(8,(r-1.25)*20);return s}
 function rcList11(p){const P=program(+p.n||3,p.std,p.style||"tropical",p);if(!rcOk11(p,P)) return [];const wM=Math.max(4,p.W-2*p.rl),out=[],pp=p.type==="pp",n=+p.n||3;
-  const X=dem13(p,P),bh=p.type!=="pp"&&p.bureauEt&&P.day.some(i=>(i.grp||[i]).some(z=>z.n==="Bureau")),bu=!bh&&P.day.some(i=>(i.grp||[i]).some(z=>z.n==="Bureau")),lg=[];for(let w=7.4;w<=Math.min(wM,22)+0.001;w+=w<13?0.4:0.8) lg.push(Math.round(w*10)/10);if(wM>=7.4&&wM<11&&wM-lg[lg.length-1]>0.09) lg.push(Math.floor(wM*10)/10);
+  const X=dem13(p,P),bh=p.type!=="pp"&&p.bureauEt&&P.day.some(i=>(i.grp||[i]).some(z=>z.n==="Bureau")),bu=!bh&&P.day.some(i=>(i.grp||[i]).some(z=>z.n==="Bureau")),lg=[];for(let w=7.4;w<=Math.min(wM,22)+0.001;w+=w<13?0.4:0.8) lg.push(Math.round(w*10)/10);if(wM>=7.4&&wM<(+p.pv>=14?13:11)&&wM-lg[lg.length-1]>0.09) lg.push(Math.floor(wM*10)/10);
   if(X&&!pp){const et=wM<13&&n>=4?[22,24,28,30]:[],os=!X.bas&&!X.salon?(et.length?[16,20,...et]:[]):X.bas?[8,10,12,16,18,20,...et]:bu?[8,10,12,14,...(et.length?[16,20,...et]:[])]:[0,1,2,3,4,6,...(et.length?[16,20,...et]:[])];for(const v of lg.filter((_,i)=>lg.length<9||i%2===lg.length%2||i===lg.length-1)){os.forEach(o=>{out.push("D:"+v+":"+o,"E:"+v+":"+(o+40));if(v>=9) (v<11?[21,27]:[27,33]).forEach(c=>out.push("E:"+v+":"+(c*100+o),"E:"+v+":"+(c*100+o+40)))})}if(X.salon) return out;if(X.bas) return p.std!=="eco"&&n<=4?out.concat(out.filter(k=>!(+k.split(":")[2]%100%40&2)).map(k=>k+":v")):out}
   for(const v of lg){(bu&&!pp?["D:8","D:10","D:12","D:14"]:pp?["T:0","T:16","T:2","T:4","N:0","M:0","M:4"]:n>=4?["D:0","D:1","D:2","D:3","D:4","D:6","D:8","D:10","D:12","D:14"]:["D:0","D:1","D:2","D:6"]).forEach(k=>out.push(k.split(":")[0]+":"+v+":"+k.split(":")[1]));
     if(pp){if(v>=8.8&&v<=18) [0,1,4,5,8,9,12,13].forEach(o=>out.push("P:"+v+":"+o))}
     else{(bh?[40,41,42,43,46]:bu?[48,50,52,54]:n>=4?[40,42,46,48,50,54,41,43,47,49,51]:[41,43,40,46]).forEach(o=>out.push("E:"+v+":"+o));if(v>=9) (v<11?[21,27]:[27,33]).forEach(c=>(bh?[1,3,5,7]:bu?[8,10,12,14]:n>=4?[1,3,5,7,9,11,13]:[1,3]).forEach(o=>out.push("E:"+v+":"+(c*100+o),"E:"+v+":"+(c*100+o+40))))}}
+  if(+p.pv>=14&&pp) [...new Set([...lg,Math.floor(wM*10)/10])].filter(v=>v>=8.2&&v<=19).forEach(v=>(p.garage&&!p.garageOuvert?[8,9,10,11,12,13]:[0,1,2,3,4,5,6,7,36,37]).forEach(o=>{out.push("S:"+v+":"+o);if(P.suites&&o<32) out.push("S:"+v+":"+(o+16))}));
   if(X&&pp) lg.forEach(v=>{if(v>=7.2&&v<=10.4) out.push("N:"+v+":1")});
   if(X&&!pp&&p.std!=="eco"&&n<=4&&!X.salon) out.push(...out.filter(k=>/^[DE]/.test(k)&&(!(+k.split(":")[2]%40%4&2)||n<=3)&&!(+k.split(":")[2]%100%40&2)).map(k=>k+":v"));
   return out}
@@ -3235,14 +3252,14 @@ const bon11=(rc,p)=>{const b=/^[PE]/.test(rc)?neuf11(p):0,o=+rc.split(":")[2];if
 let N11=5,B11=400;
 const _G7=new Map(),DROP7=["Salon TV","Cellier","Cuisine africaine","Bureau"];
 function plan7(p){const src=Object.assign({},p);delete src.ed;delete src.edT;delete src.lotK;const key=JSON.stringify(src),WANT=[...program(+p.n||3,p.std,p.style||"tropical",src).day.flatMap(i=>i.grp||[i]).map(i=>i.n),...(p.type!=="pp"&&opt8(p,"amis")?["Chambre d'amis"]:[])].filter(n=>n!=="Garage"&&n!=="Entrée"),sd=+p.seed||1,n0=+p.n||0;
-  const run=ov=>{const c=run1(ov);if(c&&ov._rc){c.sc-=bon11(ov._rc,src);if(+src.pv>=13){const o=_OC;_OC=new Map();try{c.sc+=(100-grand13(c.mm).n)*0.14}finally{_OC=o}if(/:v$/.test(ov._rc)){const v=c.mm.levels[1]&&c.mm.levels[1].find(r=>r.t==="void"),S=c.mm.levels[0].find(r=>r.n==="Séjour");if(!v||!S||v.x<S.x-0.3||v.x+v.w>S.x+S.w+0.3||v.y<S.y-0.3||v.y+v.h>S.y+S.h+0.3) return null;c.sc-=src.std==="std"?2:4}}}return c},run1=ov=>{const mm=computeBase(Object.assign({},src,ov,{_v7:1}));if(!mm) return null;const pb=planCheck(mm);if(overlap7(mm)) pb.push("pièces superposées ou hors de la maison");const have=new Set(mm.levels.flatMap(L=>L.map(r=>r.n)));let s=WANT.reduce((t,n)=>t+(have.has(n)||(n==="Espace repas"&&have.has("Salle à manger"))||(+src.pv>=8&&n==="Salle à manger"&&have.has("Espace repas"))?0:/^(Salle à manger|Espace repas)$/.test(n)?(+src.pv>=8?30:12):/^(Chambre d'amis|WC)$/.test(n)?8:n==="Terrasse"?(V11?4:2):3.5),0);if(V11) s+=miss11(mm,ov.n);mm.levels.forEach(L=>L.forEach(r=>{s+=pen7(r);delete r._r}));
+  const run=ov=>{const c=run1(ov);if(c&&ov._rc){c.sc-=bon11(ov._rc,src);if(+src.pv>=13){const o=_OC;_OC=new Map();try{c.sc+=(100-grand13(c.mm).n)*0.14}finally{_OC=o}if(/:v$/.test(ov._rc)){const v=c.mm.levels[1]&&c.mm.levels[1].find(r=>r.t==="void"),S=c.mm.levels[0].find(r=>r.n==="Séjour");if(!v||!S||v.x<S.x-0.3||v.x+v.w>S.x+S.w+0.3||v.y<S.y-0.3||v.y+v.h>S.y+S.h+0.3) return null;c.sc-=src.std==="std"?2:4}}}return c},run1=ov=>{const mm=computeBase(Object.assign({},src,ov,{_v7:1}));if(!mm) return null;const pb=planCheck(mm);if(overlap7(mm)) pb.push("pièces superposées ou hors de la maison");const have=new Set(mm.levels.flatMap(L=>L.map(r=>r.n)));let s=WANT.reduce((t,n)=>t+(have.has(n)||(n==="Espace repas"&&have.has("Salle à manger"))||(+src.pv>=8&&n==="Salle à manger"&&have.has("Espace repas"))?0:/^(Salle à manger|Espace repas)$/.test(n)?(+src.pv>=8?30:12):/^(Chambre d'amis|WC)$/.test(n)?8:n==="Terrasse"?(V11?4:2):3.5),0);if(V11) s+=miss11(mm,ov.n);if(+src.pv>=14){const F=mm.levels.flat(),nc=F.filter(r=>/^(Ch\. parentale|Chambre \d)/.test(r.n)).length;s+=30*Math.max(0,(ov.n||n0)-nc);if(/^S/.test(ov._rc||"")) s+=+ov._rc.split(":")[2]&32?4:1.5;F.forEach(r=>{if(/^(Ch\. parentale|Chambre)/.test(r.n)){const a=(r.w-0.15)*(r.h-0.15);if(a<8.1||Math.min(r.w,r.h)<2.5) s+=12;else if(a<9) s+=1.5}});if(light8(mm).no.some(n=>/^(Ch|Séjour|Cuisine|Bureau)/.test(n))) s+=15}mm.levels.forEach(L=>L.forEach(r=>{s+=pen7(r);delete r._r}));
     // niveau avec un vide (chambre retirée faute de place) : à éviter
     mm.levels.forEach(L=>{if(mm.bw*mm.bd-L.reduce((t,r)=>t+r.w*r.h,0)>0.6) s+=20});
     // pièce en plus que personne n'a demandée (rangement, bureau, dressing…) : à éviter
     // escalier qui ne part pas du couloir : à éviter
     if(+src.pv>=9&&src.type!=="pp"&&!stairU9(mm)) s+=25;
     if(+src.pv>=8){mm.levels.forEach(L=>L.forEach(r=>{if(/^(Rangement|Bureau|Dressing|Cellier|Salle de sport|Séjour étage|Salon détente)$/.test(r.n)&&!WANT.includes(r.n)&&!(r.n==="Bureau"&&src.bureauEt)&&!(r.n==="Séjour étage"&&src.salonEt)) s+=5}));if(pb.length<3) s+=light8(mm).sc;if(+src.pv>=10&&pb.length<3) s+=+src.pv>=11?flaw11(mm):flow10(mm).sc}
-    return {mm,ov,pb,sc:pb.length*100+s*1+planQuality(mm).length*6+(ov.garageOuvert?25:0)+(ov.n?25*(n0-ov.n):0)+Math.abs(Math.log(ov._as||1))*0.5+(1-(ov._fk||1))*3}};
+    return {mm,ov,pb,sc:pb.length*100+s*1+planQuality(mm).length*6+(ov.garageOuvert?+src.pv>=14&&/^S/.test(ov._rc||"")?12:25:0)+(ov.n?25*(n0-ov.n):0)+Math.abs(Math.log(ov._as||1))*0.5+(1-(ov._fk||1))*3}};
   const V10=+src.pv>=10,V11=+src.pv>=11,gene=V11?flaw11:mm=>flow10(mm).sc,SC=V11?score11:score10,fin10=(c,k)=>{const b=SC(c.mm);V11?fix11(c.mm,k):flowFix10(c.mm,k);c.sc+=SC(c.mm)-b;c.pb=planCheck(c.mm);if(overlap7(c.mm)) c.pb.push("pièces superposées ou hors de la maison");return c};
   let best,essais=0,lim=80,ov=_G7.get(key),pool=[];if(ov){best=run(ov);if(V10) fin10(best,ov._k||900)}else{
     const tryOv=o=>{const c=run(o);if(!c) return best;if(o._rc&&+o._rc.split(":")[2]&4&&src.std==="haut") c.sc+=6;essais++;if(V10){pool.push({ov:c.ov,sc:c.sc,pb:c.pb.length,key:c.mm.levels.map(L=>L.map(r=>r.n+Math.round(r.x*2)+"_"+Math.round(r.y*2)).join()).join("|")})}if(!best||c.sc<best.sc) best=c;return best};
@@ -3289,6 +3306,8 @@ function plan7(p){const src=Object.assign({},p);delete src.ed;delete src.edT;del
     if(dark) m.notes.push({t:"Une salle d'eau ou des toilettes n'ont pas de fenêtre : prévoyez un conduit d'aération jusqu'au toit ou un extracteur d'air."});
     if(p.rl<1.9) m.notes.push({w:1,t:"Vos distances aux voisins sont inférieures à 1,90 m : beaucoup de règlements interdisent alors les fenêtres face au voisin. Vérifiez avant de construire."})}
   if(V10&&flow10(m).why.length) m.notes.push({w:1,t:"Sur ce plan, il faut traverser une pièce pour en rejoindre une autre, ou le séjour manque de lumière. Essayez une autre variante ou une chambre de moins."});
+  // plan faible : le client est prévenu clairement (plans version 14)
+  if(+src.pv>=14&&!m.cp&&src.type){const F=m.levels.flat(),net=q=>(q.w-0.15)*(q.h-0.15);if(F.some(q=>/^(Ch\. parentale|Chambre)/.test(q.n)&&(net(q)<8.5||Math.min(q.w,q.h)<2.5))) m.notes.push({w:1,t:"Plan de compromis : au moins une chambre est petite. Une chambre de moins, un étage ou un terrain plus grand donnera de meilleures pièces."});if(F.some(q=>q.n==="Séjour"&&(net(q)<14||Math.min(q.w,q.h)<2.8))) m.notes.push({w:1,t:"Plan de compromis : le terrain oblige à garder un séjour petit. Une chambre de moins, un étage ou un terrain plus grand donnera plus de place."});if(archi11(m).sc>=8||F.some(q=>/^(SDB|Salle de bain)/.test(q.n)&&(net(q)<2.4||Math.min(q.w,q.h)<1.35))) m.notes.push({w:1,t:"Plan de compromis : certaines pièces sont mal proportionnées ou le couloir est trop long. Essayez une autre variante, une chambre de moins ou une autre forme de maison."})}
   // retouches faites à la main : appliquées en dernier, sur le plan retenu
   if(p.ed){m.p.ed=p.ed;if(p.edT) m.p.edT=p.edT;if(p.lotK) m.p.lotK=p.lotK;(window.applyEd||(x=>x))(m)}
   return m}
@@ -5337,7 +5356,7 @@ function story(m){
   const months=Math.round(4+m.builtArea/45+(m.levels.length-1)*2+(m.pool?1:0));
   const sam=all.find(r=>r.n==="Salle à manger"),rep=all.find(r=>r.n==="Espace repas"),ideas=[];
   // plans version 2 : ce que le programme des pièces reprend des maisons réelles de ce niveau de finition
-  const prog=!(m.p.pv>=2)?"":m.p.pv>=8&&!m.cp?" "+({eco:"La maison va à l'essentiel : séjour, coin repas, cuisine, chambres et salle de bain.",std:"La maison va à l'essentiel : pièces de vie, chambres, salle de bain des parents et toilette des visiteurs.",haut:"Chaque chambre a sa salle de bain, sans pièce superflue.",luxe:"Chaque chambre a sa salle de bain, avec de très grandes pièces."}[m.std]||""):" "+({eco:`Comme dans les logements économiques, ${rep?"le séjour réunit salon et coin repas":"la maison n'a ni entrée ni buanderie"}${all.some(r=>r.n==="SDB parentale")?", la chambre des parents a sa salle d'eau et les autres chambres partagent une salle de bain":" et les chambres partagent une salle de bain"}.`,
+  const prog=!(m.p.pv>=2)?"":m.p.pv>=8&&!m.cp?" "+({eco:"La maison va à l'essentiel : séjour, coin repas, cuisine, chambres et salle de bain.",std:"La maison va à l'essentiel : pièces de vie, chambres, salle de bain des parents et toilette des visiteurs.",haut:"Chaque chambre a sa salle de bain, sans pièce superflue.",luxe:"Chaque chambre a sa salle de bain, avec de très grandes pièces."}[+m.p.pv>=14&&/haut|luxe/.test(m.std)&&all.filter(r=>/^(SDB|Salle de bain)/.test(r.n)).length<all.filter(r=>/^(Ch\. parentale|Chambre)/.test(r.n)).length?"std":m.std]||""):" "+({eco:`Comme dans les logements économiques, ${rep?"le séjour réunit salon et coin repas":"la maison n'a ni entrée ni buanderie"}${all.some(r=>r.n==="SDB parentale")?", la chambre des parents a sa salle d'eau et les autres chambres partagent une salle de bain":" et les chambres partagent une salle de bain"}.`,
     std:"Comme dans les villas de lotissement, la chambre des parents a sa salle de bain, la maison a sa buanderie et les visiteurs ont leur toilette.",
     haut:"Comme dans les villas haut standing, chaque chambre a sa salle de bain, la suite des parents a son dressing et la maison a son bureau.",
     luxe:"Comme dans les grandes villas, chaque chambre a sa salle de bain, une cuisine africaine double la cuisine principale et un salon familial s'ajoute au séjour."}[m.std]||"")
@@ -7167,7 +7186,7 @@ function readForm(){syncTower();unitSync();const area=Math.max(100,uV("#area",2)
 // choix d'une liste : une valeur venue des souhaits (« 7 classes ») est ajoutée à la liste si elle n'y est pas
 function selSet(id,v,lab){const e=$(id);v=String(v);if(![...e.options].some(o=>o.value===v)){const o=document.createElement("option");o.value=v;o.textContent=lab?lab(v):v;e.appendChild(o)}e.value=v}
 function writeForm(p){
-  formPv=p.filled?(p.pv||1):13;
+  formPv=p.filled?(p.pv||1):14;
   if(!p.area){p.area=Math.round(p.W*p.D);const r=p.D/p.W;p.shape=r<1.12?"carre":r<1.6?"rect":"long"}
   if(!p.city||!CITIES[p.city]) p.city=Object.keys(CITIES).find(k=>CITIES[k].zone===p.zone)||"grand-bassam";
   $("#unit").value=$("#unit").dataset.av=p.ft?"ft":"m";$("#dev").value=DEVS[p.dev]?p.dev:"XOF";$("#lieuT").value=p.lieuT||"";$("#city").value=p.city;uS("#area",p.area,2);const old=p.filled&&!(+p.pv>=8);uS("#ra",p.filled&&(p.raU||old)?p.ra:"");uS("#rl",p.filled&&(p.rlU||old)?p.rl:"");$("#ch").value=p.n;$("#std").value=p.std;if($("#cov")) $("#cov").value=p.filled&&p.cov===undefined?50:p.filled&&p.cov>0?p.cov:"";$("#pm").value=isF(p)?(p.pmU?p.pm:""):+p.pmL>0?p.pmL:"";if($("#wish")){$("#wish").value=p.wish||"";$("#wish").dispatchEvent(new Event("input"))}if(typeof pmHint==="function") pmHint();
@@ -8137,14 +8156,14 @@ function dossierSvgs(S,css){
   return {cover,cost,devis:devisPage,mats};
 }
 /* ---------- Accueil : exemples de plans ---------- */
-const EXAMPLES=[{type:"pp",n:3,seed:4,area:500,W:20,D:25},{type:"r1",n:4,seed:7,area:500,W:20,D:25},{type:"r2",n:5,seed:3,area:600,W:20,D:30}].map(e=>Object.assign(e,{cov:0,pv:13,inno:false}));
+const EXAMPLES=[{type:"pp",n:3,seed:4,area:500,W:20,D:25},{type:"r1",n:4,seed:7,area:500,W:20,D:25},{type:"r2",n:5,seed:3,area:600,W:20,D:30}].map(e=>Object.assign(e,{cov:0,pv:14,inno:false}));
 function renderExamples(){const g=document.getElementById("exgrid");if(!g) return;
   g.innerHTML=EXAMPLES.map((e,i)=>{let m;try{m=compute(Object.assign({},DEF,e))}catch(x){return ""}
     return `<article class="excard reveal d${i+1}"><div class="explan" aria-hidden="true">${drawTech(m,0,{thumb:true})}</div><div class="exin"><h3>${typeLabel(m.p)}</h3>
       <span class="exmeta">${m.n} chambres · ${fmt(m.builtArea)} m² · terrain de ${fmt(m.plot)} m² à ${m.lieu}</span>
       <div class="excost"><span>Coût estimé des travaux</span><b>${F(m.total)}</b></div>
       <button type="button" class="ghost" data-ex="${i}">Partir de cet exemple</button></div></article>`}).join("");
-  g.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{cur=Object.assign({},DEF,EXAMPLES[+b.dataset.ex],{filled:true,pv:13});writeForm(cur);location.hash="creation"});
+  g.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{cur=Object.assign({},DEF,EXAMPLES[+b.dataset.ex],{filled:true,pv:14});writeForm(cur);location.hash="creation"});
 }
 /* ---------- Page résultat : onglets ---------- */
 function syncRes(){
@@ -9511,7 +9530,7 @@ let AM_MOD=null,AM_LOAD=null;
 function openModeler(){const host=$("#modeler-host");if(!host) return;
   if(!(typeof AUTH!=="undefined"&&AUTH.admin)){if(!AM_MOD) host.innerHTML='<p style="padding:24px;color:var(--muted)">Le modeleur n\'est pas encore ouvert au public.</p>';else AM_MOD.setActive(false);return}if(AM_MOD){AM_MOD.setActive(true);return}if(AM_LOAD) return;
   host.innerHTML='<p style="padding:24px;color:var(--muted)">Chargement du modeleur…</p>';
-  AM_LOAD=import("./modeler/modeler.js?v=91").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
+  AM_LOAD=import("./modeler/modeler.js?v=92").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
 function pauseModeler(){if(AM_MOD) AM_MOD.setActive(false)}
 function route(){
   let v=(location.hash||"").replace("#","");
@@ -9547,7 +9566,7 @@ function citeHint(){const h=$("#citehint");if(!h) return;const p=readForm();if(p
 $("#f").addEventListener("input",()=>readForm());
 $("#f").addEventListener("submit",e=>{e.preventDefault();if(needVerif()) return;if(!formOk()) return;if(proGate(readForm())||bigGate(readForm())) return;if(!useQuota()) return limitReached();const s=cur.seed;cur=applyWish(readForm());cur.seed=s;writeForm(cur);level=null;SHOW3D=false;RTAB="plan";showResult();toast("Plan généré");limitesAlert()});
 // la page du plan : le dessin se fait une fois la page affichée (largeur réelle de l'écran)
-function showResult(){model=compute(cur);wishNote();{const u=$("#upg");if(u) u.hidden=!(cur&&(+cur.pv||1)<13&&/^(pp|r1|r2)$/.test(cur.type)&&!cur.cp)}if(location.hash==="#resultat") renderPlan();else{location.hash="resultat";setTimeout(renderPlan,0)}}
+function showResult(){model=compute(cur);wishNote();{const u=$("#upg");if(u) u.hidden=!(cur&&(+cur.pv||1)<14&&/^(pp|r1|r2)$/.test(cur.type)&&!cur.cp)}if(location.hash==="#resultat") renderPlan();else{location.hash="resultat";setTimeout(renderPlan,0)}}
 const variante=()=>{if(needVerif()) return;if(proGate(cur)||bigGate(cur)) return;if(!useQuota()) return limitReached();cur.seed=(cur.seed||1)+1;delete cur.ed;delete cur.edT;delete cur.lotK;SHOW3D=false;RTAB="plan";showResult();toast("Nouvelle variante générée");limitesAlert()};
 
 
@@ -9599,7 +9618,7 @@ function wizInit(){const f=$("#f");if(!f||!$("#wizhead")) return;
     if(WIZ.cur===2&&!pmOk()) return;
     e.hidden=true;wizSet(Math.min(3,WIZ.cur+1));top()});
   // « Pas d'idée ? » : une villa de 3 chambres dans la ville choisie, affichée tout de suite (ce n'est pas un plan du quota)
-  $("#wizex").addEventListener("click",()=>{cur=Object.assign({},DEF,EXAMPLES[0],{filled:true,pv:13,city:$("#city").value||DEF.city});writeForm(cur);
+  $("#wizex").addEventListener("click",()=>{cur=Object.assign({},DEF,EXAMPLES[0],{filled:true,pv:14,city:$("#city").value||DEF.city});writeForm(cur);
     level=null;SHOW3D=false;RTAB="plan";showResult();toast("Exemple : une villa sans étage de 3 chambres. Changez les réglages pour votre terrain.")})}
 // pictogrammes (sortes de bâtiments) et petits plans (dispositions), dessinés au trait comme le reste du site
 const CHIPI={
@@ -9665,7 +9684,7 @@ function drawAnim(host){const svg=host&&host.querySelector("svg");if(!svg||!svg.
   const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)) go()},{threshold:0.35});io.observe(host);
   // si l'on n'arrive jamais au plan, il s'affiche simplement
   tm=setTimeout(()=>{io.disconnect();A.forEach(a=>{try{a.finish()}catch(x){}})},30000)}
-$("#var2").onclick=variante;if($("#upg")) $("#upg").onclick=()=>{if(!confirm("Régénérer ce plan avec le nouveau moteur ? Vos réglages sont conservés, mais vos retouches faites à la main seront perdues. Les pièces auront des tailles plus réalistes et seront mieux reliées.")) return;cur.pv=13;delete cur.ed;delete cur.edT;delete cur.lotK;SHOW3D=false;RTAB="plan";showResult();toast("Plan mis à jour");limitesAlert()};edInit();e3Init();wishInit();lotInit();lotSync();wizInit();modeInit();chipIcons();moreInit();hint3DInit();
+$("#var2").onclick=variante;if($("#upg")) $("#upg").onclick=()=>{if(!confirm("Régénérer ce plan avec le nouveau moteur ? Vos réglages sont conservés, mais vos retouches faites à la main seront perdues. Les pièces auront des tailles plus réalistes et seront mieux reliées.")) return;cur.pv=14;delete cur.ed;delete cur.edT;delete cur.lotK;SHOW3D=false;RTAB="plan";showResult();toast("Plan mis à jour");limitesAlert()};edInit();e3Init();wishInit();lotInit();lotSync();wizInit();modeInit();chipIcons();moreInit();hint3DInit();
 $("#sheet").addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("[data-lot]");if(!g||!model||!model.site||model.type!=="cite"||level!==-1) return;e.stopPropagation();lotMenu(+g.dataset.lot,e.clientX,e.clientY)});
 $("#toprop2").onclick=()=>{location.hash="propositions"};
 document.querySelectorAll("#rtabs button").forEach(b=>b.onclick=()=>setRTab(b.dataset.rt));
@@ -9688,7 +9707,7 @@ const stG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},stS=(k,v
 const XP_BUD={"25":{max:25e6,txt:"moins de 25 millions"},"50":{max:50e6,txt:"25 à 50 millions"},"100":{max:100e6,txt:"50 à 100 millions"},"200":{max:200e6,txt:"100 à 200 millions"},"max":{max:Infinity,txt:"plus de 200 millions"},"?":{max:null,txt:""}};
 const XP_STD=["luxe","haut","std","eco"],XP_TYPES=["pp","r1","r2"];
 function xpParams(city,area,n,std,type,extra){const dm=dimsFrom(area,"rect",0),C=CITIES[city];
-  return Object.assign({},DEF,{area,shape:"rect",W:dm.W,D:dm.D,fw:0,city,cityU:true,zone:C.zone,or:"S",type,n,std,pm:PRICE[std],pmU:false,style:"auto",toit:"auto",inno:false,cov:0,...reculs(dm.W,dm.D),filled:true,pv:13,seed:1,garage:0,piscine:false},extra||{})}
+  return Object.assign({},DEF,{area,shape:"rect",W:dm.W,D:dm.D,fw:0,city,cityU:true,zone:C.zone,or:"S",type,n,std,pm:PRICE[std],pmU:false,style:"auto",toit:"auto",inno:false,cov:0,...reculs(dm.W,dm.D),filled:true,pv:14,seed:1,garage:0,piscine:false},extra||{})}
 // pièces réduites faute de place (note du moteur « Les pièces ont été réduites de 26 % »)
 const xpRed=m=>{let r=0;(m.notes||[]).forEach(x=>{const t=typeof x==="string"?x:(x&&x.t)||"",k=t.match(/réduites de (\d+)\s?%/);if(k) r=Math.max(r,+k[1])});return r};
 // le nombre d'étages : la maison la plus basse dont les pièces gardent leur taille (réduction de 10 % au plus)
