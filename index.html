@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-1bUVLhtxyEvssi0aXz1ynPUcWKogKtJjx8TnZUorfNE=' 'sha256-vRDpLD3l0CPwqJPVaFyvjMIDszkm4yl9BXiZD89IXoI=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-qeGF0EjAmVFg1u1fDSjsPEyZjasvr5Svz3PtK19yUvA=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V45rm+UgnY4dRTSn3Mayvqdm3QESmULiuzkuMSv6QJI=' 'sha256-1bUVLhtxyEvssi0aXz1ynPUcWKogKtJjx8TnZUorfNE=' 'sha256-vRDpLD3l0CPwqJPVaFyvjMIDszkm4yl9BXiZD89IXoI=' 'sha256-rXhS94YJMRgqoMVy1LaimVngBovjPAFPA0ZquefURKc=' 'sha256-f0DUXZ1XfggzttL1Mhw4z+WnK48YMp+wSVGZ+fn6WJ0=' 'sha256-3krZstIbvavZgIfIhTOqBsiOekQH5yXEOGxaqvV7NEY=' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://dns.google https://architmind-paiement.cheickcamra24ht.workers.dev; frame-src https://architmind-74294.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architmind CI · Plans de maison, coût des travaux et 3D</title>
@@ -1240,6 +1240,24 @@ button.nitem:hover,button.nitem:focus-visible{background:var(--soft);transform:n
 .waq{display:flex;flex-wrap:wrap;gap:10px}[data-wa] svg{width:20px;height:20px;flex:none}
 
 .wap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:14px 0 0;padding:14px 16px;border-radius:var(--r-m);background:var(--soft);font-weight:600;font-size:15px}.wap .btn{min-height:44px}
+/* ---------- Envies, résumé, corrections ---------- */
+.envies{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px;margin-bottom:6px}
+.env{position:relative;display:flex;flex-direction:column;gap:8px;min-height:104px;padding:12px;border-radius:var(--r-m);background:var(--card);box-shadow:inset 0 0 0 1px var(--hair);cursor:pointer;transition:background .2s,color .2s}
+.env[hidden],.env.off{display:none}.env input{position:absolute;right:10px;top:10px;width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.env svg{width:26px;height:26px}.env b{display:block;font-size:14.5px;font-weight:600;line-height:1.25}.env small{font-size:12.5px;line-height:1.3;color:var(--muted)}
+.env:has(input:checked){background:var(--ink);color:var(--card)}.env:has(input:checked) small{color:inherit;opacity:.75}.env:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.checks[hidden]{display:none}
+#recap{position:fixed;inset:0;z-index:88;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)}
+.rcbox{width:100%;max-width:520px;max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border-radius:24px;background:var(--card);color:var(--ink);box-shadow:var(--shadow-lg)}
+.rcbox h2{font-size:26px}.rcbox dl{margin:14px 0 0}.rcbox dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:10px 0;border-top:1px solid var(--hair)}
+.rcbox dt{font-size:13px;color:var(--muted)}.rcbox dd{grid-row:2;margin:2px 0 0;font-weight:600;font-size:15.5px;line-height:1.4}.rcbox dd span:not(:last-child)::after{content:" · ";font-weight:400;color:var(--muted)}.rcbox dd i{font-style:normal;font-weight:400;color:var(--muted)}
+.rcbox .linkbtn{grid-row:1/span 2;grid-column:2;padding:11px 4px}.rcbox .no dt{color:var(--warn);font-weight:600}.rcbox .no dd{font-weight:400;font-size:14px}.rcbox .no dd span{display:block}.rcbox .no dd span::after{content:""!important}
+.rcq{margin:10px 0 0;font-size:13.5px;color:var(--muted)}.rcb{position:sticky;bottom:-24px;display:flex;gap:10px;margin:14px -24px -24px;padding:14px 24px 24px;background:var(--card)}.rcb button{min-height:48px}.rcb #rcgo{flex:1}
+.fix{margin:14px 0 0;padding:16px;border-radius:var(--r-m);background:var(--soft);display:grid;gap:10px}.fix>label{font-weight:600;font-size:16px}.fixl{display:flex;gap:8px}
+.fixl input{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--hair);background:var(--card);color:var(--ink);font:inherit;font-size:16px}.fixl input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.fixl button{min-height:48px}
+.fixe{display:flex;flex-wrap:wrap;gap:6px}.fixe[hidden]{display:none}.fixe button{min-height:40px;padding:6px 14px;font-size:13.5px;font-weight:500}
+#fixout{font-size:14.5px;line-height:1.45}#fixout b{display:block}#fixout ul{list-style:none;margin:2px 0 8px;padding:0}#fixout li::before{content:"✓ ";color:var(--leaf);font-weight:700}#fixout .n li::before{content:"✗ ";color:var(--warn)}#fixout p{margin:0 0 6px}#fixq{color:var(--muted);font-size:12.5px}#fixq:empty{display:none}
+@media (max-width:420px){.fixl{flex-direction:column}.envies{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script src="config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1802,18 +1820,10 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
         </fieldset>
         <div class="advbox"><p class="note">Tout est facultatif sur cette page.</p>
         <fieldset id="eqset">
-          <legend>Équipements</legend>
+          <legend>Vos envies</legend>
+          <div class="envies"><label class="env" data-house><input type="checkbox" id="x-openK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M4 14h6M14 14h6"/></svg><span><b>Cuisine ouverte</b><small>sur le séjour</small></span></label><label class="env" data-house><input type="checkbox" id="x-bureau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M5 12v7M19 12v7M14 12v4h5"/><path d="M8 9V5h7v4"/></svg><span><b>Bureau</b><small>pour travailler au calme</small></span></label><label class="env" data-house><input type="checkbox" id="x-cour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M8.500 8.500h7v7h-7z"/><path d="M12 14v-3"/></svg><span><b>Cour intérieure</b><small>lumière et air au centre</small></span></label><label class="env" data-nopro><input type="checkbox" id="x-piscine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2 0 2 1.300 4.500 1.300S10 17 12 17s2 1.300 4.500 1.300S19 17 21 17"/><path d="M8 14V6a2 2 0 0 1 4 0M16 14V6a2 2 0 0 0-4 0M8 10h8"/></svg><span><b>Piscine</b><small>dans le jardin</small></span></label><label class="env" data-house id="suibox"><input type="checkbox" id="x-suites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 12h17v2a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/></svg><span><b>Salle de bain par chambre</b><small>chacun la sienne</small></span></label><label class="env" data-house id="basbox"><input type="checkbox" id="x-bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19v-7h13a4 4 0 0 1 4 4v3M3 16h17M3 6v13"/><path d="M6.500 12V9.500H11V12"/></svg><span><b>Parents au rez-de-chaussée</b><small>pas d'escalier à monter</small></span></label></div>
           <label class="f" for="garage" data-house>Garage<select id="garage"><option value="0">Sans garage</option><option value="1">1 voiture</option><option value="2">2 voitures</option></select></label>
-          <div class="checks">
-            <label class="tgl" data-nopro><input type="checkbox" id="x-piscine">Piscine</label>
-            <label class="tgl" data-house><input type="checkbox" id="x-bureau">Bureau</label>
-            <label class="tgl" data-house><input type="checkbox" id="x-openK">Cuisine ouverte</label>
-            <label class="tgl" data-house id="suibox" style="display:none"><input type="checkbox" id="x-suites">Salle de bain dans chaque chambre</label>
-            <label class="tgl" data-house hidden style="display:none!important"><input type="checkbox" id="x-service">Chambre pour le personnel</label>
-            <label class="tgl" data-house hidden style="display:none!important"><input type="checkbox" id="x-cellier">Cellier (réserve)</label>
-            <label class="tgl" hidden style="display:none!important"><input type="checkbox" id="x-solaire">Panneaux solaires</label>
-            <label class="tgl" hidden style="display:none!important"><input type="checkbox" id="x-citerne">Réservoir d'eau</label>
-          </div>
+          <div class="checks" hidden><label class="tgl" data-house hidden style="display:none!important"><input type="checkbox" id="x-service">Chambre pour le personnel</label><label class="tgl" data-house hidden style="display:none!important"><input type="checkbox" id="x-cellier">Cellier (réserve)</label><label class="tgl" hidden style="display:none!important"><input type="checkbox" id="x-solaire">Panneaux solaires</label><label class="tgl" hidden style="display:none!important"><input type="checkbox" id="x-citerne">Réservoir d'eau</label></div>
         </fieldset>
         <fieldset>
           <legend>Style</legend>
@@ -1891,6 +1901,7 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
           <div class="tabs" id="mtabs" hidden role="group" aria-label="Modèle de maison affiché"></div>
         </div>
         <div class="sheet" id="sheet"><div class="emptyplan"><span class="epic" aria-hidden="true"></span><b>Votre plan apparaîtra ici</b><p>Réglez le terrain et le programme, puis cliquez sur « Générer le plan ».</p></div></div>
+        <form class="fix" id="fixf" autocomplete="off"><label for="fixt">Que voulez-vous changer ?</label><div class="fixl"><input id="fixt" type="text" maxlength="200" enterkeyhint="send"><button type="submit">Corriger</button></div><div class="fixe" id="fixex"><button type="button" class="ghost">Ajoute un bureau</button><button type="button" class="ghost">Une chambre de moins</button><button type="button" class="ghost">Cuisine plus grande</button><button type="button" class="ghost">Autre disposition</button></div><div id="fixout" role="status" hidden></div><small id="fixq"></small></form>
         <div id="surfTab" style="margin:14px 0"></div>
         <div id="dossier" style="margin:14px 0"></div>
         <div class="savebar" id="savebar" hidden>
@@ -2023,7 +2034,7 @@ window.AM_LANG=L;if(L==="en"){document.documentElement.lang="en";document.docume
     <nav class="fcol" aria-label="Découvrir"><h4>Découvrir</h4><a href="#accueil" data-en="Home">Accueil</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions fréquentes</a></nav>
     <div class="fcol"><h4>Couverture</h4><span><b class="nvilles">66</b> villes et communes</span><span>Côte d'Ivoire et Afrique de l'Ouest</span><span>De la villa à l'immeuble R+10</span></div>
     <div class="fbottom">
-      <span>© 2026 Architmind CI · v96 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a> · <a href="https://wa.me/2250706139545" data-wa="aide" target="_blank" rel="noopener">WhatsApp</a></span>
+      <span>© 2026 Architmind CI · v97 · Fait par Hunter Agency · <a href="mailto:Architmind.ci@gmail.com">Architmind.ci@gmail.com</a> · <a href="https://wa.me/2250706139545" data-wa="aide" target="_blank" rel="noopener">WhatsApp</a></span>
       <nav class="flegal" aria-label="Informations légales"><a href="conditions.html">Conditions d'utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="remboursement.html">Remboursement</a><a href="mentions-legales.html">Mentions légales</a></nav>
       <span class="pcredit">Photos d'illustration : Unsplash</span>
     </div>
@@ -7400,7 +7411,7 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 {const RF=readForm;readForm=function(){const p=RF();if(p.style==="auto"||!p.style){p.style=styleZone(p.zone,p.type,!!p.cp);p.styleAuto=true}
   const x=$("#x-inno");p.inno=x?x.checked:false;p.sv=1;return p};
  // projet enregistré avant l'étape 14 (sans p.inno) : la case reste décochée, comme son plan
- const WF=writeForm;writeForm=function(p){WF(p);const x=$("#x-inno");if(x) x.checked=!!p&&!!p.filled&&p.inno===true;$("#innobox").hidden=!(x&&x.checked);$("#suibox").style.display=p&&p.filled&&p.suites?"":"none";
+ const WF=writeForm;writeForm=function(p){WF(p);const x=$("#x-inno");if(x) x.checked=!!p&&!!p.filled&&p.inno===true;$("#innobox").hidden=!(x&&x.checked);
   if(p&&p.styleAuto){const a=document.querySelector("input[name=style][value=auto]");if(a&&!a.checked){a.checked=true;readForm()}}};
  // un style écrit dans « Vos souhaits » remplace le style de la région
  const AW=applyWish;applyWish=function(p){const s=p&&p.style,q=AW(p);if(q&&q.style!==s) delete q.styleAuto;return q}}
@@ -8841,6 +8852,89 @@ function pmOk(){const v=+$("#pm").value,e=$("#pmerr");if(!String($("#pm").value)
   wizGo($("#pm"));$("#pm").focus({preventScroll:true});$("#pm").scrollIntoView({block:"center",behavior:"smooth"});return false}
 function wishInit(){const w=$("#wish"),c=$("#wishcount"),up=()=>{c.textContent=w.value.length+" / "+WISH_MAX};w.addEventListener("input",up);up();pmHint();$("#pm").addEventListener("input",()=>{$("#pmerr").hidden=true})}
 window.parseWish=parseWish;
+/* ---------- Envies à cocher, résumé avant le plan, corrections par une phrase ---------- */
+// cartes « envies » : la cour intérieure suit le style, la chambre en bas suit la répartition par étage
+function enviesInit(){const c=$("#x-cour"),b=$("#x-bas"),f=$("#f");if(!c||!b) return;
+  const sync=()=>{c.checked=val("style")==="bio";b.checked=$("#x-parRdc").checked;const ty=val("type")||"pp";$("#basbox").classList.toggle("off",!/^r[12]$/.test(ty));[c.closest("label"),$("#suibox")].forEach(e=>e.classList.toggle("off",!/^(pp|r[12])$/.test(ty)));const t=trL(O().ed?"pas d'escalier à monter":`offres ${OFFERS.moyen.nom} et ${OFFERS.max.nom}`),m=$("#basbox small");if(m.textContent!==t) m.textContent=t};
+  c.addEventListener("change",()=>{const e=document.querySelector(`input[name=style][value="${c.checked?"bio":"auto"}"]`);e.checked=true;e.dispatchEvent(new Event("change",{bubbles:true}))});
+  b.addEventListener("change",()=>{if(b.checked&&!O().ed){b.checked=false;toast(`Placer une chambre en bas : offres ${OFFERS.moyen.nom} et ${OFFERS.max.nom}.`);return}$("#x-parRdc").checked=b.checked;$("#x-parRdc").dispatchEvent(new Event("change",{bubbles:true}))});
+  f.addEventListener("change",e=>{if(e.target!==c&&e.target!==b) sync()});const w0=writeForm;writeForm=function(p){const q=w0(p);sync();return q};const a0=refreshOffer;refreshOffer=function(){a0();sync()};sync()}
+const OR_TXT={N:"au nord",S:"au sud",E:"à l'est",O:"à l'ouest",NE:"au nord-est",NO:"au nord-ouest",SE:"au sud-est",SO:"au sud-ouest"};
+const enviesDe=p=>{const h=/^(pp|r1|r2)$/.test(p.type),L=[];if(+p.garage>0&&h) L.push(+p.garage>1?"garage 2 voitures":"garage 1 voiture");
+  if(p.piscine&&!isPro(p.type)&&!isBig(p.type)) L.push("piscine");if(h){if(p.bureau) L.push("bureau");if(p.openK) L.push("cuisine ouverte");if(p.suites) L.push("salle de bain dans chaque chambre");if(p.style==="bio") L.push("cour intérieure");
+    if(p.type!=="pp"&&p.parRdc) L.push("chambre des parents au rez-de-chaussée");if(p.service) L.push("chambre pour le personnel");if(p.cellier) L.push("cellier");if(p.buanderie) L.push("buanderie")}
+  if(p.solaire) L.push("panneaux solaires");if(p.citerne) L.push("réservoir d'eau");return L};
+// le client relit sa demande avant d'utiliser un plan du jour
+function recapOpen(){const p=applyWish(readForm()),h=/^(pp|r1|r2)$/.test(p.type),W=p.wish?parseWish(p.wish,p):null,left=quotaLeft(),st=(document.querySelector(`input[name=style][value="${p.style}"]`)||{}).parentNode,s1=a=>`<span>${xe(a)}</span>`,env=enviesDe(p);
+  const R=[["Terrain",1,s1(aTxt(p.area))+s1(horsZone(p)?(p.lieuT||CITIES[p.city].nom):CITIES[p.city].nom)+(p.orA?s1("côté de la rue non précisé"):s1("rue "+(OR_TXT[p.or]||"")))],
+    ["Projet",2,s1(typeLabel(p))+(h?s1(p.n+" chambre"+(p.n>1?"s":"")):"")+s1("finition "+(FIN3D[p.std]||{nom:""}).nom.toLowerCase())],
+    ["Envies",3,env.length?env.map(s1).join(""):`<i>Aucune envie cochée</i>`]];
+  if(st&&p.style!=="bio") R.push(["Style",3,s1(st.textContent.trim())]);
+  const plus=W?W.ok.filter(t=>!env.includes(t)):[];if(plus.length) R.push(["Compris dans votre texte",3,plus.map(s1).join("")]);
+  if(W&&!W.ok.length&&!W.ko.length) R.push(["Votre texte",3,"<i>Aucun mot reconnu : utilisez des mots simples.</i>"]);
+  if(W&&W.ko.length) R.push(["Le plan n'en tiendra pas compte",3,W.ko.map(s1).join(""),1]);
+  const o=document.createElement("div");o.id="recap";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","rcT");
+  o.innerHTML=`<div class="rcbox"><h2 id="rcT">C'est bien votre projet ?</h2><p class="sub">Vérifiez avant de créer le plan.</p><dl>${R.map(r=>`<div class="${r[3]?"no":""}"><dt>${r[0]}</dt><dd>${r[2]}</dd><button type="button" class="linkbtn" data-rc="${r[1]}" aria-label="Modifier : ${r[0]}">Modifier</button></div>`).join("")}</dl>${isFinite(left)?`<p class="rcq">${AUTH.ok?(left>1?`Il vous reste ${left} plans aujourd'hui.`:"C'est votre dernier plan d'aujourd'hui."):"Votre essai sans compte comprend 1 plan par jour."}</p>`:""}<div class="rcb"><button type="button" class="ghost" data-rc="0">Retour</button><button type="button" id="rcgo">Créer le plan</button></div></div>`;
+  const from=document.activeElement,close=()=>{o.remove();document.documentElement.classList.remove("noscroll");document.removeEventListener("keydown",kd)},kd=e=>{if(e.key==="Escape"){close();if(from&&from.focus) from.focus()}else if(e.key==="Tab"){const B=[...o.querySelectorAll("button")],i=B.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===B.length-1){e.preventDefault();B[e.shiftKey?B.length-1:0].focus()}}};
+  o.addEventListener("click",e=>{const b=e.target.closest("[data-rc]");if(e.target===o||b){close();if(b&&+b.dataset.rc&&WIZ.on){wizSet(+b.dataset.rc);$("#f").scrollIntoView({block:"start",behavior:"smooth"})}else if(from&&from.focus) from.focus()}});
+  document.addEventListener("keydown",kd);document.body.appendChild(o);document.documentElement.classList.add("noscroll");
+  $("#rcgo").onclick=()=>{close();$("#f").dispatchEvent(new Event("submit",{cancelable:true}))};$("#rcgo").focus({preventScroll:true})}
+
+const FIX={hist:[],R:[["cuisine",/cuisine|kitchen/,/^Cuisine/],["salle à manger",/salle a manger|espace repas|coin repas|dining/,/^(Salle à manger|Espace repas)/],["séjour",/sejour|salon|living|lounge/,/^Séjour$/],["chambre des parents",/chambre (des |de |du )?(parent|princip|maitre)|chambre parentale|suite parentale|master/,/^Ch\. parentale/],
+  ["salle de bain",/salles? de bain|douche|sdb|bathroom/,/^(Salle de bain|SDB)/],["toilettes",/\bwc\b|toilette/,/^WC/],["bureau",/bureau|office|study/,/^Bureau/],["terrasse",/terrasse|terrace/,/^Terrasse$/],["chambre",/chambres?|bedrooms?/,/^Chambre/]]};
+// lit une correction, morceau par morceau : { set : réglages, size : tailles de pièces, ok, ko }
+function fixParse(text,p0){const p=Object.assign({},p0),set={},ok=[],ko=[],size=[],house=/^(pp|r1|r2)$/.test(p0.type),T=["pp","r1","r2"],put=(o,t)=>{Object.assign(set,o);Object.assign(p,o);if(t) ok.push(t)};
+  const txt=String(text).slice(0,WISH_MAX).replace(/\b(?:remplace[rz]?|replace) (.+?) (?:par|with|by) /gi,"enlève $1, ajoute ").replace(/chambre (parents|parentale)\b/gi,"chambre des parents"),bits=txt.split(/(?<!\d)[,.](?!\d)|[;!?\n]+|\s+(?:et|puis|mais|and|then|but)\s+(?!demi)/i).map(s=>s.trim()).filter(Boolean);let last="";
+  const NEG=[[/cuisine (ouverte|americaine)|open kitchen/,{openK:false},"cuisine fermée"],[/patio|\bcour\b|courtyard/,{style:"auto"},"sans cour intérieure"],[/veranda/,{style:"auto"},"sans véranda"],[/salles? de bain (dans|par|pour|de) (chaque|toutes)|\bsuites\b/,{suites:false},"une salle de bain commune"],[/solaire|solar/,{solaire:false},"sans panneaux solaires"],[/citerne|reservoir|water tank/,{citerne:false},"sans réservoir d'eau"],[/cellier|reserve|pantry/,{cellier:false},"sans cellier"],[/chambre (de |du |pour )?(le |la )?(service|personnel|bonne|gardien)/,{service:false},"sans chambre pour le personnel"],[/bureau|office|study/,{bureau:false,bureauEt:false},"sans bureau"],[/garage/,{garage:0},"sans garage"],[/piscine|\bpool\b/,{piscine:false},"sans piscine"],[/buanderie|laundry/,{buanderie:false},"sans buanderie"]];
+  bits.forEach(raw=>{let t=wnorm(raw).replace(/²/g,"2");const vb=/\b(enlev|retir|supprim|ote|remov|delet|ajout|rajout|agrandi|elargi|redui)\w*/.exec(t);if(vb) last=vb[0];else if(last&&/^(un|une|le|la|les|l'|des|the|a|an) ?/.test(t)&&!/plus|moins/.test(t)) t=last+" "+t;
+    const neg=/\b(enlev\w*|retir\w*|supprim\w*|otes?r?|sans|pas de|pas d'|remov\w*|delet\w*|without|no)\b|pas d'/.test(t),add=/\b(ajout\w*|rajout\w*|encore|en plus|de plus|supplementaires?|add|extra|more|another)\b/.test(t),less=/\b(de moins|en moins|fewer|less)\b/.test(t);let m;
+    const trop=/\btrop (petit|etroit|serr|grand|large)|\btoo (small|narrow|big|large)/.exec(t);if(trop) t=t.replace(trop[0],/petit|etroit|serr|small|narrow/.test(trop[0])?"plus grand":"plus petit");
+    if(house&&/plus (grand|large|vaste|spacieu|petit|long)|agrand|elarg|redui|retreci|bigger|larger|smaller|enlarge|reduce/.test(t)&&!/terrain|plot|maison|house/.test(t)){const k=FIX.R.find(r=>r[1].test(t)),nb=/chambre (\d)|bedroom (\d)/.exec(t);if(k) size.push({nom:nb?"chambre "+(nb[1]||nb[2]):k[0],re:nb?new RegExp("^Chambre "+(nb[1]||nb[2])+"$"):k[2],up:!/petit|redui|retreci|smaller|reduce/.test(t)});else ko.push(raw);return}
+    if(house&&(add||neg||less)&&(m=/(?:\b(\d|une?|deux|trois|quatre|a|one|two|three|four) )?(?:autres? |petites? |grandes? )?(?:chambres?|bedrooms?)\b(?! (?:d'|d |des |de (?!plus|moins)|du |pour |parent|princip))/.exec(t))&&!/amis|guest|salles? de bain|bathroom/.test(t)){const k=WNUM[m[1]]||+m[1]||1,n=Math.max(1,Math.min(8,(+p.n||3)+(neg||less?-k:k)));if(n===+p.n) ko.push(raw);else put({n},n+" chambre"+(n>1?"s":""));return}
+    if(house&&(add||neg||less)&&/\b(etages?|niveaux?|floors?|storeys?|stories)\b/.test(t)&&!/salon|bureau|chambre|balcon|bedroom|office/.test(t)){const i=T.indexOf(p.type),k=/\b(deux|2|two)\b/.test(t)?2:1,j=less||/\b(un|1|one) (etage|niveau|floor)/.test(t)&&neg?i-k:neg?0:i+k;if(neg&&!less&&i===0) ok.push("maison sans étage");else if(j<0||j>2||j===i) ko.push(raw+(j>2?" (2 étages au plus pour une maison)":""));else put({type:T[j]},["maison sans étage","maison à 1 étage","maison à 2 étages"][j]);return}
+    if((m=/(?:terrain|plot|parcelle)[^\d]{0,12}(\d[\d ]*)\s?(?:m2|m\b|metres?|sq)/.exec(t))){const a=+m[1].replace(/ /g,"");if(a>=100&&a<=20000) put({area:a},"terrain de "+fmt(a)+" m²");else ko.push(raw);return}
+    if(/\b(rue|facade|entree|route|street|road)\b/.test(t)&&(m=/(nord|sud|north|south)[- ](est|ouest|east|west)|(?:au|cote|to the|on the|faces?) (nord|sud|north|south|east|west)|(?:a l'|cote )(est|ouest)/.exec(t))){const D={nord:"N",north:"N",sud:"S",south:"S",est:"E",east:"E",ouest:"O",west:"O"},o=m[1]?D[m[1]]+D[m[2]]:D[m[3]||m[4]];put({or:o,orA:undefined},"rue "+OR_TXT[o]);return}
+    if(neg){const x=NEG.find(q=>q[0].test(t));if(x){put(x[1],x[2]);return}t=t.replace(/\b(enlev\w*|retir\w*|supprim\w*|otes?r?|remov\w*|delet\w*)\b( (le|la|les|un|une|des|du|the|a))?( l')?/g,"sans").replace(/sans l'/,"sans ")}
+    if(/autre (disposition|variante|version|plan|proposition|modele)|(plan|disposition) different|another (layout|version|plan)|different (layout|plan)/.test(t)){put({seed:(+p.seed||1)+1},"nouvelle disposition");return}
+    if(house&&add&&/salles? de bain|bathroom|douche/.test(t)&&!/chaque|every|each/.test(t)){ko.push("salle de bain en plus : écrivez « salle de bain dans chaque chambre »");return}
+    if(house&&/sans etage|plain[- ]?pied/.test(t)&&p.type==="pp"){ok.push("maison sans étage");return}
+    if(p.type==="rn"&&(m=/\b(?:(\d+) (?:etages?|floors?|storeys?)|r ?\+ ?(\d+))\b/.exec(t))&&!/par etage|per floor/.test(t)){const k=+(m[1]||m[2]),V=[...$("#nf").options].map(o=>+o.value),v=add?+p.nf+k:less?+p.nf-k:k;if(V.includes(v)) put({nf:v},v+" étages");else ko.push("immeuble : de "+Math.min(...V)+" à "+Math.max(...V)+" étages");return}
+    const r=parseWish(t,p);if(r.set.type===p.type) delete r.set.type;put(r.set);ok.push(...r.ok);if(!r.ok.length||r.ko.length) ko.push(...(r.ko.length?r.ko:[raw]))});
+  return {set,size,ok:[...new Set(ok)],ko:[...new Set(ko)]}}
+const edOf=(L,k,O3)=>{const e={k,L:L.map(l=>l.map(r=>{const q=[r.n,r.t,r2(r.x),r2(r.y),r2(r.x+r.w),r2(r.y+r.h)];if(r.fl||r.wc) q.push(r.fl||"",r.wc||"");return q}))};if(O3) e.O=O3;return e};
+// change la taille d'une pièce en déplaçant ses cloisons, seulement si le plan ne devient pas moins bon
+function fixSize(p,m,s){let li=-1,i=-1,a=0;m.levels.forEach((L,l)=>L.forEach((r,j)=>{if(!s.re.test(r.n)||r.t==="void") return;const v=r.w*r.h;if(i<0||(s.up&&s.nom==="chambre"?v<a:v>a)){li=l;i=j;a=v}}));if(i<0) return null;
+  const S=q=>{const c=Object.assign({},m,{levels:q,_ref:undefined});return planCheck(c).length*40+archi11(c).sc},b0=S(m.levels);let best=null;
+  ["w","h"].forEach(ax=>[1.45,1.35,1.25,1.15,1.08].forEach(f=>{const C=m.levels.map(L=>L.map(r=>Object.assign({},r))),r=C[li][i],nb=C[li].filter(x=>x!==r).map(x=>[x,x.w*x.h]);try{roomSize(C[li],r,ax,r[ax]*(s.up?f:1/f))}catch(e){return}const v=r.w*r.h,g=s.up?v/a:a/v;if(g<1.04||nb.some(([x,y])=>x.w*x.h<y*0.62)) return;const d=S(C)-b0;if(d>4) return;const c=Math.min(g,1.45)-Math.max(0,d)*0.02;if(!best||c>best.c) best={c,C,v}}));
+  if(!best) return null;const q=Object.assign({},p),e0=p.ed;let k=e0&&e0.k;if(!k){const z=Object.assign({},p);delete z.ed;k=edKey(compute(z).levels)}q.ed=edOf(best.C,k,e0&&e0.O);const mm=compute(q);if(!mm.edited) return null;return {p:q,m:mm,t:`${m.levels[li][i].n} : ${dec(a,1)} → ${dec(best.v,1)} m²`}}
+function fixShow(ok,ko,err){const e=$("#fixout");if(!e) return;const l=(a,c)=>a.length?`<ul class="${c}">${a.map(t=>`<li>${(trL(t)!==t?[t]:t.split(" : ")).map((x,i)=>`<span>${xe(x)}</span>`).join(" : ")}</li>`).join("")}</ul>`:"";
+  e.hidden=!(ok.length||ko.length||err||FIX.hist.length);e.innerHTML=(ok.length?`<b>C'est fait</b>${l(ok,"y")}`:"")+(ko.length?`<b>Je n'ai pas pu le faire</b>${l(ko,"n")}`:"")+(err?`<p>${xe(err)}</p>`:"")+(FIX.hist.length?`<button type="button" class="linkbtn" id="fixundo">Annuler la dernière correction</button>`:"");
+  const u=$("#fixundo");if(u) u.onclick=()=>{const h=FIX.hist.pop();cur=h;writeForm(cur);FIX.cur=cur;SHOW3D=false;RTAB="plan";showResult();fixShow([],[],"Correction annulée.")}}
+function fixGo(text){text=String(text||"").trim();const inp=$("#fixt");if(!text||!cur){if(inp) inp.focus();return}
+  const dessin=!!cur.dr,R=fixParse(text,cur);let next=Object.assign({},cur),m=model,ok=[],ko=R.ko.slice(),neuf=Object.keys(R.set).some(k=>JSON.stringify(R.set[k])!==JSON.stringify(cur[k])),deja=R.ok.length&&!neuf&&!R.size.length;
+  try{
+    if(dessin){const w=((cur.wish?cur.wish+", ":"")+text);if(w.length>WISH_MAX) return fixShow([],[],"Trop de consignes pour ce dessin : reprenez-le dans « Dessiner ».");next.wish=w;const q=parseWish(w,next).set;DR_KEEP.forEach(k=>{if(k in q) next[k]=q[k]});neuf=true;ko=[];R.size=[]}
+    else if(neuf){if(needVerif()) return;Object.assign(next,R.set);if(next.orA===undefined) delete next.orA;["ed","edT","lotK"].forEach(k=>delete next[k]);
+      if("n" in R.set||"type" in R.set){delete next.perEt;if(!("chRdc" in R.set)) next.chRdc=0}
+      if("std" in R.set&&!next.pmU) next.pm=isF(next)?PRICE[next.std]:PRICE_REF[next.std];if("style" in R.set) delete next.styleAuto;
+      if("area" in R.set){const d=dimsFrom(next.area,next.shape,0);next.fw=0;next.W=d.W;next.D=d.D;if(+next.pv>=8&&/^(pp|r1|r2)$/.test(next.type)){const c=reculs(d.W,d.D);if(!next.raU) next.ra=c.ra;if(!next.rlU) next.rl=c.rl}}
+      const w=[next.buanderie?"buanderie":"",next.perEt?next.perEt+" chambres par étage":""].filter(Boolean).join(", ");if(w) next.wish=w;else delete next.wish}
+    if(neuf){if(proGate(next)||bigGate(next)) return;ok=R.ok.slice();const chs=x=>x.levels.flat().filter(r=>r.t==="night"&&/^Ch/.test(r.n)).length,maison=/^(pp|r1|r2)$/.test(next.type)&&!dessin;m=compute(next);
+      // ce qui a été demandé est-il vraiment dans le plan ? sinon ce réglage reste comme avant, et rien n'est décompté pour rien
+      if(maison){const F0=m.levels.flat(),a=(x)=>F0.some(r=>x.test(r.n)),nb=chs(m),av=chs(model),no=[],rm=(ks,re,t)=>{no.push(...ks);ok=ok.filter(x=>!re.test(x));ko.push(t)};
+        if("n" in R.set&&nb<next.n){if(nb>av){ok=ok.map(x=>/^\d+ chambre/.test(x)?nb+" chambre"+(nb>1?"s":""):x);ko.push("plus de chambres : pas assez de place sur ce terrain")}else rm(["n","chRdc","perEt"],/^\d+ chambre/,"plus de chambres : pas assez de place sur ce terrain")}
+        if(R.set.bureau&&!a(/^Bureau/)) rm(["bureau"],/^bureau$/,"bureau : pas assez de place");if(R.set.garage&&!a(/^Garage/)) rm(["garage"],/^garage/,"garage : pas assez de place");
+        if(R.set.piscine&&!m.pool) rm(["piscine"],/^piscine$/,"piscine : pas assez de place");if(R.set.style==="bio"&&!a(/^Patio|^Cour/)) rm(["style"],/^cour/,"cour intérieure : pas assez de place");
+        if(no.length){no.forEach(k=>{if(k in cur) next[k]=cur[k];else delete next[k];delete R.set[k]});if(!Object.keys(R.set).some(k=>JSON.stringify(next[k])!==JSON.stringify(cur[k]))){next=Object.assign({},cur);m=model;neuf=false;ok=[]}else m=compute(next)}}
+      if(neuf){(m.levels||[]).forEach((x,li)=>drawTech(m,li,{thumb:true}));if(!useQuota()) return limitReached()}}
+    const sz=R.size;if(sz.length){if(!O().ed) ko.push(`taille des pièces : offres ${OFFERS.moyen.nom} et ${OFFERS.max.nom}`);else if(m.isTower||m.pro||m.site) ko.push("taille des pièces : seulement pour les maisons");else sz.forEach(s=>{const z=fixSize(next,m,s);if(z){next=z.p;m=z.m;ok.push(z.t)}else ko.push(s.nom+(s.up?" : les pièces voisines n'ont plus de place à donner":" : réduire cette pièce abîmerait le plan"))})}
+  }catch(e){return fixShow([],[],"Cette correction n'a pas pu être appliquée. Essayez avec d'autres mots.")}
+  if(!ok.length&&!neuf) return fixShow([],ko,deja&&!ko.length?"C'est déjà le cas dans ce plan.":R.size.length||R.ok.length?"Votre plan n'a pas changé.":"Votre plan n'a pas changé. Exemples : « ajoute un bureau », « une chambre de moins », « cuisine plus grande ».");
+  FIX.hist.push(cur);if(FIX.hist.length>10) FIX.hist.shift();cur=next;FIX.cur=cur;writeForm(cur);SHOW3D=false;RTAB="plan";showResult();if(inp) inp.value="";fixShow(dessin?["consigne ajoutée au dessin"]:ok,ko);toast(ok.length||dessin?"Plan corrigé":"Plan refait")}
+function fixInit(){const f=$("#fixf");if(!f) return;f.addEventListener("submit",e=>{e.preventDefault();fixGo($("#fixt").value)});
+  $("#fixex").addEventListener("click",e=>{const b=e.target.closest("button");if(b){$("#fixt").value=b.textContent;$("#fixt").focus()}});
+  const r0=renderPlan;renderPlan=function(){const v=r0();const h=/^(pp|r1|r2)$/.test(cur.type);$("#fixex").hidden=!h;$("#fixt").placeholder=trL(h?"Ex. : ajoute un bureau":"Exemple : finition haut de gamme");if(FIX.cur!==cur&&!FIX.hist.includes(cur)){FIX.hist=[];FIX.cur=cur;fixShow([],[])}
+    const q=O().quota;$("#fixq").textContent=!AUTH.ok?"Sans compte, vous avez 1 plan par jour. Avec un compte gratuit, vous pouvez corriger votre plan.":isFinite(q)?"Une correction compte comme un nouveau plan. Changer la taille d'une pièce ne compte pas.":"";return v}}
 /* ---------- Export DXF (AutoCAD R12, lisible par les logiciels d'architecture) ----------
    Unités : mètres. Un calque par type d'élément ; tous les niveaux sont posés côte à côte. */
 function planDxf(m,name){
@@ -9697,7 +9791,7 @@ let AM_MOD=null,AM_LOAD=null;
 function openModeler(){const host=$("#modeler-host");if(!host) return;
   if(!(typeof AUTH!=="undefined"&&AUTH.admin)){if(!AM_MOD) host.innerHTML='<p style="padding:24px;color:var(--muted)">Le modeleur n\'est pas encore ouvert au public.</p>';else AM_MOD.setActive(false);return}if(AM_MOD){AM_MOD.setActive(true);return}if(AM_LOAD) return;
   host.innerHTML='<p style="padding:24px;color:var(--muted)">Chargement du modeleur…</p>';
-  AM_LOAD=import("./modeler/modeler.js?v=96").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
+  AM_LOAD=import("./modeler/modeler.js?v=97").then(m=>{host.innerHTML="";AM_MOD=m.mountModeler(host,{demo:true})}).catch(()=>{AM_LOAD=null;host.innerHTML='<p style="padding:24px">Le modeleur n\'a pas pu être chargé. Vérifiez votre connexion et réessayez.</p>'})}
 function pauseModeler(){if(AM_MOD) AM_MOD.setActive(false)}
 function route(){
   let v=(location.hash||"").replace("#","");
@@ -9731,7 +9825,7 @@ function citeHint(){const h=$("#citehint");if(!h) return;const p=readForm();if(p
     h.classList.toggle("warn",!n||few);
     h.textContent=trL(few?`Attention : seulement ${n} maison${n>1?"s":""} sur ce terrain de ${fmt(Math.round(A))} m².`+(N>n?` Pour une cité, entrez la surface totale du terrain : 10 000 m² donnent environ ${N} maisons.`:" Pour une cité, entrez la surface totale du terrain."):!m.nUnits?"Avec ces réglages, aucun lot ne tient sur ce terrain : réduisez la taille des lots ou la largeur des voies.":U.length>1?`Avec ces réglages : environ ${m.nUnits} maisons de ${U.length} tailles de lots, ${m.site.green} % d'espaces verts.`:`Avec ces réglages : environ ${m.nUnits} maisons, ${m.site.green} % d'espaces verts.`)}catch(x){h.textContent="";h.classList.remove("warn")}}
 $("#f").addEventListener("input",()=>readForm());
-$("#f").addEventListener("submit",e=>{e.preventDefault();if(needVerif()) return;if(!formOk()) return;if(proGate(readForm())||bigGate(readForm())) return;if(!useQuota()) return limitReached();const s=cur.seed;cur=applyWish(readForm());cur.seed=s;writeForm(cur);level=null;SHOW3D=false;RTAB="plan";showResult();toast("Plan généré");limitesAlert()});
+$("#f").addEventListener("submit",e=>{e.preventDefault();if(needVerif()) return;if(!formOk()) return;if(proGate(readForm())||bigGate(readForm())) return;if(e.submitter&&e.submitter.id==="gen"){if(quotaLeft()<=0) return limitReached();return recapOpen()}if(!useQuota()) return limitReached();const s=cur.seed;cur=applyWish(readForm());cur.seed=s;writeForm(cur);level=null;SHOW3D=false;RTAB="plan";showResult();toast("Plan généré");limitesAlert()});
 // la page du plan : le dessin se fait une fois la page affichée (largeur réelle de l'écran)
 function showResult(){model=compute(cur);wishNote();{const u=$("#upg");if(u) u.hidden=!(cur&&(+cur.pv||1)<15&&/^(pp|r1|r2)$/.test(cur.type)&&!cur.cp)}if(location.hash==="#resultat") renderPlan();else{location.hash="resultat";setTimeout(renderPlan,0)}}
 const variante=()=>{if(needVerif()) return;if(proGate(cur)||bigGate(cur)) return;if(!useQuota()) return limitReached();cur.seed=(cur.seed||1)+1;delete cur.ed;delete cur.edT;delete cur.lotK;SHOW3D=false;RTAB="plan";showResult();toast("Nouvelle variante générée");limitesAlert()};
@@ -9771,7 +9865,7 @@ function formCourt(){const ch=$("#ch"),R=()=>$$("input[name=chR]"),sync=()=>{R()
   const r0=readForm;readForm=function(){const p=r0();if(f.dataset.or!=="1") p.orA=1;return p};
   // le formulaire a pu être rempli avant cette mise en place
   f.dataset.or=cur&&cur.filled&&!cur.orA?"1":"";sync();unitSync()}
-function wizInit(){const f=$("#f");if(!f||!$("#wizhead")) return;
+function wizInit(){enviesInit();fixInit();const f=$("#f");if(!f||!$("#wizhead")) return;
   [...f.children].forEach(e=>{if(e.tagName!=="FIELDSET"&&e.tagName!=="DETAILS") return;e.dataset.step=e===f.querySelector("fieldset")?"1":"2"});$("#f .advbox").dataset.step="3";
   // en étapes partout (téléphone et ordinateur) ; les anciens tests automatiques peuvent demander le formulaire entier (__noWiz)
   WIZ.on=!window.__noWiz;f.classList.toggle("wiz",WIZ.on);$("#wizhead").hidden=!WIZ.on;wizSet(WIZ.cur);
