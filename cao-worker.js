@@ -76,6 +76,7 @@ function build(d, o) {
     for (let i = 0; i < L.length; i += 3) { ed[i] = L[i] - d.W / 2; ed[i + 1] = L[i + 2]; ed[i + 2] = D / 2 - L[i + 1]; }
     return { cat, li, pos, nor, idx: Uint32Array.from(m.triangles), ed };
   };
+  const prisme = r => R.basicFaceExtrusion(R.makePolygon(r.pts.map(([x, y, z]) => [x, D - y, z])), new R.Vector([r.v[0], -r.v[1], r.v[2]]));
   const step = [], meshes = [], done = {};
   const keep = (s, cat, li, name, color) => { if (!s) return; step.push({ shape: s, name, color }); const m = meshOf(s, cat, li); if (m) meshes.push(m); };
   d.levels.forEach((L, li) => {
@@ -101,7 +102,7 @@ function build(d, o) {
     if (int) { [ext, pat, sep].forEach(x => { if (x) int = int.cut(x); }); }
     q.murExt += vol(ext) / d.TO; q.murPatio += vol(pat) / 0.15; q.murSep += vol(sep) / d.TO; q.murInt += vol(int) / d.TI;
     // poteaux des terrasses et galeries
-    const posts = fuseAll(L.posts.map(p => o.roundPosts ? R.makeCylinder(0.125, H, [p.x, D - p.y, y0]) : box(p.x - 0.12, p.y - 0.12, y0, p.x + 0.12, p.y + 0.12, y0 + H)));
+    const posts = fuseAll(L.posts.map(p => o.roundPosts ? R.makeCylinder(0.125, H, [p.x, D - p.y, y0]) : box(p.x - 0.12, p.y - 0.12, y0, p.x + 0.12, p.y + 0.12, y0 + H)).concat((L.arcs || []).map(prisme)));
     q.poteaux += vol(posts);
     // dalle haute : une seule pièce par niveau ; bords arrondis si demandé
     let slab = fuseAll(L.slabs.map(r => box(r.x0, r.y0, y0 + H, r.x1, r.y1, y0 + H + d.SL)));
@@ -124,7 +125,7 @@ function build(d, o) {
   const acro = fuseAll(d.parapets.map(p => box(p.x0, p.y0, p.z0, p.x1, p.y1, p.z1)));
   q.acrotere = vol(acro); q.acroL = d.parapets.reduce((s, p) => s + Math.max(Math.abs(p.x1 - p.x0), Math.abs(p.y1 - p.y0)), 0);
   keep(acro, "acro", -1, "Toiture · Acrotères", "#efebe3");
-  const roofs = fuseAll(d.roofs.map(r => {
+  const roofs = fuseAll(d.roofs.map(r => { if (r.et) return prisme(r).intersect(prisme(r.et));
     const f = R.makePolygon(r.pts.map(([x, y, z]) => [x, D - y, z]));
     return R.basicFaceExtrusion(f, new R.Vector([r.v[0], -r.v[1], r.v[2]]));
   }));
