@@ -11,6 +11,25 @@ Petit serveur hébergé gratuitement sur **Cloudflare Workers**. Il encaisse les
 | Juste après le paiement | Il envoie une notification sur le site et un reçu par e-mail. |
 | Chaque jour à 8 h | Il envoie les rappels d'échéance 7, 3 et 1 jour avant la fin, puis à l'expiration : notification sur le site et e-mail. |
 
+## L'agent architecte
+
+Le même serveur fait travailler l'architecte du site (adresse `/api/architecte`), avec l'IA gratuite de Cloudflare (Workers AI).
+
+1. Le client écrit son besoin avec ses mots. L'agent le traduit en réglages du moteur de plans et propose des pistes.
+2. Le site dessine et mesure lui-même chaque piste. L'agent compare les mesures, choisit un plan et explique pourquoi.
+
+Il ne peut envoyer au site que des réglages connus, et ne peut choisir qu'un plan jugé bon par les contrôles du site.
+
+**Pour l'activer :** rien à saisir, la ligne `ai` de `wrangler.jsonc` suffit. **Pour l'arrêter :** mettez `architecte: false` dans `config.js`. Sans lui, le site marche comme avant.
+
+**Gratuit :** 10 000 « neurones » par jour, soit environ 10 études complètes (estimation). Ensuite l'IA s'arrête jusqu'à minuit, sans facture, tant que le compte Cloudflare reste sur l'offre gratuite des Workers. Sur l'offre payante, le dépassement est facturé.
+
+**Limites par jour** (en tête de `src/architecte.js`) : 2 demandes par compte en Basique, 5 en Moyen, 8 en Max. Tout le site : 60, réglable avec `ARCHITECTE_MAX_JOUR` dans `wrangler.jsonc`.
+
+**Modèles :** `gpt-oss-120b`, puis `gemma-4-26b` si le premier ne répond pas bien. Tout ce qu'ils répondent est revérifié par le serveur.
+
+**Données :** Cloudflare reçoit le texte du client et les mesures du plan, et l'image d'un plan importé si le client le demande, jamais son nom ni son adresse, et indique ne pas les garder ni s'en servir pour entraîner une IA.
+
 ## Mise en service
 
 ### 1. Déployer sur Cloudflare

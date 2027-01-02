@@ -3,6 +3,7 @@
  *  POST /api/paiement/creer     démarre un paiement Paystack pour l'offre choisie (client connecté)
  *  POST /api/paiement/verifier  vérifie un paiement au retour sur le site (client connecté)
  *  POST /api/paiement/webhook   confirmation envoyée par Paystack (signature vérifiée)
+ *  POST /api/architecte         agent architecte : comprend la demande et compare les plans (voir architecte.js)
  *  tâche quotidienne            rappels d'échéance : notification sur le site + e-mail
  *
  *  Secrets à saisir dans Cloudflare (jamais dans le code) :
@@ -12,6 +13,8 @@
  *  Variables : voir wrangler.jsonc (SITE_URL, ORIGINES, FIREBASE_PROJECT_ID, FIREBASE_API_KEY,
  *              MAIL_EXPEDITEUR, MAIL_NOM)
  */
+
+import { architecte } from "./architecte.js";
 
 const OFFRES = {
   moyen: { nom: "Moyen", prix: 30000 },
@@ -30,6 +33,7 @@ export default {
       if (req.method === "POST" && url.pathname === "/api/paiement/creer") return json(await creer(req, env), 200, cors);
       if (req.method === "POST" && url.pathname === "/api/paiement/verifier") return json(await verifier(req, env), 200, cors);
       if (req.method === "POST" && url.pathname === "/api/paiement/webhook") return await webhook(req, env);
+      if (req.method === "POST" && url.pathname === "/api/architecte") return json(await architecte(req, env, { utilisateur, fsGet, fsPatch }), 200, cors);
       if (req.method === "GET" && url.pathname === "/api/sante/complet") return json(await santeComplete(env), 200, cors);
       if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/api/sante"))
         return json({
@@ -39,13 +43,14 @@ export default {
           reglages: {
             PAYSTACK_SECRET: !!env.PAYSTACK_SECRET, FIREBASE_SERVICE_ACCOUNT: !!env.FIREBASE_SERVICE_ACCOUNT,
             BREVO_API_KEY: !!env.BREVO_API_KEY, MAIL_EXPEDITEUR: !!env.MAIL_EXPEDITEUR,
+            ARCHITECTE: !!env.AI,
           },
         }, 200, cors);
       return json({ erreur: "Adresse inconnue." }, 404, cors);
     } catch (e) {
       const status = e.status || 500;
       if (status >= 500) console.error(e && e.stack || e);
-      return json({ erreur: e.public || "Erreur interne. Réessayez dans un instant." }, status, cors);
+      return json({ erreur: e.public || "Erreur interne. Réessayez dans un instant.", ...(e.code && e.public ? { code: e.code } : {}) }, status, cors);
     }
   },
 
@@ -245,14 +250,14 @@ async function rappels(env, maintenant = Date.now()) {
 
 async function utilisateur(req, env) {
   const m = /^Bearer (.+)$/.exec(req.headers.get("Authorization") || "");
-  if (!m) throw erreur(401, "Connectez-vous pour payer.");
+  if (!m) throw erreur(401, "Connectez-vous pour continuer.");
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${env.FIREBASE_API_KEY}`, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken: m[1] }),
   });
   const j = await r.json().catch(() => ({}));
   const u = j.users && j.users[0];
   if (!r.ok || !u) throw erreur(401, "Votre session a expiré : reconnectez-vous.");
-  return { uid: u.localId, email: u.email || "", nom: u.displayName || "" };
+  return { uid: u.localId, email: u.email || "", nom: u.displayName || "", verifie: u.emailVerified === true };
 }
 
 /* ---------------- Paystack ---------------- */

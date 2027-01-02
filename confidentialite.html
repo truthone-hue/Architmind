@@ -50,7 +50,7 @@ footer{max-width:860px;margin:0 auto;padding:22px 16px 40px;color:var(--muted);f
 <nav class="docs" aria-label="Documents légaux"><a href="conditions.html">Conditions d'utilisation</a><a href="confidentialite.html" aria-current="page">Confidentialité</a><a href="remboursement.html">Remboursement</a><a href="mentions-legales.html">Mentions légales</a><a href="en/privacy.html" lang="en" hreflang="en">English</a></nav>
 <main><article>
 <h1>Politique de confidentialité</h1>
-<p class="maj">Dernière mise à jour : 13 novembre 2026</p>
+<p class="maj">Dernière mise à jour : 2 janvier 2027</p>
 <p class="lead">Cette politique explique quelles données Architmind CI utilise, pourquoi, avec qui elles sont partagées et comment exercer vos droits.</p>
 
 <h2>Responsable</h2>
@@ -60,7 +60,7 @@ footer{max-width:860px;margin:0 auto;padding:22px 16px 40px;color:var(--muted);f
 <ul>
 <li><b>Compte :</b> nom, adresse e-mail, profil (architecte, particulier…), ville principale. Le mot de passe est géré par Firebase Authentication : il n'est jamais visible, ni par nous ni par les autres utilisateurs.</li>
 <li><b>Projets :</b> pour chaque plan que vous enregistrez, son nom et ses réglages : superficie et forme du terrain, ville, côté de la rue, type de maison, nombre de chambres, niveau de finition, coût au m², part du terrain occupée, options, texte de la rubrique « Vos souhaits », pièces modifiées et réglages de la maquette 3D. Un plan généré mais non enregistré n'est pas conservé.</li>
-<li><b>Utilisation :</b> le nombre de plans générés dans la journée, pour appliquer la limite de votre offre.</li>
+<li><b>Utilisation :</b> le nombre de plans générés dans la journée, pour appliquer la limite de votre offre, et le nombre de demandes faites à l'architecte.</li>
 <li><b>Abonnement :</b> l'offre choisie, ses dates, le montant, le moyen de paiement utilisé (Mobile Money ou carte) et la référence du paiement.</li>
 <li><b>Notifications :</b> les messages de paiement, de renouvellement et d'échéance.</li>
 </ul>
@@ -97,6 +97,7 @@ footer{max-width:860px;margin:0 auto;padding:22px 16px 40px;color:var(--muted);f
 <tr><td>Paystack</td><td>Paiements par Mobile Money et carte bancaire</td></tr>
 <tr><td>Cloudflare</td><td>Serveur qui vérifie les paiements et active les offres</td></tr>
 <tr><td>Brevo</td><td>Envoi des reçus et des rappels par e-mail</td></tr>
+<tr><td>Cloudflare (IA)</td><td>Lecture des demandes écrites à l'architecte : votre texte et les mesures du plan, jamais votre nom ni votre e-mail, sauf si vous les écrivez vous-même. Cloudflare indique ne pas garder ces textes après la réponse et ne pas s'en servir pour entraîner une IA. Si vous n'utilisez pas l'architecte, rien ne lui est envoyé. L'image d'un plan importé lui est envoyée seulement si vous touchez « Demander à l'IA le nom des pièces », et la photo d'un croquis de terrain seulement si vous touchez « Demander à l'IA de lire mon croquis » ; cachez-y d'abord les noms et les numéros.</td></tr>
 <tr><td>GitHub Pages</td><td>Hébergement du site</td></tr>
 <tr><td>Google Fonts, cdnjs, jsDelivr</td><td>Polices de caractères et bibliothèques chargées par le site</td></tr>
 <tr><td>Unsplash</td><td>Photos d'illustration de la page d'accueil, chargées depuis les serveurs d'Unsplash (qui reçoivent votre adresse IP, comme tout site qui affiche une image)</td></tr>

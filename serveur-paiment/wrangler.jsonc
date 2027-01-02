@@ -11,6 +11,9 @@
   // Garde les variables saisies dans le tableau de bord Cloudflare (MAIL_EXPEDITEUR…)
   "keep_vars": true,
 
+  // IA gratuite de Cloudflare, pour l'agent architecte : aucune clé à saisir
+  "ai": { "binding": "AI" },
+
   // Valeurs publiques. Les secrets se saisissent dans Cloudflare, jamais ici :
   //   PAYSTACK_SECRET, FIREBASE_SERVICE_ACCOUNT, BREVO_API_KEY
   "vars": {
@@ -18,7 +21,10 @@
     "ORIGINES": "https://truthone-hue.github.io",
     "FIREBASE_PROJECT_ID": "architmind-74294",
     "FIREBASE_API_KEY": "AIzaSyDSLPtkkKHg5h6SQToNQMDhBGJSaBBkATI",
-    "MAIL_NOM": "Architmind CI"
+    "MAIL_NOM": "Architmind CI",
+    // Agent architecte : nombre de demandes par jour pour tout le site (partage les études gratuites), et empreintes des administrateurs (les mêmes que dans config.js)
+    "ARCHITECTE_MAX_JOUR": "60",
+    "ADMINS": "c50349cea005a4034076c7032ef5003757100ac764227bce7db80104227cde25,d7c8c4615a2e44e72fd1d15ce452f0f14360444b6ee84c9b6ea3fd77d44f72dd"
   },
 
   "observability": { "enabled": true }

@@ -25,6 +25,9 @@ window.ARCHITMIND_CONFIG = {
   // Tant qu'elle est vide, les boutons des Tarifs annoncent « paiement bientôt disponible ».
   paiementUrl: "https://architmind-paiement.cheickcamra24ht.workers.dev",
 
+  // Agent architecte : IA gratuite de Cloudflare. false : caché, le site marche comme avant.
+  architecte: true,
+
   // Statistiques de visite (Cloudflare Web Analytics, sans cookie) : jeton de 32 caractères donné par Cloudflare.
   // Ce jeton est public, ce n'est pas un secret. Tant qu'il est vide, aucune statistique n'est recueillie.
   // Après l'avoir renseigné, le site doit être reconstruit (les règles de sécurité de la page en dépendent).

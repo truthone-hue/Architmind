@@ -2,9 +2,9 @@
   "name": "architmind-paiement",
   "private": true,
   "type": "module",
-  "description": "Serveur de paiement d'Architmind CI (Paystack, Firebase, Brevo) sur Cloudflare Workers",
+  "description": "Serveur d'Architmind CI (Paystack, Firebase, Brevo, agent architecte) sur Cloudflare Workers",
   "scripts": {
-    "test": "node test/test.mjs",
+    "test": "node test/test.mjs && node test/architecte.mjs",
     "deploy": "wrangler deploy"
   }
 }

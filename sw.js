@@ -1,7 +1,7 @@
 /* Architmind CI : fonctionnement hors ligne.
    À chaque mise à jour du site, augmentez le numéro de VERSION pour que
    les appareils des utilisateurs téléchargent la nouvelle version. */
-const VERSION = "architmind-v126";
+const VERSION = "architmind-v127";
 
 // Fichiers du site, mis en cache dès l'installation
 const CORE = [
@@ -11,6 +11,7 @@ const CORE = [
   "./i18n-en.js",
   "./lecture.js",
   "./lecture-texte.js",
+  "./architecte.js",
   "./manifest.webmanifest",
   "./conditions.html",
   "./confidentialite.html",
