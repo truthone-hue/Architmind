@@ -1,7 +1,7 @@
 /* Architmind CI : fonctionnement hors ligne.
    À chaque mise à jour du site, augmentez le numéro de VERSION pour que
    les appareils des utilisateurs téléchargent la nouvelle version. */
-const VERSION = "architmind-v121";
+const VERSION = "architmind-v124";
 
 // Fichiers du site, mis en cache dès l'installation
 const CORE = [
@@ -83,6 +83,16 @@ async function cacheFirst(req, refresh) {
   return net;
 }
 
+// Modèles de la maquette 3D : gardés dans l'appareil, même quand le site change de version
+// (si un modèle change, lui donner un autre nom de fichier)
+async function modele3d(req) {
+  const cache = await caches.open("modeles-3d-1"), c = await cache.match(req);
+  if (c) return c;
+  const r = await fetch(req);
+  if (r.ok) cache.put(req, r.clone());
+  return r;
+}
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
@@ -90,6 +100,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin === self.location.origin) {
     if (req.mode === "navigate") return e.respondWith(networkFirst(req, "./index.html"));
     if (url.pathname.endsWith("/config.js") || url.pathname.endsWith("/sw.js")) return e.respondWith(networkFirst(req));
+    if (url.pathname.includes("/3d/")) return e.respondWith(modele3d(req));
     return e.respondWith(cacheFirst(req, true));
   }
   if (CDN_HOSTS.includes(url.hostname) || (url.hostname === "www.gstatic.com" && url.pathname.startsWith("/firebasejs/"))) {
